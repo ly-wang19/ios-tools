@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mechanical Watch Accuracy, Drift (s/day) & Beat Rate Calculator | TickGraph</title>
+  <meta name="description" content="Measure mechanical watch accuracy in seconds per day (s/day) against an atomic clock reference, check COSC/METAS specs, and convert BPH to Hz.">
+  <meta name="keywords" content="watch accuracy calculator,seconds per day drift,watch beat rate bph hz,cosc accuracy checker">
+  <meta name="apple-itunes-app" content="app-id=6843885965">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/watch-beat-rate-drift-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mechanical Watch Accuracy, Drift (s/day) & Beat Rate Calculator">
+  <meta property="og:description" content="Measure mechanical watch accuracy in seconds per day (s/day) against an atomic clock reference, check COSC/METAS specs, and convert BPH to Hz.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/watch-beat-rate-drift-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mechanical Watch Accuracy, Drift (s/day) & Beat Rate Calculator">
+  <meta name="twitter:description" content="Measure mechanical watch accuracy in seconds per day (s/day) against an atomic clock reference, check COSC/METAS specs, and convert BPH to Hz.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #64748b; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Mechanical Watch Drift & Beat Rate Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/watch-beat-rate-drift-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Measure mechanical watch accuracy in seconds per day (s/day) against an atomic clock reference, check COSC/METAS specs, and convert BPH to Hz."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "TickGraph: Watch Timegrapher",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843885965",
+      "url": "https://apps.apple.com/app/id6843885965",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843885965" target="_blank" rel="noopener">Get TickGraph for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Horology & Utilities · 100% Free &amp; Private in Browser</span>
+      <h1>Mechanical Watch Drift & Beat Rate Calculator</h1>
+      <p class="lead">Measure mechanical watch accuracy in seconds per day (s/day) against an atomic clock reference, check COSC/METAS specs, and convert BPH to Hz.</p>
+    </section>
+
+<section class="card" id="tool-app" style="--accent:#64748b;accent-color:#64748b">
+  <h2>Mechanical Watch Drift &amp; Beat Rate Calculator</h2>
+  <p>Compare your watch with the same reference clock at two points in time. Enter a positive offset when the watch is fast and a negative offset when it is slow.</p>
+
+  <h3>Daily drift</h3>
+  <div class="grid-3">
+    <label>Time 1 · watch offset (seconds)
+      <input id="wg-first" type="number" step="any" value="-2">
+    </label>
+    <label>Time 2 · watch offset (seconds)
+      <input id="wg-last" type="number" step="any" value="4">
+    </label>
+    <label>Hours between observations
+      <input id="wg-hours" type="number" min="0" step="any" value="48">
+    </label>
+  </div>
+  <p>If you already know the total seconds gained or lost, enter zero for Time 1 and the signed change for Time 2.</p>
+  <div class="grid-3" aria-live="polite">
+    <div class="metric-box"><span class="metric-label">Daily rate</span> <strong class="metric-val" id="wg-rate">+3 s/day</strong></div>
+    <div class="metric-box"><span class="metric-label">7-day drift</span> <strong class="metric-val" id="wg-week">+21 s</strong></div>
+    <div class="metric-box"><span class="metric-label">30-day drift</span> <strong class="metric-val" id="wg-month">+90 s</strong></div>
+  </div>
+  <p id="wg-error" role="status"></p>
+  <div class="grid-3" id="wg-badges" aria-live="polite"></div>
+  <p>Ranges include both endpoints. Badges compare your observed rate with each range. The vintage range is a practical reference chosen for this tool. Projections assume a constant rate.</p>
+
+  <h3>Live sync stopwatch</h3>
+  <p>Tap at each observation to measure the interval. Read your watch against the device’s UTC clock and enter each signed offset above. The second tap fills in the elapsed hours.</p>
+  <p>Browser UTC <strong id="wg-clock"></strong> · Stopwatch <strong id="wg-elapsed">0.0 s</strong></p>
+  <button type="button" class="btn" id="wg-sync" style="background:#64748b;color:white">Mark Time 1</button>
+  <p id="wg-log" role="status"></p>
+
+  <h3>Beat rate converter &amp; acoustic tick preview</h3>
+  <label>Movement frequency (beats per hour)
+    <select id="wg-bph">
+      <option value="18000">18,000 BPH</option>
+      <option value="21600">21,600 BPH</option>
+      <option value="28800" selected>28,800 BPH</option>
+      <option value="36000">36,000 BPH</option>
+    </select>
+  </label>
+  <div class="grid-3" aria-live="polite">
+    <div class="metric-box"><span class="metric-label">Balance frequency</span> <strong class="metric-val" id="wg-hz">4 Hz</strong></div>
+    <div class="metric-box"><span class="metric-label">Beat interval</span> <strong class="metric-val" id="wg-ms">125 ms</strong></div>
+    <div class="metric-box"><span class="metric-label">Beats per second</span> <strong class="metric-val" id="wg-bps">8</strong></div>
+  </div>
+  <button type="button" class="btn-ghost" id="wg-play" aria-pressed="false">Play tick preview</button>
+  <p id="wg-audio-status" role="status"></p>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('tool-app');
+  const el = name => root.querySelector('#wg-' + name);
+  const write = (name, value) => { el(name).textContent = value; };
+  const fmt = n => new Intl.NumberFormat('en', {maximumSignificantDigits: 9}).format(n);
+  const signed = n => (n > 0 ? '+' : '') + fmt(n);
+  const ranges = [['COSC', -4, 6], ['Superlative', -2, 2], ['Vintage reference', -30, 30]];
+  const badges = ranges.map(() => {
+    const badge = document.createElement('span');
+    badge.className = 'metric-box';
+    badge.style.borderLeft = '4px solid #64748b';
+    el('badges').appendChild(badge);
+    return badge;
+  });
+  function calculate() {
+    const [first, last, hours] = ['first', 'last', 'hours'].map(k => el(k).valueAsNumber);
+    const rate = (last - first) / hours * 24;
+    const valid = hours > 0 && Number.isFinite(rate * 30);
+    write('error', valid ? '' : 'Enter two finite offsets and a positive interval within the calculation range.');
+    for (const [key, factor, unit] of [['rate', 1, ' s/day'], ['week', 7, ' s'], ['month', 30, ' s']]) {
+      write(key, valid ? signed(rate * factor) + unit : '—');
+    }
+    ranges.forEach(([label, low, high], i) => {
+      const tolerance = 8 * Number.EPSILON * Math.max(1, Math.abs(rate));
+      const result = valid ? (rate >= low - tolerance && rate <= high + tolerance ? 'Pass' : 'Fail') : '—';
+      badges[i].textContent = `${label} (${low} to +${high} s/day) · ${result}`;
+    });
+  }
+  ['first', 'last', 'hours'].forEach(k => el(k).addEventListener('input', calculate));
+  calculate();
+
+  let start = null;
+  let firstUTC = '';
+  const stamp = () => new Date().toISOString().replace('T', ' ').replace('Z', ' UTC');
+  function clock() {
+    write('clock', stamp());
+    if (start !== null) write('elapsed', ((performance.now() - start) / 1000).toFixed(1) + ' s');
+  }
+  el('sync').onclick = () => {
+    const now = performance.now();
+    if (start === null) {
+      start = now;
+      firstUTC = stamp();
+      write('log', 'Time 1 recorded at ' + firstUTC + '. Enter the first offset.');
+      write('sync', 'Mark Time 2');
+    } else {
+      const duration = now - start;
+      if (duration <= 0) return;
+      start = null;
+      el('hours').value = String(duration / 3600000);
+      write('elapsed', fmt(duration / 1000) + ' s');
+      write('log', 'Time 1: ' + firstUTC + ' · Time 2: ' + stamp() + '. Enter the second offset.');
+      write('sync', 'Start new observation');
+      calculate();
+    }
+    clock();
+  };
+  clock();
+  window.setInterval(clock, 100);
+
+  let context = null;
+  let timer;
+  let nextTick;
+  let alternate;
+  const bps = () => Number(el('bph').value) / 3600;
+  function stop() {
+    clearInterval(timer);
+    const old = context;
+    context = null;
+    if (old && old.state !== 'closed') old.close().catch(() => {});
+    write('play', 'Play tick preview');
+    el('play').setAttribute('aria-pressed', 'false');
+  }
+  function schedule() {
+    if (!context || context.state !== 'running') return;
+    const now = context.currentTime;
+    if (nextTick < now) nextTick = now + 0.005;
+    while (nextTick < now + 0.1) {
+      const osc = context.createOscillator();
+      const gain = context.createGain();
+      osc.frequency.value = alternate ? 1800 : 1350;
+      alternate = !alternate;
+      gain.gain.setValueAtTime(0.0001, nextTick);
+      gain.gain.exponentialRampToValueAtTime(0.12, nextTick + 0.001);
+      gain.gain.exponentialRampToValueAtTime(0.0001, nextTick + 0.016);
+      osc.connect(gain);
+      gain.connect(context.destination);
+      osc.start(nextTick);
+      osc.stop(nextTick + 0.018);
+      osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+      nextTick += 1 / bps();
+    }
+  }
+  el('play').onclick = async () => {
+    if (context) { stop(); return; }
+    write('audio-status', '');
+    let active;
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) throw new Error();
+      active = context = new Audio();
+      write('play', 'Stop tick preview');
+      el('play').setAttribute('aria-pressed', 'true');
+      await active.resume();
+      if (context !== active) return;
+      nextTick = active.currentTime + 0.015;
+      alternate = false;
+      schedule();
+      timer = setInterval(schedule, 25);
+    } catch {
+      if (active && active !== context) return;
+      stop();
+      write('audio-status', 'Audio playback is unavailable in this browser.');
+    }
+  };
+  function convert() {
+    write('hz', fmt(bps() / 2) + ' Hz');
+    write('ms', fmt(1000 / bps()) + ' ms');
+    write('bps', fmt(bps()));
+  }
+  el('bph').addEventListener('change', convert);
+  window.addEventListener('pagehide', stop);
+  convert();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How do I calculate how many seconds my watch gains per day?</summary><p>Subtract the first offset from the second, then multiply by 24 and divide by the elapsed hours. A watch that goes from 2 seconds slow to 4 seconds fast in 48 hours has gained 6 seconds, giving a rate of +3 seconds per day.</p></details>
+  <details><summary>Does passing the COSC range mean my watch is certified?</summary><p>Certification requires formal testing. The COSC badge here checks whether your measured average falls between −4 and +6 seconds per day. For a more representative at-home result, take observations several days apart under your usual wearing conditions.</p></details>
+  <details><summary>Why does a 28,800 BPH watch tick eight times per second at 4 Hz?</summary><p>Each full oscillation of the balance produces two beats, a tick and a tock. At 28,800 beats per hour, consecutive beats are 125 milliseconds apart. Play the synthesized preview to hear that cadence, or use <a href="https://apps.apple.com/app/id6843885965">TickGraph: Watch Timegrapher</a> for offline timing analysis of your own watch on iPhone.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>TickGraph: Watch Timegrapher</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843885965" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../chromatic-tuner-reference-tone/"><strong>Chromatic Pitch Reference & Guitar Tuner Tones</strong><span>Music & Audio · Powered by StrobeTune</span></a>
+      <a class="tool-link" href="../passport-photo-size-checker/"><strong>Passport & Visa Photo Biometric Size Checker</strong><span>Photo & ID · Powered by PassBooth</span></a>
+      <a class="tool-link" href="../business-stamp-seal-maker/"><strong>Custom Business Stamp & Date Seal Maker</strong><span>PDF & Docs · Powered by SignStamp</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843885965" target="_blank" rel="noopener">TickGraph on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

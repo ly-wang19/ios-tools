@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free 35mm Film Grain, Halation & Vintage Photo Simulator | FilmGrainLab</title>
+  <meta name="description" content="Upload any photo or test our sample scene to apply realistic 35mm film grain, warm color shift, vignette, and classic film borders 100% locally in browser.">
+  <meta name="keywords" content="35mm film grain online,analog photo filter free,retro film border maker,vintage film simulator">
+  <meta name="apple-itunes-app" content="app-id=6843860530">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/35mm-film-grain-preview/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free 35mm Film Grain, Halation & Vintage Photo Simulator">
+  <meta property="og:description" content="Upload any photo or test our sample scene to apply realistic 35mm film grain, warm color shift, vignette, and classic film borders 100% locally in browser.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/35mm-film-grain-preview/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free 35mm Film Grain, Halation & Vintage Photo Simulator">
+  <meta name="twitter:description" content="Upload any photo or test our sample scene to apply realistic 35mm film grain, warm color shift, vignette, and classic film borders 100% locally in browser.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #f59e0b; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "35mm Analog Film Grain & Border Simulator",
+      "url": "https://ly-wang19.github.io/ios-tools/35mm-film-grain-preview/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Upload any photo or test our sample scene to apply realistic 35mm film grain, warm color shift, vignette, and classic film borders 100% locally in browser."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "FilmGrainLab: 35mm & Frames",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843860530",
+      "url": "https://apps.apple.com/app/id6843860530",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843860530" target="_blank" rel="noopener">Get FilmGrainLab for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Photo & Film · 100% Free &amp; Private in Browser</span>
+      <h1>35mm Analog Film Grain & Border Simulator</h1>
+      <p class="lead">Upload any photo or test our sample scene to apply realistic 35mm film grain, warm color shift, vignette, and classic film borders 100% locally in browser.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>35mm Analog Film Grain &amp; Border Simulator</h2>
+  <div class="grid-2">
+    <div>
+      <label for="film-photo">Upload a photo</label>
+      <input id="film-photo" type="file" accept="image/*">
+      <button class="btn-ghost" id="film-sample" type="button">Use cityscape sample</button>
+    </div>
+    <div>
+      <label for="film-stock">Film preset</label>
+      <select id="film-stock" style="width:100%">
+        <option value="gold" selected>Warm 400 Gold</option>
+        <option value="night">Cool 800 Night</option>
+        <option value="mono">Crisp B&amp;W 400</option>
+        <option value="pastel">Soft Pastel 160</option>
+      </select>
+    </div>
+  </div>
+
+  <figure style="margin:1rem 0">
+    <canvas id="film-preview" width="1008" height="672" role="img" aria-label="Filtered photo preview" style="display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;background:#171513;border-radius:6px">A canvas-capable browser is required to preview the photo.</canvas>
+    <figcaption id="film-status" role="status" style="margin-top:.5rem">Cityscape sample</figcaption>
+  </figure>
+
+  <div class="grid-2" style="accent-color:#f59e0b">
+    <div>
+      <label for="film-grain">Grain intensity <output for="film-grain">36%</output></label>
+      <input id="film-grain" type="range" min="0" max="100" value="36" style="width:100%">
+    </div>
+    <div>
+      <label for="film-warmth">Warmth / tint <output for="film-warmth">+24</output></label>
+      <input id="film-warmth" type="range" min="-100" max="100" value="24" style="width:100%">
+    </div>
+    <div>
+      <label for="film-fade">Fade / matte blacks <output for="film-fade">14%</output></label>
+      <input id="film-fade" type="range" min="0" max="100" value="14" style="width:100%">
+    </div>
+    <div>
+      <label for="film-vignette">Vignette <output for="film-vignette">28%</output></label>
+      <input id="film-vignette" type="range" min="0" max="100" value="28" style="width:100%">
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+    <label for="film-frame"><input id="film-frame" type="checkbox" checked style="width:auto;accent-color:#f59e0b"> Classic 35mm frame &amp; date stamp</label>
+    <button class="btn" id="film-download" type="button" style="background:#f59e0b;color:#211707">Download Filtered PNG</button>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const get = name => root.querySelector('#film-' + name);
+  const preview = get('preview');
+  const view = preview.getContext('2d');
+  const photo = get('photo');
+  const stock = get('stock');
+  const frame = get('frame');
+  const status = get('status');
+  const download = get('download');
+  const controls = ['grain', 'warmth', 'fade', 'vignette'].map(get);
+  const presets = {
+    gold:   { values: [36, 24, 14, 28], saturation: 1.12, contrast: 1.07 },
+    night:  { values: [62, -34, 7, 46], saturation: 0.93, contrast: 1.18 },
+    mono:   { values: [45, 0, 4, 32], saturation: 0, contrast: 1.26 },
+    pastel: { values: [18, 10, 38, 12], saturation: 0.78, contrast: 0.96 }
+  };
+  const layer = document.createElement('canvas');
+  const lab = layer.getContext('2d', { willReadFrequently: true });
+  if (!view || !lab) {
+    status.textContent = 'Canvas is unavailable in this browser.';
+    root.querySelectorAll('button,input,select').forEach(el => { el.disabled = true; });
+    return;
+  }
+
+  let original, filtered, noise, radius, sourceName, fileStem;
+  let scheduled = 0;
+  let uploadVersion = 0;
+  const randomSource = seed => () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  function cityscape() {
+    const c = document.createElement('canvas');
+    c.width = 960;
+    c.height = 600;
+    const g = c.getContext('2d');
+    const rand = randomSource(35);
+    const sky = g.createLinearGradient(0, 0, 0, 440);
+    sky.addColorStop(0, '#23326f');
+    sky.addColorStop(0.38, '#af548c');
+    sky.addColorStop(0.76, '#ff916c');
+    sky.addColorStop(1, '#ffd28f');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, 960, 600);
+    g.fillStyle = '#ffe5a7';
+    g.beginPath();
+    g.arc(696, 207, 53, 0, Math.PI * 2);
+    g.fill();
+    for (let depth = 0; depth < 3; depth++) {
+      const base = 415 + depth * 7;
+      for (let x = -10; x < 960;) {
+        const w = 14 + rand() * (20 + depth * 12);
+        const h = 25 + rand() * (120 + 36 * depth);
+        const top = base - h;
+        g.fillStyle = ['#a46585', '#644d74', '#273454'][depth];
+        g.fillRect(x, top, w, h);
+        if (rand() > 0.66) g.fillRect(x + w * 0.38, top - 14, w * 0.2, 15);
+        if (depth === 2) {
+          for (let y = top + 6; y < base - 4; y += 10) {
+            for (let col = x + 4; col < x + w - 3; col += 8) {
+              if (rand() > 0.62) {
+                g.fillStyle = rand() > 0.38 ? '#ffc68b' : '#91bcca';
+                g.fillRect(col, y, 3, 4);
+              }
+            }
+          }
+        }
+        x += w + rand() * 4;
+      }
+    }
+    const water = g.createLinearGradient(0, 429, 0, 600);
+    water.addColorStop(0, '#8e6982');
+    water.addColorStop(1, '#24395b');
+    g.fillStyle = water;
+    g.fillRect(0, 429, 960, 171);
+    for (let i = 0; i < 1900; i++) {
+      const y = rand();
+      const x = rand() * 960;
+      g.fillStyle = Math.abs(x - 696) < 22 + y * 115 ? '#ffbc85' : '#ada1b6';
+      g.globalAlpha = 0.12 + rand() * 0.38;
+      g.fillRect(x, 430 + y * 170, 1 + rand() * (4 + y * 21), 0.6 + y);
+    }
+    return c;
+  }
+
+  function setSource(image, name, stem) {
+    const w = image.naturalWidth || image.width;
+    const h = image.naturalHeight || image.height;
+    const scale = Math.min(1, 1600 / Math.max(w, h));
+    layer.width = Math.max(1, Math.round(w * scale));
+    layer.height = Math.max(1, Math.round(h * scale));
+    lab.fillStyle = '#fff';
+    lab.fillRect(0, 0, layer.width, layer.height);
+    lab.drawImage(image, 0, 0, layer.width, layer.height);
+    original = lab.getImageData(0, 0, layer.width, layer.height);
+    filtered = lab.createImageData(layer.width, layer.height);
+    const count = layer.width * layer.height;
+    noise = new Float32Array(count);
+    radius = new Float32Array(count);
+    const rand = randomSource(400);
+    for (let y = 0, p = 0; y < layer.height; y++) {
+      const dy = (2 * y + 1) / layer.height - 1;
+      for (let x = 0; x < layer.width; x++, p++) {
+        const dx = (2 * x + 1) / layer.width - 1;
+        radius[p] = Math.min(1, (dx * dx + dy * dy) * 0.55);
+        noise[p] = (rand() + rand() + rand() - 1.5) * 64;
+      }
+    }
+    sourceName = name;
+    fileStem = stem;
+    render();
+  }
+
+  function render() {
+    if (scheduled) cancelAnimationFrame(scheduled);
+    scheduled = 0;
+    const [grain, warmth, fade, vignette] = controls.map(el => Number(el.value) / 100);
+    const { saturation, contrast } = presets[stock.value];
+    const src = original.data, dst = filtered.data;
+    const black = fade * 68;
+    const slope = 1 - black / 255;
+    for (let i = 0, p = 0; i < src.length; i += 4, p++) {
+      const luma = 0.2126 * src[i] + 0.7152 * src[i + 1] + 0.0722 * src[i + 2];
+      const gain = 1 - vignette * radius[p] * 0.87;
+      const chroma = saturation * contrast * gain * slope;
+      const base = ((luma - 128) * contrast + 128) * gain * slope + black + noise[p] * grain;
+      dst[i] = base + (src[i] - luma) * chroma + warmth * 33;
+      dst[i + 1] = base + (src[i + 1] - luma) * chroma + warmth * 4;
+      dst[i + 2] = base + (src[i + 2] - luma) * chroma - warmth * 32;
+      dst[i + 3] = 255;
+    }
+    lab.putImageData(filtered, 0, 0);
+    const w = layer.width, h = layer.height;
+    const pad = frame.checked ? Math.max(4, Math.round(Math.min(w, h) * 0.04)) : 0;
+    const band = Math.round(pad * 1.5);
+    if (preview.width !== w + 2 * pad) preview.width = w + 2 * pad;
+    if (preview.height !== h + 2 * band) preview.height = h + 2 * band;
+    view.fillStyle = '#191715';
+    view.fillRect(0, 0, preview.width, preview.height);
+    view.drawImage(layer, pad, band);
+    if (frame.checked) {
+      view.fillStyle = '#d9cbb4';
+      for (let x = pad; x < preview.width - pad; x += pad * 1.6) {
+        view.fillRect(x, band * 0.17, pad * 0.76, band * 0.34);
+      }
+      const date = new Date();
+      const stamp = [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+        .map(n => String(n).padStart(2, '0')).join('.');
+      view.fillStyle = '#ffb054';
+      view.font = 'bold ' + Math.max(3, Math.floor(band * 0.48)) + 'px monospace';
+      view.textBaseline = 'middle';
+      view.textAlign = 'right';
+      view.fillText(stamp, w + pad, h + band * 1.52, w * 0.55);
+      view.textAlign = 'left';
+      view.fillText('35MM  /  01', pad, h + band * 1.52, w * 0.4);
+    }
+    status.textContent = sourceName + ' · ' + preview.width + ' × ' + preview.height + ' px';
+  }
+
+  function update() {
+    controls.forEach((el, i) => {
+      el.previousElementSibling.querySelector('output').value =
+        i === 1 ? (Number(el.value) > 0 ? '+' : '') + el.value : el.value + '%';
+    });
+    if (!scheduled) scheduled = requestAnimationFrame(render);
+  }
+
+  controls.forEach(el => el.addEventListener('input', update));
+  frame.addEventListener('change', update);
+  stock.addEventListener('change', () => {
+    presets[stock.value].values.forEach((value, i) => { controls[i].value = value; });
+    update();
+  });
+
+  const sample = cityscape();
+  get('sample').addEventListener('click', () => {
+    uploadVersion++;
+    photo.value = '';
+    setSource(sample, 'Cityscape sample', 'cityscape');
+  });
+
+  photo.addEventListener('change', async () => {
+    const file = photo.files[0];
+    if (!file) return;
+    const version = ++uploadVersion;
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = url;
+      });
+      if (version === uploadVersion) {
+        setSource(img, file.name, file.name.replace(/\.[^.]+$/, '') || 'photo');
+      }
+    } catch {
+      if (version === uploadVersion) {
+        photo.value = '';
+        status.textContent = 'Could not open this image. Try a JPEG, PNG, or WebP photo.';
+      }
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  });
+
+  download.addEventListener('click', () => {
+    if (scheduled) render();
+    const filename = fileStem + '-' + stock.value + '.png';
+    preview.toBlob(blob => {
+      if (!blob) {
+        status.textContent = 'PNG export failed. Please try again.';
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }, 'image/png');
+  });
+  setSource(sample, 'Cityscape sample', 'cityscape');
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How do I give a digital photo a 35mm film look?</summary><p>Start with Warm 400 Gold for a golden cast or Crisp B&amp;W 400 for monochrome. Adjust grain while watching a smooth area such as the sky. Raise Fade to soften deep shadows, then add vignette to darken the corners.</p></details>
+  <details><summary>What size is the filtered PNG, and what date appears on the frame?</summary><p>The simulator fits your photo within 1600 pixels on its longest edge and preserves its proportions. The optional film border adds space around the image and shows today’s date from your device. The dimensions below the preview include the border and match the downloaded PNG.</p></details>
+  <details><summary>Can I apply film grain offline on iPhone?</summary><p>This simulator processes photos on your device and works offline once the page is loaded. For a dedicated offline iPhone workflow, use the companion app to apply film grain and frames to your photos. <a href="https://apps.apple.com/app/id6843860530">FilmGrainLab: 35mm &amp; Frames on the App Store</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>FilmGrainLab: 35mm & Frames</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843860530" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../product-photo-studio-framer/"><strong>Product Photo Aspect Ratio & White-Studio Framer</strong><span>E-Commerce & Photo · Powered by CutoutLab</span></a>
+      <a class="tool-link" href="../brown-noise-rain-mixer/"><strong>Live Brown Noise, Pink Noise & Rain Mixer</strong><span>Sleep & Focus · Powered by DriftNoise</span></a>
+      <a class="tool-link" href="../plywood-sheet-cut-optimizer/"><strong>2D Plywood Sheet Cut Optimizer & Layout</strong><span>Woodworking & Trades · Powered by PlyNest</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843860530" target="_blank" rel="noopener">FilmGrainLab on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

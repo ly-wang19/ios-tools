@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Online Business Stamp & Official Seal PNG Generator | SignStamp</title>
+  <meta name="description" content="Design crisp circular company seals, APPROVED/PAID/CONFIDENTIAL rubber stamps, and date stamps on transparent PNG in seconds. 100% browser-based.">
+  <meta name="keywords" content="online stamp maker,company seal generator png,approved rubber stamp transparent,custom date stamp maker">
+  <meta name="apple-itunes-app" content="app-id=6843859618">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/business-stamp-seal-maker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Online Business Stamp & Official Seal PNG Generator">
+  <meta property="og:description" content="Design crisp circular company seals, APPROVED/PAID/CONFIDENTIAL rubber stamps, and date stamps on transparent PNG in seconds. 100% browser-based.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/business-stamp-seal-maker/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Online Business Stamp & Official Seal PNG Generator">
+  <meta name="twitter:description" content="Design crisp circular company seals, APPROVED/PAID/CONFIDENTIAL rubber stamps, and date stamps on transparent PNG in seconds. 100% browser-based.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #eab308; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Custom Business Stamp & Date Seal Maker",
+      "url": "https://ly-wang19.github.io/ios-tools/business-stamp-seal-maker/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Design crisp circular company seals, APPROVED/PAID/CONFIDENTIAL rubber stamps, and date stamps on transparent PNG in seconds. 100% browser-based."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SignStamp: Ink & PDF Signer",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843859618",
+      "url": "https://apps.apple.com/app/id6843859618",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843859618" target="_blank" rel="noopener">Get SignStamp for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">PDF & Docs · 100% Free &amp; Private in Browser</span>
+      <h1>Custom Business Stamp & Date Seal Maker</h1>
+      <p class="lead">Design crisp circular company seals, APPROVED/PAID/CONFIDENTIAL rubber stamps, and date stamps on transparent PNG in seconds. 100% browser-based.</p>
+    </section>
+
+<section class="card" id="tool-app" aria-labelledby="stamp-title" style="--stamp-accent:#eab308">
+  <h1 id="stamp-title">Custom Business Stamp &amp; Date Seal Maker</h1>
+  <div class="grid-2">
+    <div>
+      <label for="stamp-style">Stamp style</label>
+      <select id="stamp-style">
+        <option value="circle">Circular Company Seal</option>
+        <option value="rect">Rectangular APPROVED/PAID Stamp</option>
+        <option value="oval">Oval Notary-Style Seal</option>
+      </select>
+
+      <label for="stamp-top">Top text</label>
+      <input id="stamp-top" type="text" maxlength="64" value="ALDER &amp; FINCH">
+
+      <label for="stamp-center">Center text</label>
+      <input id="stamp-center" type="text" maxlength="48" value="APPROVED" list="stamp-words">
+      <datalist id="stamp-words">
+        <option value="APPROVED"></option>
+        <option value="PAID"></option>
+        <option value="RECEIVED"></option>
+      </datalist>
+      <label for="stamp-date" style="display:flex;align-items:center;gap:.5rem">
+        <input id="stamp-date" type="checkbox" style="width:auto;accent-color:var(--stamp-accent)">
+        Use today’s date in the center
+      </label>
+
+      <label for="stamp-bottom">Bottom text</label>
+      <input id="stamp-bottom" type="text" maxlength="64" value="RECORDS DEPARTMENT">
+
+      <label for="stamp-ink">Ink color</label>
+      <select id="stamp-ink">
+        <option value="#a51e38">Crimson Red</option>
+        <option value="#234bad">Royal Blue</option>
+        <option value="#32363b">Charcoal</option>
+        <option value="#087653">Emerald</option>
+      </select>
+
+      <label for="stamp-texture">Ink distress · <output id="stamp-texture-value" for="stamp-texture">18%</output></label>
+      <input id="stamp-texture" type="range" min="0" max="100" value="18" style="width:100%;accent-color:var(--stamp-accent)">
+
+      <label for="stamp-rotation">Rotation · <output id="stamp-rotation-value" for="stamp-rotation">−6°</output></label>
+      <input id="stamp-rotation" type="range" min="-15" max="15" value="-6" style="width:100%;accent-color:var(--stamp-accent)">
+    </div>
+
+    <div>
+      <div style="background-color:#fff;background-image:repeating-conic-gradient(#f1f1ef 0% 25%,transparent 0% 50%);background-size:20px 20px;border:1px solid #ddd;border-radius:.5rem">
+        <canvas id="stamp-preview" width="1600" height="1600" role="img" aria-label="Business stamp preview" style="display:block;width:100%;height:auto;background:transparent">Your browser needs Canvas support to preview the stamp.</canvas>
+      </div>
+      <p>1600 × 1600 px · Transparent PNG</p>
+      <button id="stamp-download" class="btn" type="button" style="background:var(--stamp-accent);color:#201a06">Download transparent PNG</button>
+      <p id="stamp-status" role="status"></p>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const get = name => root.querySelector('#stamp-' + name);
+  const canvas = get('preview');
+  const ctx = canvas.getContext('2d');
+  const download = get('download');
+  const status = get('status');
+  if (!ctx) {
+    status.textContent = 'Canvas is unavailable in this browser.';
+    download.disabled = true;
+    return;
+  }
+
+  const controls = Object.fromEntries(
+    ['style', 'top', 'center', 'date', 'bottom', 'ink', 'texture', 'rotation']
+      .map(name => [name, get(name)])
+  );
+  const tau = Math.PI * 2;
+  const dateFormat = new Intl.DateTimeFormat('en-US', {
+    month: 'short', day: '2-digit', year: 'numeric'
+  });
+  const font = size => `bold ${size}px Georgia, "Times New Roman", serif`;
+
+  function line(x1, y1, x2, y2, weight) {
+    ctx.lineWidth = weight;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function ring(rx, ry, weight) {
+    ctx.lineWidth = weight;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, tau);
+    ctx.stroke();
+  }
+
+  function flatText(text, y, size, width) {
+    ctx.font = font(size);
+    const measured = ctx.measureText(text).width;
+    if (measured > width) ctx.font = font(size * width / measured);
+    ctx.fillText(text, 0, y);
+  }
+
+  // Lay out letters by distance along the ellipse so spacing stays even at its ends.
+  function arcText(text, rx, ry, bottom) {
+    const letters = Array.from(text);
+    if (!letters.length) return;
+    const limit = 1.16;
+    const steps = 240;
+    const lengths = [0];
+    const angleAt = i => -limit + 2 * limit * i / steps;
+    for (let i = 1; i <= steps; i++) {
+      const angle = angleAt(i - 0.5);
+      lengths.push(lengths[i - 1] + Math.hypot(rx * Math.cos(angle), ry * Math.sin(angle)) * 2 * limit / steps);
+    }
+    const available = lengths[steps];
+    ctx.font = font(38);
+    const widths = letters.map(letter => ctx.measureText(letter).width + 3);
+    const total = widths.reduce((sum, width) => sum + width, 0);
+    const scale = Math.min(1, available / total);
+    ctx.font = font(38 * scale);
+    let distance = (available - total * scale) / 2;
+    let i = 1;
+    letters.forEach((letter, index) => {
+      const advance = widths[index] * scale;
+      const middle = distance + advance / 2;
+      while (i < steps && lengths[i] < middle) i++;
+      const fraction = (middle - lengths[i - 1]) / (lengths[i] - lengths[i - 1]);
+      const angle = angleAt(i - 1 + fraction);
+      const side = bottom ? 1 : -1;
+      ctx.save();
+      ctx.translate(rx * Math.sin(angle), side * ry * Math.cos(angle));
+      ctx.rotate(Math.atan2(-side * ry * Math.sin(angle), rx * Math.cos(angle)));
+      ctx.fillText(letter, 0, 0);
+      ctx.restore();
+      distance += advance;
+    });
+  }
+
+  // Reuse one deterministic wear pattern so changing the angle rotates the ink and wear together.
+  const wear = new Path2D();
+  const patches = [];
+  let seed = 731;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let group = 0; group < 100; group++) {
+    const patch = new Path2D();
+    for (let i = 0; i < 60; i++) {
+      const x = (random() - 0.5) * 800;
+      const y = (random() - 0.5) * 780;
+      const radius = 0.45 + random() * 2.2;
+      patch.moveTo(x + radius, y);
+      patch.ellipse(x, y, radius, radius * 0.62, 0, 0, tau);
+      patch.closePath();
+    }
+    patches.push(patch);
+  }
+
+  function render() {
+    const rectangular = controls.style.value === 'rect';
+    const oval = controls.style.value === 'oval';
+    const top = controls.top.value.trim();
+    const bottom = controls.bottom.value.trim();
+    const center = controls.date.checked
+      ? dateFormat.format(new Date()).toUpperCase()
+      : controls.center.value.trim();
+    const rotation = Number(controls.rotation.value);
+    const distress = Number(controls.texture.value);
+    controls.center.disabled = controls.date.checked;
+    get('rotation-value').value = `${rotation}°`;
+    get('texture-value').value = `${distress}%`;
+    canvas.setAttribute('aria-label', [controls.style.selectedOptions[0].text, top, center, bottom].filter(Boolean).join(', '));
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(800, 800);
+    ctx.scale(1.8, 1.8);
+    ctx.rotate(rotation * Math.PI / 180);
+    ctx.fillStyle = ctx.strokeStyle = controls.ink.value;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+
+    if (rectangular) {
+      ctx.lineWidth = 10;
+      ctx.strokeRect(-374, -155, 748, 310);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(-362, -143, 724, 286);
+      line(-342, -76, 342, -76, 3);
+      line(-342, 76, 342, 76, 3);
+      flatText(top, -109, 34, 660);
+      flatText(center, 0, 105, 668);
+      flatText(bottom, 110, 34, 660);
+    } else {
+      const rx = oval ? 380 : 336;
+      const ry = oval ? 240 : 336;
+      ring(rx, ry, 10);
+      ring(rx - 12, ry - 12, 2.5);
+      ring(rx - 85, ry - 85, 4);
+      arcText(top, rx - 48, ry - 48, false);
+      arcText(bottom, rx - 48, ry - 48, true);
+      for (const x of [48 - rx, rx - 48]) {
+        ctx.beginPath();
+        ctx.arc(x, 0, 7, 0, tau);
+        ctx.fill();
+      }
+      line(-92, -55, 92, -55, 3);
+      line(-92, 55, 92, 55, 3);
+      flatText(center, 0, 78, (rx - 104) * 2);
+    }
+
+    if (distress) {
+      const mask = new Path2D(wear);
+      for (let i = 0; i < distress; i++) mask.addPath(patches[i]);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fill(mask);
+    }
+    ctx.restore();
+  }
+
+  root.addEventListener('input', () => {
+    status.textContent = '';
+    render();
+  });
+  download.addEventListener('click', () => {
+    render();
+    const link = document.createElement('a');
+    link.download = `business-stamp-${controls.style.value}.png`;
+    link.href = canvas.toDataURL('image/png');
+    root.appendChild(link);
+    link.click();
+    link.remove();
+    status.textContent = 'PNG download requested.';
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && controls.date.checked) render();
+  });
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How do I make a PAID stamp with today’s date?</summary><p>Choose the rectangular style, enter PAID as the top text, and enable “Use today’s date in the center.” Add a department or invoice reference on the bottom line. The date comes from your device, and the downloaded PNG keeps the date shown at export.</p></details>
+  <details><summary>How do I export a clean business seal with a transparent background?</summary><p>Set ink distress to 0% for solid lettering and borders, then choose “Download transparent PNG.” The checkerboard previews transparency and disappears in the exported 1600 × 1600 image.</p></details>
+  <details><summary>How can I stamp and sign PDFs offline on iPhone?</summary><p>Use this maker to design a reusable stamp image. For offline PDF stamping and signing on iPhone, use the companion app <a href="https://apps.apple.com/app/id6843859618">SignStamp: Ink &amp; PDF Signer</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>SignStamp: Ink & PDF Signer</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843859618" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../private-period-cycle-calculator/"><strong>100% Private Period & Cycle Phase Calculator</strong><span>Health & Wellness · Powered by CycleBloom</span></a>
+      <a class="tool-link" href="../tdee-protein-macro-calculator/"><strong>TDEE Calories & High-Protein Macro Calculator</strong><span>Fitness & Nutrition · Powered by MacroCraft</span></a>
+      <a class="tool-link" href="../photo-watermark-maker/"><strong>Instant Photo Watermark & Brand Stamp Tool</strong><span>Creator & Photo · Powered by WatermarkPro</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843859618" target="_blank" rel="noopener">SignStamp on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nurse & Shift Worker Overtime + Night Differential Pay Calculator | ShiftAudit</title>
+  <meta name="description" content="Verify every paycheck! Calculate regular hours, 1.5x/2x overtime, night & weekend shift differentials, call-back pay, and estimated net take-home pay.">
+  <meta name="keywords" content="nurse overtime pay calculator,shift differential calculator,12 hour shift paycheck audit,night shift pay calculator">
+  <meta name="apple-itunes-app" content="app-id=6843642752">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/nurse-shift-overtime-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nurse & Shift Worker Overtime + Night Differential Pay Calculator">
+  <meta property="og:description" content="Verify every paycheck! Calculate regular hours, 1.5x/2x overtime, night & weekend shift differentials, call-back pay, and estimated net take-home pay.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/nurse-shift-overtime-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nurse & Shift Worker Overtime + Night Differential Pay Calculator">
+  <meta name="twitter:description" content="Verify every paycheck! Calculate regular hours, 1.5x/2x overtime, night & weekend shift differentials, call-back pay, and estimated net take-home pay.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #3b82f6; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Shift Pay, Overtime & Night Differential Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/nurse-shift-overtime-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Verify every paycheck! Calculate regular hours, 1.5x/2x overtime, night & weekend shift differentials, call-back pay, and estimated net take-home pay."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ShiftAudit: Nurse & Shift Pay",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843642752",
+      "url": "https://apps.apple.com/app/id6843642752",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843642752" target="_blank" rel="noopener">Get ShiftAudit for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Career & Finance · 100% Free &amp; Private in Browser</span>
+      <h1>Shift Pay, Overtime & Night Differential Calculator</h1>
+      <p class="lead">Verify every paycheck! Calculate regular hours, 1.5x/2x overtime, night & weekend shift differentials, call-back pay, and estimated net take-home pay.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>Shift Pay, Overtime &amp; Night Differential Calculator</h2>
+  <p>Estimate one paycheck in US dollars. Enter regular, overtime, and double-time hours separately. Night and weekend hours can overlap either pay category or each other.</p>
+
+  <h3>Schedule presets</h3>
+  <button type="button" class="btn-ghost" data-schedule="3">3 × 12-hour shifts</button>
+  <button type="button" class="btn-ghost" data-schedule="4">4 × 12-hour shifts</button>
+  <p>Presets assume one week of night shifts, one weekend shift, and time-and-a-half after 40 paid hours. They use your current meal break and pay rates.</p>
+
+  <div class="grid-2">
+    <label>Base hourly rate ($/hr)
+      <input id="sp-rate" type="number" min="0" step="any" value="42">
+    </label>
+    <label>Shifts in this paycheck
+      <input id="sp-shifts" type="number" min="1" step="1" value="3">
+    </label>
+    <label>Unpaid meal (minutes per shift)
+      <input id="sp-meal" type="number" min="0" step="any" value="30" aria-describedby="sp-meal-note">
+    </label>
+    <label>Total on-call or charge bonus ($)
+      <input id="sp-bonus" type="number" min="0" step="any" value="75">
+    </label>
+  </div>
+
+  <h3>Hours by pay category</h3>
+  <p id="sp-meal-note">Enter these hours before unpaid meals. The calculator deducts meals from regular hours first, then overtime, then double time. If you already have paid hours from your timecard, set meal minutes to zero.</p>
+  <div class="grid-3">
+    <label>Regular hours
+      <input id="sp-regular" type="number" min="0" step="any" value="36">
+    </label>
+    <label>Overtime hours (1.5×)
+      <input id="sp-ot" type="number" min="0" step="any" value="0">
+    </label>
+    <label>Double-time hours (2×)
+      <input id="sp-double" type="number" min="0" step="any" value="0">
+    </label>
+  </div>
+
+  <h3>Shift differentials</h3>
+  <p>Use paid hours eligible for each premium, excluding unpaid meals. Each premium adds a flat amount per eligible hour.</p>
+  <div class="grid-2">
+    <label>Night differential (+$/hr)
+      <input id="sp-night-rate" type="number" min="0" step="any" value="4.50">
+    </label>
+    <label>Eligible night hours
+      <input id="sp-night-hours" type="number" min="0" step="any" value="34.5">
+    </label>
+    <label>Weekend differential (+$/hr)
+      <input id="sp-weekend-rate" type="number" min="0" step="any" value="3">
+    </label>
+    <label>Eligible weekend hours
+      <input id="sp-weekend-hours" type="number" min="0" step="any" value="11.5">
+    </label>
+  </div>
+
+  <p><label>Estimated tax rate <output id="sp-tax-label" for="sp-tax">22%</output>
+    <input id="sp-tax" type="range" min="0" max="100" step="0.5" value="22" style="accent-color:#3b82f6">
+  </label></p>
+
+  <h3>Paycheck audit</h3>
+  <p id="sp-status" role="status" aria-live="polite"></p>
+  <div id="sp-results">
+    <div class="grid-3">
+      <div class="metric-box"><div class="metric-label">Gross pay</div><strong class="metric-val" id="sp-gross"></strong></div>
+      <div class="metric-box"><div class="metric-label">Estimated net pay</div><strong class="metric-val" id="sp-net"></strong></div>
+      <div class="metric-box"><div class="metric-label">Effective blended hourly rate</div><strong class="metric-val" id="sp-blended"></strong></div>
+    </div>
+    <table>
+      <caption>Itemized earnings and estimated tax</caption>
+      <thead><tr><th scope="col">Pay item</th><th scope="col">Calculation</th><th scope="col">Amount</th></tr></thead>
+      <tbody id="sp-lines"></tbody>
+    </table>
+    <p id="sp-hours"></p>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const field = key => root.querySelector('#sp-' + key);
+  const value = key => field(key).valueAsNumber;
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
+  const format = n => number.format(n);
+  const cents = amount => Math.round((amount + Number.EPSILON) * 100);
+  const dollars = amount => money.format(amount / 100);
+  const precision = n => Number(n.toFixed(10));
+
+  function error(message) {
+    field('results').hidden = true;
+    field('status').textContent = message;
+  }
+
+  function render() {
+    field('tax-label').textContent = format(value('tax')) + '%';
+    for (const input of root.querySelectorAll('input[type="number"]')) {
+      if (!Number.isFinite(input.valueAsNumber) || !input.validity.valid) {
+        error(input.id === 'sp-shifts'
+          ? 'Enter a whole number of shifts, at least one.'
+          : 'Enter a number of zero or more for ' + input.parentElement.textContent.trim() + '.');
+        return;
+      }
+    }
+
+    const meal = value('shifts') * value('meal') / 60;
+    const scheduled = value('regular') + value('ot') + value('double');
+    const paid = precision(scheduled - meal);
+    if (paid < 0) {
+      error('Unpaid meal hours exceed scheduled hours. Check the shift count, meal length, and hours.');
+      return;
+    }
+    if (precision(value('night-hours') - paid) > 0 || precision(value('weekend-hours') - paid) > 0) {
+      error('Each differential can cover up to ' + format(paid) + ' paid hours. Adjust the eligible hours.');
+      return;
+    }
+
+    let remainingMeal = meal;
+    const rows = [];
+    function addPay(label, hours, rate) {
+      rows.push([label, format(hours) + ' hr × ' + money.format(rate), cents(hours * rate)]);
+    }
+    for (const [key, label, multiplier] of [
+      ['regular', 'Base pay', 1], ['ot', 'Overtime', 1.5], ['double', 'Double time', 2]
+    ]) {
+      const hours = value(key);
+      const deduction = Math.min(remainingMeal, hours);
+      addPay(label, precision(hours - deduction), value('rate') * multiplier);
+      remainingMeal -= deduction;
+    }
+    addPay('Night differential', value('night-hours'), value('night-rate'));
+    addPay('Weekend differential', value('weekend-hours'), value('weekend-rate'));
+    rows.push(['On-call / charge bonus', 'Paycheck total', cents(value('bonus'))]);
+    const gross = rows.reduce((sum, row) => sum + row[2], 0);
+    if (!Number.isSafeInteger(gross) || !Number.isFinite(paid)) {
+      error('These values exceed the calculator’s supported range.');
+      return;
+    }
+    const tax = Math.round(gross * (value('tax') / 100));
+    rows.push(['Estimated tax', format(value('tax')) + '% of gross pay', -tax || 0]);
+    const lines = field('lines');
+    lines.replaceChildren();
+    for (const [label, basis, amount] of rows) {
+      const row = lines.insertRow();
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.textContent = label;
+      row.appendChild(heading);
+      row.insertCell().textContent = basis;
+      row.insertCell().textContent = dollars(amount);
+    }
+    field('gross').textContent = dollars(gross);
+    field('net').textContent = dollars(gross - tax);
+    field('blended').textContent = paid > 0 ? dollars(gross / paid) + '/hr' : '—';
+    field('hours').textContent = format(scheduled) + ' scheduled hours − ' + format(meal) +
+      ' unpaid meal hours = ' + format(paid) + ' paid hours.';
+    field('status').textContent = '';
+    field('results').hidden = false;
+  }
+
+  root.addEventListener('input', render);
+  for (const button of root.querySelectorAll('[data-schedule]')) {
+    button.addEventListener('click', () => {
+      const minutes = value('meal');
+      if (!Number.isFinite(minutes) || minutes < 0 || minutes > 720) {
+        error('For a 12-hour preset, enter a meal length between 0 and 720 minutes.');
+        return;
+      }
+      const shifts = Number(button.dataset.schedule);
+      const paidShift = 12 - minutes / 60;
+      const paidWeek = paidShift * shifts;
+      const overtime = precision(Math.max(0, paidWeek - 40));
+      field('shifts').value = shifts;
+      field('regular').value = precision(12 * shifts - overtime);
+      field('ot').value = overtime;
+      field('double').value = 0;
+      field('night-hours').value = precision(paidWeek);
+      field('weekend-hours').value = precision(paidShift);
+      render();
+    });
+  }
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How much overtime does a 4 × 12-hour nursing schedule include?</summary><p>With a 30-minute unpaid meal each shift, four 12-hour shifts give you 46 paid hours. The preset assigns 40 to regular pay and six to overtime. If your employer uses daily overtime or a different workweek, enter the categories from your timecard.</p></details>
+  <details><summary>How do night and weekend differentials affect overtime pay?</summary><p>This estimate applies 1.5× or 2× to your base rate and adds each differential separately. For example, one paid hour eligible for both a $4.50 night premium and a $3 weekend premium earns an extra $7.50. If your payroll includes premiums in the overtime rate, your pay stub may show a different amount.</p></details>
+  <details><summary>How can I audit my shift pay offline on iPhone?</summary><p><a href="https://apps.apple.com/app/id6843642752">ShiftAudit: Nurse &amp; Shift Pay</a> takes the paycheck audit offline on iPhone. Compare gross earnings with your pay stub first. The calculator estimates net pay using one tax percentage, so benefits, retirement contributions, and actual withholding can change your deposit.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>ShiftAudit: Nurse & Shift Pay</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843642752" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../plywood-sheet-cut-optimizer/"><strong>2D Plywood Sheet Cut Optimizer & Layout</strong><span>Woodworking & Trades · Powered by PlyNest</span></a>
+      <a class="tool-link" href="../iphone-mockup-frame-generator/"><strong>iPhone Mockup & Gradient Screenshot Framer</strong><span>Creator & Design · Powered by MockupCraft</span></a>
+      <a class="tool-link" href="../product-photo-studio-framer/"><strong>Product Photo Aspect Ratio & White-Studio Framer</strong><span>E-Commerce & Photo · Powered by CutoutLab</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843642752" target="_blank" rel="noopener">ShiftAudit on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

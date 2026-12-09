@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quit Vaping & Smoking Money Saved + Health Recovery Calculator | QuitPulse</title>
+  <meta name="description" content="Calculate exact money saved in 30 days, 1 year, and 5 years after quitting vaping or smoking, plus your live cardiovascular and lung recovery milestones.">
+  <meta name="keywords" content="quit vaping calculator,money saved quitting smoking,nicotine recovery timeline,vape cost calculator">
+  <meta name="apple-itunes-app" content="app-id=6843681441">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/quit-vaping-savings-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quit Vaping & Smoking Money Saved + Health Recovery Calculator">
+  <meta property="og:description" content="Calculate exact money saved in 30 days, 1 year, and 5 years after quitting vaping or smoking, plus your live cardiovascular and lung recovery milestones.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/quit-vaping-savings-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quit Vaping & Smoking Money Saved + Health Recovery Calculator">
+  <meta name="twitter:description" content="Calculate exact money saved in 30 days, 1 year, and 5 years after quitting vaping or smoking, plus your live cardiovascular and lung recovery milestones.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #14b8a6; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Quit Vaping Savings & Recovery Timeline",
+      "url": "https://ly-wang19.github.io/ios-tools/quit-vaping-savings-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Calculate exact money saved in 30 days, 1 year, and 5 years after quitting vaping or smoking, plus your live cardiovascular and lung recovery milestones."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "QuitPulse: Quit Vape & Habits",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843681441",
+      "url": "https://apps.apple.com/app/id6843681441",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843681441" target="_blank" rel="noopener">Get QuitPulse for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Health & Habits · 100% Free &amp; Private in Browser</span>
+      <h1>Quit Vaping Savings & Recovery Timeline</h1>
+      <p class="lead">Calculate exact money saved in 30 days, 1 year, and 5 years after quitting vaping or smoking, plus your live cardiovascular and lung recovery milestones.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>Quit Vaping Savings &amp; Recovery Timeline</h2>
+  <p>Enter when you quit and what you used to spend. The example starts three days ago. Change any input to update your results.</p>
+
+  <div class="grid-2">
+    <label>Quit date and time (local)
+      <input id="qp-quit" type="datetime-local" required>
+    </label>
+    <label>What did you quit?
+      <select id="qp-product">
+        <option value="vape">Vaping</option>
+        <option value="smoke">Cigarettes</option>
+      </select>
+    </label>
+    <label>Currency
+      <select id="qp-currency">
+        <option value="USD">US dollar ($)</option>
+        <option value="EUR">Euro (€)</option>
+      </select>
+    </label>
+    <label>Estimate spending from
+      <select id="qp-method">
+        <option value="daily">Daily spending</option>
+        <option value="weekly">Weekly quantity and unit price</option>
+      </select>
+    </label>
+    <label id="qp-daily-field"><span id="qp-daily-label">Daily spending ($)</span>
+      <input id="qp-daily" type="number" min="0" step="any" value="6" required>
+    </label>
+    <label><span id="qp-quantity-label">Pods per week</span>
+      <input id="qp-quantity" type="number" min="0" step="any" value="3" required>
+    </label>
+    <label id="qp-price-field" hidden><span id="qp-price-label">Price per pod ($)</span>
+      <input id="qp-price" type="number" min="0" step="any" value="14" required>
+    </label>
+    <label><span id="qp-use-label">Puffs per day</span>
+      <input id="qp-use" type="number" min="0" step="any" value="120" required>
+    </label>
+  </div>
+  <p id="qp-error" role="status"></p>
+
+  <div id="qp-results">
+    <h3>Your progress so far</h3>
+    <div class="grid-2">
+      <div class="metric-box"><div class="metric-label">Time nicotine-free</div><strong class="metric-val" id="qp-time"></strong></div>
+      <div class="metric-box"><div class="metric-label">Money saved</div><strong class="metric-val" id="qp-saved"></strong></div>
+      <div class="metric-box"><div class="metric-label" id="qp-stock-label">Pods avoided</div><strong class="metric-val" id="qp-stock"></strong></div>
+      <div class="metric-box"><div class="metric-label" id="qp-count-label">Puffs avoided</div><strong class="metric-val" id="qp-count"></strong></div>
+    </div>
+    <p>Time nicotine-free assumes you stopped all nicotine at the time entered. Avoided quantities are estimates based on your previous use.</p>
+
+    <h3>What your savings could become</h3>
+    <table style="width:100%;text-align:left;font-variant-numeric:tabular-nums">
+      <thead><tr><th scope="col">From quit date</th><th scope="col">Cash saved</th><th scope="col">Invested at 7%</th></tr></thead>
+      <tbody id="qp-projections"></tbody>
+    </table>
+    <p>Each projection deposits one day’s savings at the end of each day. The investment illustration assumes a steady 7% effective annual return, compounded daily, before fees and taxes. Actual returns vary.</p>
+
+    <h3>Recovery timeline</h3>
+    <p>Open a milestone to see what it means. Each bar shows elapsed time toward a reference point. Recovery varies by person. Smoke-related milestones apply if you also stopped smoking.</p>
+    <div id="qp-milestones"></div>
+  </div>
+</section>
+<script>
+(() => {
+  "use strict";
+  const root = document.getElementById("tool-app");
+  const el = key => root.querySelector("#qp-" + key);
+  const day = 86400000;
+  const integer = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  const decimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+  const localMinute = date => {
+    const pad = n => String(n).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  };
+  el("quit").value = localMinute(new Date(Date.now() - 3 * day));
+
+  const horizons = [["1 month (30 days)", 30], ["1 year", 365], ["5 years", 1825]].map(([label, days]) => {
+    const row = el("projections").insertRow();
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = label;
+    row.append(heading);
+    return { days, cash: row.insertCell(), invested: row.insertCell() };
+  });
+
+  const milestones = [
+    ["20 minutes", "Heart rate", 20 / 1440, "After stopping smoking, heart rate can begin to fall within minutes. Nicotine can also temporarily raise heart rate when vaping. Timing varies."],
+    ["24 hours", "Carbon monoxide drop", 1, "After your last cigarette, carbon monoxide from smoke falls as your body clears it. This marker concerns exposure to combustion smoke."],
+    ["72 hours", "Nicotine clearance", 3, "After three days without nicotine, most nicotine itself has typically cleared. Its breakdown products and cravings can last longer. Patches, gum and other nicotine sources affect this timing."],
+    ["2 weeks", "Circulation", 14, "Two weeks marks the beginning of a period when circulation can improve after stopping smoking. Changes can continue over the following months."],
+    ["3 months", "Lung function", 90, "Lung function can improve during the first few months after quitting smoking. This 90-day marker cannot measure your personal lung function."],
+    ["1 year", "Heart risk", 365, "A commonly cited smoking-cessation estimate puts excess coronary heart disease risk roughly halfway toward that of a nonsmoker after a year. Estimates vary. A comparable one-year reduction has not been established for quitting vaping alone."]
+  ].map(([when, title, days, description], index) => {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    const name = document.createElement("span");
+    name.id = "qp-milestone-" + index;
+    name.textContent = when + " · " + title;
+    const status = document.createElement("span");
+    const bar = document.createElement("progress");
+    bar.max = 100;
+    bar.setAttribute("aria-labelledby", name.id);
+    bar.style.cssText = "display:block;width:100%;height:.65rem;accent-color:#14b8a6;margin:.4rem 0 .8rem";
+    summary.append(name, status, bar);
+    const note = document.createElement("p");
+    note.textContent = description;
+    details.append(summary, note);
+    el("milestones").append(details);
+    return { days, bar, status };
+  });
+
+  const profiles = {
+    vape: { quantity: "3", price: "14", use: "120" },
+    smoke: { quantity: "5", price: "8.40", use: "14" }
+  };
+  let product = "vape";
+  const rateLog = Math.log1p(0.07) / 365;
+
+  function render() {
+    const smoking = el("product").value === "smoke";
+    const unit = smoking ? "pack" : "pod";
+    const usage = smoking ? "Cigarettes" : "Puffs";
+    const weekly = el("method").value === "weekly";
+    const currency = el("currency").value;
+    const symbol = currency === "USD" ? "$" : "€";
+    const money = new Intl.NumberFormat("en-US", { style: "currency", currency });
+    el("daily-field").hidden = weekly;
+    el("price-field").hidden = !weekly;
+    el("daily").disabled = weekly;
+    el("price").disabled = !weekly;
+    el("daily-label").textContent = `Daily spending (${symbol})`;
+    el("quantity-label").textContent = smoking ? "Packs per week" : "Pods per week";
+    el("price-label").textContent = `Price per ${unit} (${symbol})`;
+    el("use-label").textContent = usage + " per day";
+    el("stock-label").textContent = smoking ? "Packs avoided" : "Pods avoided";
+    el("count-label").textContent = usage + " avoided";
+
+    const now = new Date();
+    el("quit").max = localMinute(now);
+    const start = new Date(el("quit").value).getTime();
+    const quantity = el("quantity").valueAsNumber;
+    const uses = el("use").valueAsNumber;
+    const daily = weekly ? quantity / 7 * el("price").valueAsNumber : el("daily").valueAsNumber;
+    const days = (now.getTime() - start) / day;
+    let error = "";
+    if (!Number.isFinite(start) || days < 0 || !el("quit").validity.valid) {
+      error = "Choose a valid quit date and time in the past or present.";
+    } else if (["quantity", "use", weekly ? "price" : "daily"].some(key => !el(key).validity.valid)) {
+      error = "Enter a number of zero or more for each visible amount.";
+    } else if (![daily * Math.max(2200, days), quantity * (days / 7), uses * days].every(Number.isFinite)) {
+      error = "These amounts are too large to calculate. Enter smaller values.";
+    }
+    if (el("error").textContent !== error) el("error").textContent = error;
+    el("results").hidden = Boolean(error);
+    if (error) return;
+
+    const wholeDays = Math.floor(days);
+    const hours = Math.floor(days * 24) % 24;
+    el("time").textContent = `${integer.format(wholeDays)} ${wholeDays === 1 ? "day" : "days"}, ${hours} ${hours === 1 ? "hour" : "hours"}`;
+    el("saved").textContent = money.format(daily * days);
+    el("stock").textContent = decimal.format(quantity * (days / 7));
+    el("count").textContent = integer.format(Math.floor(uses * days));
+    for (const row of horizons) {
+      row.cash.textContent = money.format(daily * row.days);
+      row.invested.textContent = money.format(daily * (Math.expm1(rateLog * row.days) / Math.expm1(rateLog)));
+    }
+    for (const item of milestones) {
+      const percent = Math.min(100, days / item.days * 100);
+      item.bar.value = percent;
+      item.status.textContent = percent === 100 ? " · Time reached" : ` · ${Math.floor(percent)}%`;
+    }
+  }
+
+  function update() {
+    const selected = el("product").value;
+    if (selected !== product) {
+      for (const key of ["quantity", "price", "use"]) {
+        profiles[product][key] = el(key).value;
+        el(key).value = profiles[selected][key];
+      }
+      product = selected;
+    }
+    render();
+  }
+  root.addEventListener("input", update);
+  root.addEventListener("change", update);
+  render();
+  window.setInterval(render, 1000);
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How much money can I save by quitting vaping?</summary><p>Multiply your usual daily spend by the time since you quit. For example, three $14 pods per week cost $6 per day, adding up to $180 over 30 days. Use your own prices here, then continue tracking your quit journey offline on iPhone with QuitPulse: Quit Vape &amp; Habits.</p></details>
+  <details><summary>How does the 7% investment projection work?</summary><p>The calculator adds your avoided spending each evening and applies a daily growth rate equivalent to 7% per year. Compare that estimate with the cash column to see how much comes from the deposits themselves. QuitPulse: Quit Vape &amp; Habits gives you an offline iPhone companion for the daily habit behind those savings.</p></details>
+  <details><summary>Is the recovery timeline the same for quitting vaping and smoking?</summary><p>Nicotine clearance depends on when you last used nicotine from any source. Carbon monoxide, circulation, lung function and one-year heart risk estimates come from research on stopping smoking. Use the milestones as time markers and follow your quit journey offline on iPhone with <a href="https://apps.apple.com/app/id6843681441">QuitPulse: Quit Vape &amp; Habits</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>QuitPulse: Quit Vape & Habits</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843681441" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../35mm-film-grain-preview/"><strong>35mm Analog Film Grain & Border Simulator</strong><span>Photo & Film · Powered by FilmGrainLab</span></a>
+      <a class="tool-link" href="../private-period-cycle-calculator/"><strong>100% Private Period & Cycle Phase Calculator</strong><span>Health & Wellness · Powered by CycleBloom</span></a>
+      <a class="tool-link" href="../nurse-shift-overtime-calculator/"><strong>Shift Pay, Overtime & Night Differential Calculator</strong><span>Career & Finance · Powered by ShiftAudit</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843681441" target="_blank" rel="noopener">QuitPulse on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

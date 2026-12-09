@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free TDEE, Daily Protein & Macro Split Calculator | MacroCraft</title>
+  <meta name="description" content="Calculate exact BMR, Total Daily Energy Expenditure (Mifflin-St Jeor), and tailored Protein/Carbs/Fat grams for fat loss, body recomposition, or lean bulk.">
+  <meta name="keywords" content="tdee calculator,macro calculator protein carbs fat,mifflin st jeor calories,body recomposition macros">
+  <meta name="apple-itunes-app" content="app-id=6843861637">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/tdee-protein-macro-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free TDEE, Daily Protein & Macro Split Calculator">
+  <meta property="og:description" content="Calculate exact BMR, Total Daily Energy Expenditure (Mifflin-St Jeor), and tailored Protein/Carbs/Fat grams for fat loss, body recomposition, or lean bulk.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/tdee-protein-macro-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free TDEE, Daily Protein & Macro Split Calculator">
+  <meta name="twitter:description" content="Calculate exact BMR, Total Daily Energy Expenditure (Mifflin-St Jeor), and tailored Protein/Carbs/Fat grams for fat loss, body recomposition, or lean bulk.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #22c55e; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TDEE Calories & High-Protein Macro Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/tdee-protein-macro-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Calculate exact BMR, Total Daily Energy Expenditure (Mifflin-St Jeor), and tailored Protein/Carbs/Fat grams for fat loss, body recomposition, or lean bulk."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "MacroCraft: Protein & TDEE",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843861637",
+      "url": "https://apps.apple.com/app/id6843861637",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843861637" target="_blank" rel="noopener">Get MacroCraft for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Fitness & Nutrition · 100% Free &amp; Private in Browser</span>
+      <h1>TDEE Calories & High-Protein Macro Calculator</h1>
+      <p class="lead">Calculate exact BMR, Total Daily Energy Expenditure (Mifflin-St Jeor), and tailored Protein/Carbs/Fat grams for fat loss, body recomposition, or lean bulk.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>TDEE Calories &amp; High-Protein Macro Calculator</h2>
+  <p>Estimate your daily calorie needs, set a goal, and divide your macros across meals.</p>
+
+  <fieldset>
+    <legend>Your measurements</legend>
+    <label>Units
+      <select id="mc-units">
+        <option value="imperial" selected>Imperial · ft, in, lb</option>
+        <option value="metric">Metric · cm, kg</option>
+      </select>
+    </label>
+    <div class="grid-3">
+      <label>Sex used for BMR
+        <select id="mc-sex">
+          <option value="5" selected>Male</option>
+          <option value="-161">Female</option>
+        </select>
+      </label>
+      <label>Age in years
+        <input id="mc-age" type="number" min="18" step="1" value="30" required>
+      </label>
+    </div>
+    <div id="mc-imperial">
+      <div class="grid-3">
+        <label>Height in feet <input id="mc-ft" type="number" min="0" step="1" value="5" required></label>
+        <label>Additional inches <input id="mc-in" type="number" min="0" max="11.99" step="0.01" value="10" required></label>
+        <label>Weight in pounds <input id="mc-lb" type="number" min="0.01" step="any" value="175" required></label>
+      </div>
+    </div>
+    <div id="mc-metric" hidden>
+      <div class="grid-2">
+        <label>Height in centimeters <input id="mc-cm" type="number" min="0.01" step="any" value="177.8" required></label>
+        <label>Weight in kilograms <input id="mc-kg" type="number" min="0.01" step="any" value="79.38" required></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="grid-2">
+    <label>Usual activity level
+      <select id="mc-activity">
+        <option value="1.2">Sedentary · little exercise</option>
+        <option value="1.375">Lightly active · 1–3 days/week</option>
+        <option value="1.55" selected>Moderately active · 3–5 days/week</option>
+        <option value="1.725">Very active · hard exercise most days</option>
+        <option value="1.9">Extra active · demanding work and training</option>
+      </select>
+    </label>
+    <label>Calorie goal
+      <select id="mc-goal">
+        <option value="0.8">Aggressive Cut (−20%)</option>
+        <option value="0.85">Steady Cut (−15%)</option>
+        <option value="1" selected>Maintain/Recomp</option>
+        <option value="1.1">Lean Bulk (+10%)</option>
+      </select>
+    </label>
+  </div>
+
+  <p id="mc-status" role="status"></p>
+  <div id="mc-results" hidden>
+    <h3>Daily energy estimate</h3>
+    <div class="grid-3">
+      <div class="metric-box"><div class="metric-label">BMR · kcal/day</div><strong class="metric-val" id="mc-bmr"></strong></div>
+      <div class="metric-box"><div class="metric-label">TDEE · kcal/day</div><strong class="metric-val" id="mc-tdee"></strong></div>
+      <div class="metric-box" style="border-top:3px solid #22c55e"><div class="metric-label">Target · kcal/day</div><strong class="metric-val" id="mc-target"></strong></div>
+    </div>
+
+    <h3>High-protein macro split</h3>
+    <div role="img" id="mc-bar" style="display:flex;height:1rem;overflow:hidden;border-radius:1rem">
+      <span style="background:#22c55e"></span><span style="background:#60a5fa"></span><span style="background:#f59e0b"></span>
+    </div>
+    <p>Protein uses 2 g per kg of body weight, capped at 35% of target calories. Fat gets about 25%, and carbohydrates fill the balance.</p>
+    <label>Meals per day
+      <select id="mc-meals">
+        <option value="3">3 meals</option>
+        <option value="4" selected>4 meals</option>
+        <option value="5">5 meals</option>
+      </select>
+    </label>
+    <table style="width:100%;text-align:left">
+      <caption id="mc-caption"></caption>
+      <thead><tr><th scope="col">Macro</th><th scope="col">Daily</th><th scope="col">Per meal</th></tr></thead>
+      <tbody id="mc-rows"></tbody>
+      <tfoot><tr><th scope="row">Total energy</th><td id="mc-daily-total"></td><td id="mc-meal-total"></td></tr></tfoot>
+    </table>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const el = key => root.querySelector('#mc-' + key);
+  const num = key => el(key).valueAsNumber;
+  const fmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 6 });
+  const show = value => fmt.format(value);
+  let units = 'imperial';
+
+  function convertUnits(next) {
+    const toMetric = next === 'metric';
+    if (toMetric) {
+      const inches = num('ft') * 12 + num('in');
+      el('cm').value = el('ft').validity.valid && el('in').validity.valid
+        ? (inches * 2.54).toFixed(4) : '';
+      el('kg').value = el('lb').validity.valid ? (num('lb') * 0.45359237).toFixed(8) : '';
+    } else {
+      const inches = Math.round(num('cm') / 2.54 * 100);
+      const valid = el('cm').validity.valid;
+      el('ft').value = valid ? Math.floor(inches / 1200) : '';
+      el('in').value = valid ? (inches % 1200) / 100 : '';
+      el('lb').value = el('kg').validity.valid ? (num('kg') / 0.45359237).toFixed(6) : '';
+    }
+    units = next;
+    el('metric').hidden = !toMetric;
+    el('imperial').hidden = toMetric;
+  }
+
+  function render() {
+    const metric = units === 'metric';
+    const fields = metric ? ['age', 'cm', 'kg'] : ['age', 'ft', 'in', 'lb'];
+    const cm = metric ? num('cm') : (num('ft') * 12 + num('in')) * 2.54;
+    const kg = metric ? num('kg') : num('lb') * 0.45359237;
+    const bmr = 10 * kg + 6.25 * cm - 5 * num('age') + Number(el('sex').value);
+    const tdee = bmr * Number(el('activity').value);
+    const target = Math.round(tdee * Number(el('goal').value));
+    const valid = fields.every(key => el(key).validity.valid) && cm > 0 &&
+      bmr > 0 && Number.isSafeInteger(target * 100) && target > 0;
+    el('results').hidden = !valid;
+    const message = valid ? '' : 'Check your measurements. Enter an adult age in whole years and a positive height and weight.';
+    if (el('status').textContent !== message) el('status').textContent = message;
+    if (!valid) return;
+
+    el('bmr').textContent = show(Math.round(bmr));
+    el('tdee').textContent = show(Math.round(tdee));
+    el('target').textContent = show(target);
+    const meals = Number(el('meals').value);
+    // Round protein and fat first, then allocate every remaining kcal to carbs.
+    const protein = Math.round(Math.min(kg * 2, target * 0.35 / 4) * 10) / 10;
+    const fat = Math.round(target * 0.25 / 9 * 10) / 10;
+    const carbs = (target - protein * 4 - fat * 9) / 4;
+    const macros = [
+      ['Protein', protein, 4, '#22c55e'],
+      ['Carbs', carbs, 4, '#60a5fa'],
+      ['Fat', fat, 9, '#f59e0b']
+    ];
+    const rows = document.createDocumentFragment();
+    const shares = [];
+    macros.forEach(([name, grams, factor, color], i) => {
+      const kcal = grams * factor;
+      const percent = kcal / target * 100;
+      el('bar').children[i].style.width = percent + '%';
+      shares.push(name + ' ' + show(Math.round(percent * 10) / 10) + '%');
+      const row = document.createElement('tr');
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.textContent = name;
+      heading.style.borderLeft = '4px solid ' + color;
+      heading.style.paddingLeft = '0.4em';
+      row.appendChild(heading);
+      for (const divisor of [1, meals]) {
+        const cell = row.insertCell();
+        const g = divisor === 1 ? grams : Math.round(grams / divisor * 100) / 100;
+        const k = divisor === 1 ? kcal : Math.round(kcal / divisor * 100) / 100;
+        cell.textContent = show(g) + ' g · ' + show(k) + ' kcal';
+      }
+      rows.appendChild(row);
+    });
+    el('rows').replaceChildren(rows);
+    el('bar').setAttribute('aria-label', 'Daily calorie shares. ' + shares.join(', '));
+    el('caption').textContent = 'Daily totals and averages for ' + meals + ' equal meals';
+    el('daily-total').textContent = show(target) + ' kcal';
+    el('meal-total').textContent = show(Math.round(target / meals * 100) / 100) + ' kcal';
+  }
+
+  function update() {
+    if (el('units').value !== units) convertUnits(el('units').value);
+    render();
+  }
+  root.addEventListener('input', update);
+  root.addEventListener('change', update);
+  update();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How does this calculator estimate BMR and TDEE?</summary><p>For adults, the Mifflin–St Jeor equation estimates the calories your body uses at rest from your weight, height, age, and sex. Multiplying that estimate by your usual activity factor gives your total daily energy expenditure (TDEE). Choose the activity level that represents a typical week.</p></details>
+  <details><summary>How do cutting, maintenance, and lean bulking change my macros?</summary><p>A steady cut sets your calorie target 15% below estimated TDEE, an aggressive cut uses 20% below, and a lean bulk uses 10% above. Maintenance uses your estimated TDEE. Each goal starts with the same weight-based protein calculation and recalculates fat and carbohydrates to fit the calorie target.</p></details>
+  <details><summary>Can I split my protein target across meals and use the calculator offline on iPhone?</summary><p>Choose three, four, or five meals to see an equal share of your daily grams and calories at each meal. Per-meal values are rounded to two decimal places. For offline protein and TDEE planning on iPhone, use the companion iOS app <a href="https://apps.apple.com/app/id6843861637">MacroCraft: Protein &amp; TDEE</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>MacroCraft: Protein & TDEE</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843861637" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../decibel-noise-level-guide/"><strong>Live Sound & Sleep Noise Decibel Reference</strong><span>Sleep & Audio · Powered by SnorePulse</span></a>
+      <a class="tool-link" href="../chromatic-tuner-reference-tone/"><strong>Chromatic Pitch Reference & Guitar Tuner Tones</strong><span>Music & Audio · Powered by StrobeTune</span></a>
+      <a class="tool-link" href="../quit-vaping-savings-calculator/"><strong>Quit Vaping Savings & Recovery Timeline</strong><span>Health & Habits · Powered by QuitPulse</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843861637" target="_blank" rel="noopener">MacroCraft on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

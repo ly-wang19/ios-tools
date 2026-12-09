@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free 1RM One-Rep Max & Barbell Plate Loading Calculator | SetForge</title>
+  <meta name="description" content="Calculate estimated One-Rep Max (Epley & Brzycki), training percentage chart (60%-95%), and exact barbell plates per side in lb or kg instantly.">
+  <meta name="keywords" content="one rep max calculator,1rm calculator epley,barbell plate loader calculator,progressive overload weights">
+  <meta name="apple-itunes-app" content="app-id=6843861438">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/one-rep-max-plate-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free 1RM One-Rep Max & Barbell Plate Loading Calculator">
+  <meta property="og:description" content="Calculate estimated One-Rep Max (Epley & Brzycki), training percentage chart (60%-95%), and exact barbell plates per side in lb or kg instantly.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/one-rep-max-plate-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free 1RM One-Rep Max & Barbell Plate Loading Calculator">
+  <meta name="twitter:description" content="Calculate estimated One-Rep Max (Epley & Brzycki), training percentage chart (60%-95%), and exact barbell plates per side in lb or kg instantly.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #ef4444; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "1RM Strength & Barbell Plate Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/one-rep-max-plate-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Calculate estimated One-Rep Max (Epley & Brzycki), training percentage chart (60%-95%), and exact barbell plates per side in lb or kg instantly."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SetForge: Progressive Lift",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843861438",
+      "url": "https://apps.apple.com/app/id6843861438",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843861438" target="_blank" rel="noopener">Get SetForge for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Fitness & Strength · 100% Free &amp; Private in Browser</span>
+      <h1>1RM Strength & Barbell Plate Calculator</h1>
+      <p class="lead">Calculate estimated One-Rep Max (Epley & Brzycki), training percentage chart (60%-95%), and exact barbell plates per side in lb or kg instantly.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>1RM Strength &amp; Barbell Plate Calculator</h2>
+  <div role="tablist" aria-label="Strength tools">
+    <button type="button" class="btn" role="tab" id="sf-rm-tab" aria-selected="true" aria-controls="sf-rm">1RM Calculator</button>
+    <button type="button" class="btn-ghost" role="tab" id="sf-plates-tab" aria-selected="false" aria-controls="sf-plates" tabindex="-1">Visual Plate Loader</button>
+  </div>
+  <p>
+    <label for="sf-unit">Weight unit</label>
+    <select id="sf-unit"><option value="lb">Pounds (lb)</option><option value="kg">Kilograms (kg)</option></select>
+  </p>
+
+  <div role="tabpanel" id="sf-rm" aria-labelledby="sf-rm-tab">
+    <div class="grid-2">
+      <div><label for="sf-weight">Weight lifted (<span data-unit>lb</span>)</label><input id="sf-weight" type="number" min="0.01" step="any" value="185"></div>
+      <div><label for="sf-reps">Completed reps (1–15)</label><input id="sf-reps" type="number" min="1" max="15" step="1" value="5"></div>
+    </div>
+    <p id="sf-error" role="status"></p>
+    <div class="grid-3" aria-live="polite">
+      <div class="metric-box"><div class="metric-label">Epley 1RM</div><output class="metric-val" id="sf-epley"></output></div>
+      <div class="metric-box"><div class="metric-label">Brzycki 1RM</div><output class="metric-val" id="sf-brzycki"></output></div>
+      <div class="metric-box"><div class="metric-label">Average 1RM</div><output class="metric-val" id="sf-average" style="color:#ef4444"></output></div>
+    </div>
+    <h3>Training loads</h3>
+    <table style="width:100%;text-align:left;font-variant-numeric:tabular-nums">
+      <caption>Based on your average 1RM. Rep targets are approximate and vary by lift and lifter.</caption>
+      <thead><tr><th scope="col">% of 1RM</th><th scope="col">Load (<span data-unit>lb</span>)</th><th scope="col">Target reps</th></tr></thead>
+      <tbody id="sf-loads"></tbody>
+    </table>
+  </div>
+
+  <div role="tabpanel" id="sf-plates" aria-labelledby="sf-plates-tab" hidden>
+    <div class="grid-2">
+      <div><label for="sf-target">Target total weight (<span data-unit>lb</span>)</label><input id="sf-target" type="number" min="0.01" step="any" value="225"></div>
+      <div><label for="sf-bar">Empty bar weight (<span data-unit>lb</span>)</label><input id="sf-bar" type="number" min="0.01" step="any" value="45"></div>
+    </div>
+    <p id="sf-stock"></p>
+    <p id="sf-result" role="status"></p>
+    <svg id="sf-sleeve" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="100%" role="img" aria-label="Right barbell sleeve" style="display:block;max-width:680px"></svg>
+    <p id="sf-list"></p>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const get = id => root.querySelector('#sf-' + id);
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const activate = index => tabs.forEach((tab, i) => {
+    const active = index === i;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    tab.className = active ? 'btn' : 'btn-ghost';
+    tab.style.boxShadow = active ? 'inset 0 -3px #ef4444' : '';
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activate(i));
+    tab.addEventListener('keydown', event => {
+      const next = {ArrowRight: 1-i, ArrowLeft: 1-i, Home: 0, End: 1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      activate(next);
+      tabs[next].focus();
+    });
+  });
+
+  let unit = 'lb';
+  const format = new Intl.NumberFormat('en-US', {maximumFractionDigits: 3});
+  const show = value => format.format(value);
+  const read = id => get(id).valueAsNumber;
+  const repTargets = ['25–30', '20–25', '15–20', '12–15', '10–12', '8–10', '6–8', '5–6', '3–4', '1–2', '1'];
+
+  function renderStrength() {
+    const weight = read('weight'), reps = read('reps');
+    const valid = weight >= 0.01 && Number.isInteger(reps) && reps >= 1 && reps <= 15;
+    const epley = reps === 1 ? weight : weight * (1 + reps / 30);
+    const brzycki = weight * (36 / (37 - reps));
+    const average = epley / 2 + brzycki / 2;
+    const ready = valid && Number.isFinite(average);
+    get('error').textContent = ready ? '' : 'Enter a positive lift weight of at least 0.01 and a whole rep count from 1 to 15.';
+    [epley, brzycki, average].forEach((value, i) => {
+      get(['epley','brzycki','average'][i]).textContent = ready ? value.toLocaleString('en-US', {maximumFractionDigits:1}) + ' ' + unit : '—';
+    });
+    const rows = get('loads');
+    rows.replaceChildren();
+    if (!ready) return;
+    repTargets.forEach((target, i) => {
+      const percent = 50 + 5 * i;
+      const row = rows.insertRow();
+      [percent + '%', (average * (percent / 100)).toLocaleString('en-US', {maximumFractionDigits:1}), target].forEach(value => {
+        row.insertCell().textContent = value;
+      });
+    });
+  }
+
+  const stocks = {
+    lb: [45, 35, 25, 10, 5, 2.5],
+    kg: [25, 20, 15, 10, 5, 2.5, 1.25]
+  };
+  const colors = ['#ef4444','#2563eb','#eab308','#15803d','#64748b','#78350f','#7c3aed'];
+  function svgNode(tag, attrs, label) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([key,value]) => node.setAttribute(key,value));
+    if (label !== undefined) node.textContent = label;
+    return node;
+  }
+
+  function renderPlates() {
+    const target = read('target'), bar = read('bar');
+    const stock = stocks[unit], svg = get('sleeve');
+    get('stock').textContent = 'Available plate pairs (' + unit + '): ' + stock.join(', ') + '. Assumes enough pairs of each size and excludes collars.';
+    svg.replaceChildren();
+    get('list').textContent = '';
+    if (!(bar >= 0.01 && target >= bar) || target > 10000) {
+      get('result').textContent = 'Enter a positive bar weight of at least 0.01 and a target between the bar weight and 10,000 ' + unit + '.';
+      return;
+    }
+    const step = stock[stock.length - 1];
+    const rawSteps = (target - bar) / (2 * step);
+    const steps = Math.floor(rawSteps + 1e-10);
+    const sizes = stock.map(size => Math.round(size / step));
+    const best = new Uint16Array(steps + 1), pick = new Uint8Array(steps + 1);
+    for (let n = 1; n <= steps; n++) {
+      best[n] = 65535;
+      sizes.forEach((size, i) => {
+        if (size <= n && best[n-size] + 1 < best[n]) {
+          best[n] = best[n-size] + 1;
+          pick[n] = i;
+        }
+      });
+    }
+    const counts = stock.map(() => 0);
+    for (let n = steps; n > 0; n -= sizes[pick[n]]) counts[pick[n]]++;
+    const total = bar + steps * 2 * step;
+    const exact = Math.abs(rawSteps - steps) < 1e-10;
+    get('result').textContent = (exact ? 'Exact load: ' : 'Closest load below target: ') + show(total) + ' ' + unit + ' total · ' + show(steps * step) + ' ' + unit + ' in plates per side.';
+    const list = stock.flatMap((size,i) => counts[i] ? [counts[i] + ' × ' + size + ' ' + unit] : []);
+    get('list').textContent = list.length ? 'Each side, from the bar outward: ' + list.join(' + ') + '.' : 'Empty bar. No plates needed.';
+    svg.setAttribute('aria-label', 'Right sleeve. ' + get('list').textContent);
+    svg.append(svgNode('rect',{x:8,y:73,width:457,height:14,rx:5,fill:'#94a3b8'}),svgNode('rect',{x:50,y:57,width:14,height:46,rx:3,fill:'#475569'}));
+    const width = Math.min(36, 380 / Math.max(1,best[steps]));
+    let x = 65;
+    stock.forEach((size,i) => {
+      const height = 136 - i * 13;
+      for (let j = 0; j < counts[i]; j++) {
+        const plate = svgNode('rect',{x,y:80-height/2,width:width*0.94,height,rx:Math.min(4,width/5),fill:colors[i],stroke:'#1e293b','stroke-width':Math.min(1,width/8)});
+        plate.append(svgNode('title',{},size + ' ' + unit));
+        svg.append(plate);
+        if (width >= 24) svg.append(svgNode('text',{x:x+width*0.47,y:84,'text-anchor':'middle','font-size':11,'font-weight':700,fill:i===2?'#111827':'white'},String(size)));
+        x += width;
+      }
+    });
+  }
+
+  get('unit').addEventListener('change', () => {
+    const next = get('unit').value;
+    if (next === unit) return;
+    const factor = next === 'kg' ? 0.45359237 : 1 / 0.45359237;
+    const standard = read('bar') === (unit === 'lb' ? 45 : 20);
+    ['weight','target','bar'].forEach(id => {
+      const value = read(id);
+      if (Number.isFinite(value)) get(id).value = String(Number((value * factor).toFixed(6)));
+    });
+    unit = next;
+    if (standard) get('bar').value = unit === 'lb' ? '45' : '20';
+    root.querySelectorAll('[data-unit]').forEach(el => el.textContent = unit);
+    renderStrength();
+    renderPlates();
+  });
+  ['weight','reps'].forEach(id => get(id).addEventListener('input', renderStrength));
+  ['target','bar'].forEach(id => get(id).addEventListener('input', renderPlates));
+  activate(0);
+  renderStrength();
+  renderPlates();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How is my estimated one-rep max calculated?</summary><p>Epley multiplies weight by (1 + reps ÷ 30). Brzycki multiplies weight by 36 ÷ (37 − reps). For a single completed rep, the calculator uses the lifted weight for both estimates. The training table uses the average of the two results. A challenging set of fewer reps generally gives a better estimate than a long set.</p></details>
+  <details><summary>How does the barbell plate calculator handle an uneven target?</summary><p>It subtracts the empty bar and divides the remaining weight equally between both sleeves. It finds the fewest plates per side using the listed sizes. If the target falls between achievable loads, the diagram shows the closest lighter load. Match the pictured sleeve on both ends.</p></details>
+  <details><summary>How can I use these numbers for offline training on iPhone?</summary><p>Choose a training percentage, then check which plates make that weight on your bar. Use those weights as a starting point for your next offline iPhone workout with <a href="https://apps.apple.com/app/id6843861438">SetForge: Progressive Lift</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>SetForge: Progressive Lift</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843861438" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../tdee-protein-macro-calculator/"><strong>TDEE Calories & High-Protein Macro Calculator</strong><span>Fitness & Nutrition · Powered by MacroCraft</span></a>
+      <a class="tool-link" href="../watch-beat-rate-drift-calculator/"><strong>Mechanical Watch Drift & Beat Rate Calculator</strong><span>Horology & Utilities · Powered by TickGraph</span></a>
+      <a class="tool-link" href="../online-signature-generator/"><strong>Draw & Download Transparent Signature PNG</strong><span>PDF & Docs · Powered by InkSignPDF</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843861438" target="_blank" rel="noopener">SetForge on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

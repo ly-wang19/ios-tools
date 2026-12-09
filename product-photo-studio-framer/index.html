@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free E-Commerce White Studio & 85% Fill Product Photo Tool | CutoutLab</title>
+  <meta name="description" content="Resize and center product photos to exact 1:1, 4:5, or 2000x2000 marketplace specs with 85% fill guide, clean studio backdrop, and subtle drop shadow.">
+  <meta name="keywords" content="product photo resizer 2000x2000,white background product frame,85 percent fill checker,ecommerce image studio">
+  <meta name="apple-itunes-app" content="app-id=6844165262">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/product-photo-studio-framer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free E-Commerce White Studio & 85% Fill Product Photo Tool">
+  <meta property="og:description" content="Resize and center product photos to exact 1:1, 4:5, or 2000x2000 marketplace specs with 85% fill guide, clean studio backdrop, and subtle drop shadow.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/product-photo-studio-framer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free E-Commerce White Studio & 85% Fill Product Photo Tool">
+  <meta name="twitter:description" content="Resize and center product photos to exact 1:1, 4:5, or 2000x2000 marketplace specs with 85% fill guide, clean studio backdrop, and subtle drop shadow.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #a855f7; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Product Photo Aspect Ratio & White-Studio Framer",
+      "url": "https://ly-wang19.github.io/ios-tools/product-photo-studio-framer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Resize and center product photos to exact 1:1, 4:5, or 2000x2000 marketplace specs with 85% fill guide, clean studio backdrop, and subtle drop shadow."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CutoutLab: BG Remover & Studio",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6844165262",
+      "url": "https://apps.apple.com/app/id6844165262",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6844165262" target="_blank" rel="noopener">Get CutoutLab for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">E-Commerce & Photo · 100% Free &amp; Private in Browser</span>
+      <h1>Product Photo Aspect Ratio & White-Studio Framer</h1>
+      <p class="lead">Resize and center product photos to exact 1:1, 4:5, or 2000x2000 marketplace specs with 85% fill guide, clean studio backdrop, and subtle drop shadow.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>Product Photo Aspect Ratio &amp; White-Studio Framer</h2>
+  <div class="grid-2">
+    <div>
+      <label for="pf-file">Product image</label>
+      <input id="pf-file" type="file" accept="image/*">
+      <button class="btn-ghost" id="pf-sample" type="button">Use built-in sample</button>
+      <p id="pf-status" role="status">Showing the sample studio mug.</p>
+
+      <label for="pf-size">Marketplace size</label>
+      <select id="pf-size">
+        <option value="2000x2000" selected>Square · 2000 × 2000</option>
+        <option value="1600x2000">Portrait · 1600 × 2000</option>
+        <option value="1080x1920">Story · 1080 × 1920</option>
+        <option value="1200x1200">Listing · 1200 × 1200</option>
+      </select>
+
+      <label for="pf-bg">Background color</label>
+      <select id="pf-bg">
+        <option value="#ffffff" selected>Pure White</option>
+        <option value="#f1f2f4">Soft Studio Gray</option>
+        <option value="#faf3e7">Cream</option>
+        <option value="custom">Custom</option>
+      </select>
+      <div id="pf-custom-row" hidden>
+        <label for="pf-custom">Custom background color</label>
+        <input id="pf-custom" type="color" value="#e8ddf3">
+      </div>
+
+      <p><label for="pf-scale">Fill scale · <output id="pf-value" for="pf-scale">85%</output></label>
+        <input id="pf-scale" type="range" min="50" max="95" step="1" value="85" aria-describedby="pf-help" style="width:100%;accent-color:#a855f7">
+      </p>
+      <p id="pf-help">Fill measures the visible image bounds along the dimension that limits the fit. The badge checks the 85% fill target only.</p>
+      <p><span id="pf-badge" role="status" style="display:inline-block;border:1px solid #a855f7;border-radius:1em;padding:.2em .7em">85% fill target met</span></p>
+      <label><input id="pf-shadow" type="checkbox" checked style="width:auto;accent-color:#a855f7"> Drop shadow</label>
+      <label><input id="pf-guide" type="checkbox" style="width:auto;accent-color:#a855f7"> Show 85% padding guide</label>
+    </div>
+    <div style="min-width:0">
+      <canvas id="pf-canvas" width="600" height="600" aria-label="Framed product photo preview" style="display:block;width:auto;height:auto;max-width:100%;max-height:65vh;margin:0 auto;border:1px solid #ddd;box-sizing:border-box">Your browser needs Canvas support to preview the photo.</canvas>
+      <p id="pf-info" class="metric-label">PNG · 2000 × 2000 px · 1:1</p>
+      <button class="btn" id="pf-save" type="button" style="background:#a855f7;color:#160920">Download High-Res PNG</button>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const el = name => document.getElementById('pf-' + name);
+  const preview = el('canvas');
+  const status = el('status');
+  const sizes = {
+    '2000x2000': [2000, 2000, '1:1'],
+    '1600x2000': [1600, 2000, '4:5'],
+    '1080x1920': [1080, 1920, '9:16'],
+    '1200x1200': [1200, 1200, '1:1']
+  };
+  let revision = 0;
+  let name = 'studio-mug';
+
+  function makeSample() {
+    const c = document.createElement('canvas');
+    c.width = 1000;
+    c.height = 800;
+    const g = c.getContext('2d');
+    g.strokeStyle = '#476b66';
+    g.lineWidth = 82;
+    g.beginPath();
+    g.ellipse(755, 365, 155, 175, 0, 0, Math.PI * 2);
+    g.stroke();
+    const glaze = g.createLinearGradient(110, 0, 733, 35);
+    glaze.addColorStop(0, '#395b57');
+    glaze.addColorStop(.26, '#96b4a9');
+    glaze.addColorStop(.64, '#70958a');
+    glaze.addColorStop(1, '#43665f');
+    g.fillStyle = glaze;
+    g.beginPath();
+    g.moveTo(100, 145);
+    g.lineTo(135, 627);
+    g.bezierCurveTo(148, 768, 672, 776, 698, 627);
+    g.lineTo(738, 145);
+    g.closePath();
+    g.fill();
+    g.beginPath();
+    g.ellipse(419, 145, 319, 83, 0, 0, Math.PI * 2);
+    g.fillStyle = '#c3d3c5';
+    g.fill();
+    g.beginPath();
+    g.ellipse(419, 145, 298, 65, 0, 0, Math.PI * 2);
+    const inside = g.createLinearGradient(0, 80, 0, 212);
+    inside.addColorStop(0, '#304c48');
+    inside.addColorStop(1, '#86a69a');
+    g.fillStyle = inside;
+    g.fill();
+    return c;
+  }
+
+  function visibleBounds(image) {
+    const w = image.naturalWidth || image.width;
+    const h = image.naturalHeight || image.height;
+    const strip = document.createElement('canvas');
+    strip.width = w;
+    strip.height = Math.min(h, Math.max(1, Math.floor(262144 / w)));
+    const ctx = strip.getContext('2d', {willReadFrequently: true});
+    let left = w, top = h, right = -1, bottom = -1;
+    for (let y = 0; y < h; y += strip.height) {
+      const rows = Math.min(strip.height, h - y);
+      ctx.clearRect(0, 0, w, rows);
+      ctx.drawImage(image, 0, y, w, rows, 0, 0, w, rows);
+      const data = ctx.getImageData(0, 0, w, rows).data;
+      for (let i = 3; i < data.length; i += 4) {
+        if (!data[i]) continue;
+        const p = (i - 3) / 4;
+        const x = p % w, iy = y + Math.floor(p / w);
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        top = Math.min(top, iy);
+        bottom = iy;
+      }
+      if (left === 0 && right === w - 1 && top === 0 && y === 0) {
+        ctx.clearRect(0, 0, w, 1);
+        ctx.drawImage(image, 0, h - 1, w, 1, 0, 0, w, 1);
+        const last = ctx.getImageData(0, 0, w, 1).data;
+        if (last.some((v, i) => i % 4 === 3 && v > 0)) return [0, 0, w, h];
+      }
+    }
+    if (right < 0) throw new Error('The image is fully transparent.');
+    return [left, top, right - left + 1, bottom - top + 1];
+  }
+
+  const sample = makeSample();
+  const sampleBounds = visibleBounds(sample);
+  let source = sample, bounds = sampleBounds;
+
+  function paint(canvas, guide) {
+    const g = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    const scale = Number(el('scale').value) / 100;
+    const fit = Math.min(w / bounds[2], h / bounds[3]) * scale;
+    const dw = bounds[2] * fit, dh = bounds[3] * fit;
+    g.fillStyle = el('bg').value === 'custom' ? el('custom').value : el('bg').value;
+    g.fillRect(0, 0, w, h);
+    g.save();
+    g.imageSmoothingQuality = 'high';
+    if (el('shadow').checked) {
+      g.shadowColor = 'rgba(26,21,35,.30)';
+      g.shadowBlur = Math.min(w, h) * .012;
+      g.shadowOffsetY = Math.min(w, h) * .009;
+    }
+    g.drawImage(source, ...bounds, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    g.restore();
+    if (guide) {
+      g.save();
+      g.strokeStyle = '#a855f7';
+      g.lineWidth = 2;
+      g.setLineDash([7, 5]);
+      g.strokeRect(w * .075, h * .075, w * .85, h * .85);
+      g.restore();
+    }
+  }
+
+  function refresh() {
+    const [w, h, ratio] = sizes[el('size').value];
+    preview.width = Math.round(720 * w / Math.max(w, h));
+    preview.height = Math.round(720 * h / Math.max(w, h));
+    const fill = Number(el('scale').value);
+    el('value').textContent = fill + '%';
+    el('badge').textContent = fill >= 85 ? '85% fill target met' : 'Below 85% fill target';
+    el('custom-row').hidden = el('bg').value !== 'custom';
+    el('info').textContent = `PNG · ${w} × ${h} px · ${ratio}`;
+    paint(preview, el('guide').checked);
+  }
+
+  for (const id of ['size', 'bg', 'shadow', 'guide']) el(id).addEventListener('change', refresh);
+  for (const id of ['scale', 'custom']) el(id).addEventListener('input', refresh);
+
+  el('sample').addEventListener('click', () => {
+    revision++;
+    source = sample;
+    bounds = sampleBounds;
+    name = 'studio-mug';
+    el('file').value = '';
+    status.textContent = 'Showing the sample studio mug.';
+    refresh();
+  });
+
+  el('file').addEventListener('change', async () => {
+    const file = el('file').files[0];
+    if (!file) return;
+    const request = ++revision;
+    const url = URL.createObjectURL(file);
+    status.textContent = 'Opening image…';
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      if (request !== revision) return;
+      const crop = visibleBounds(img);
+      source = img;
+      bounds = crop;
+      name = file.name.replace(/\.[^.]+$/, '') || 'product';
+      refresh();
+      status.textContent = 'Showing ' + file.name + '.';
+    } catch (error) {
+      if (request !== revision) return;
+      el('file').value = '';
+      status.textContent = error.message === 'The image is fully transparent.'
+        ? error.message : 'Could not open this image. Try a PNG, JPEG, or WebP file.';
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  });
+
+  el('save').addEventListener('click', () => {
+    const size = el('size').value;
+    const [w, h] = sizes[size];
+    const filename = `${name}-${size}.png`;
+    const output = document.createElement('canvas');
+    output.width = w;
+    output.height = h;
+    paint(output, false);
+    output.toBlob(blob => {
+      if (!blob) {
+        status.textContent = 'PNG export failed. Try downloading again.';
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      status.textContent = 'PNG download requested for ' + filename + '.';
+    }, 'image/png');
+  });
+
+  refresh();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How do I frame a product photo without cropping it?</summary><p>Choose the preset that matches your listing or story, then adjust Fill scale. The framer centers the image, trims fully transparent margins, and preserves its proportions. Download High-Res PNG saves the exact pixel dimensions shown below the preview.</p></details>
+  <details><summary>What does the 85% marketplace fill badge measure?</summary><p>The badge lights up at 85% fill or higher. For example, in a 2000 × 2000 square, a product framed at 85% spans 1700 pixels along its longer side. The optional guide shows the centered 85% area and stays out of the download. Check your marketplace’s category rules separately.</p></details>
+  <details><summary>How can I give my product a pure white background?</summary><p>Start with a transparent product cutout and select Pure White. A JPEG keeps its original backdrop inside the photo. To remove that backdrop and continue styling offline on iPhone, use <a href="https://apps.apple.com/app/id6844165262">CutoutLab: BG Remover &amp; Studio</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>CutoutLab: BG Remover & Studio</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6844165262" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../pdf-size-compression-estimator/"><strong>PDF Compression & Attachment Size Planner</strong><span>PDF & Docs · Powered by PDFCraft</span></a>
+      <a class="tool-link" href="../intermittent-fasting-calculator/"><strong>Intermittent Fasting & Ketosis Timeline</strong><span>Health & Wellness · Powered by FastOrbit</span></a>
+      <a class="tool-link" href="../watch-beat-rate-drift-calculator/"><strong>Mechanical Watch Drift & Beat Rate Calculator</strong><span>Horology & Utilities · Powered by TickGraph</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6844165262" target="_blank" rel="noopener">CutoutLab on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

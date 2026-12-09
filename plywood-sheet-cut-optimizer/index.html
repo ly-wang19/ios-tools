@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free 2D Plywood & Sheet Goods Cut List Optimizer (4x8 ft Visual) | PlyNest</title>
+  <meta name="description" content="Minimize wood waste! Enter cabinet or shelf panel dimensions and generate an instant visual 4x8 ft (or metric 2440x1220mm) sheet cut layout with blade kerf.">
+  <meta name="keywords" content="plywood cut optimizer free,4x8 sheet cut list calculator,woodworking panel layout,saw kerf sheet calculator">
+  <meta name="apple-itunes-app" content="app-id=6843886476">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/plywood-sheet-cut-optimizer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free 2D Plywood & Sheet Goods Cut List Optimizer (4x8 ft Visual)">
+  <meta property="og:description" content="Minimize wood waste! Enter cabinet or shelf panel dimensions and generate an instant visual 4x8 ft (or metric 2440x1220mm) sheet cut layout with blade kerf.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/plywood-sheet-cut-optimizer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free 2D Plywood & Sheet Goods Cut List Optimizer (4x8 ft Visual)">
+  <meta name="twitter:description" content="Minimize wood waste! Enter cabinet or shelf panel dimensions and generate an instant visual 4x8 ft (or metric 2440x1220mm) sheet cut layout with blade kerf.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #d97706; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2D Plywood Sheet Cut Optimizer & Layout",
+      "url": "https://ly-wang19.github.io/ios-tools/plywood-sheet-cut-optimizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Minimize wood waste! Enter cabinet or shelf panel dimensions and generate an instant visual 4x8 ft (or metric 2440x1220mm) sheet cut layout with blade kerf."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "PlyNest: Sheet Cut Optimizer",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843886476",
+      "url": "https://apps.apple.com/app/id6843886476",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843886476" target="_blank" rel="noopener">Get PlyNest for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Woodworking & Trades · 100% Free &amp; Private in Browser</span>
+      <h1>2D Plywood Sheet Cut Optimizer & Layout</h1>
+      <p class="lead">Minimize wood waste! Enter cabinet or shelf panel dimensions and generate an instant visual 4x8 ft (or metric 2440x1220mm) sheet cut layout with blade kerf.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>2D Plywood Sheet Cut Optimizer &amp; Layout</h2>
+  <p>Enter finished part dimensions to plan cuts across identical stock sheets. All measurements use the selected unit.</p>
+  <div class="grid-3">
+    <label>Stock sheet
+      <select id="ply-stock">
+        <option value="inch">48 × 96 in</option>
+        <option value="metric">2440 × 1220 mm</option>
+        <option value="custom">Custom sheet</option>
+      </select>
+    </label>
+    <label>Units <select id="ply-unit"><option value="in">Inches</option><option value="mm">Millimeters</option></select></label>
+    <label>Saw blade kerf <input id="ply-kerf" type="number" min="0" step="any" value="0.125"></label>
+  </div>
+  <div class="grid-2">
+    <label>Sheet width <input id="ply-width" type="number" min="0" step="any" value="48"></label>
+    <label>Sheet height <input id="ply-height" type="number" min="0" step="any" value="96"></label>
+  </div>
+  <label><input id="ply-lock" type="checkbox" checked> Lock grain direction (keep every part in its entered orientation)</label>
+  <h3>Cabinet cut list</h3>
+  <div id="ply-pieces"></div>
+  <button class="btn-ghost" id="ply-add" type="button">Add piece</button>
+  <h3>Cut layout</h3>
+  <p id="ply-status" role="status"></p>
+  <div id="ply-results">
+    <div class="grid-3">
+      <div class="metric-box"><div class="metric-label">Total sheets</div><div class="metric-val" id="ply-count"></div></div>
+      <div class="metric-box"><div class="metric-label">Yield</div><div class="metric-val" id="ply-yield"></div></div>
+      <div class="metric-box"><div class="metric-label">Waste</div><div class="metric-val" id="ply-waste"></div></div>
+    </div>
+    <div id="ply-layout"></div>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const get = name => root.querySelector('#ply-' + name);
+  const pieces = get('pieces'), stock = get('stock'), unit = get('unit');
+  const width = get('width'), height = get('height'), kerf = get('kerf');
+  const colors = ['#fed7aa','#a5f3fc','#ddd6fe','#bbf7d0','#fecdd3','#fde68a'];
+  let currentUnit = 'in';
+  function addRow(name, w, h, qty) {
+    const row = document.createElement('fieldset');
+    row.innerHTML = '<legend>Cut piece</legend><div class="grid-2"><label>Label <input data-field="name" maxlength="80"></label><label>Quantity <input data-field="qty" type="number" min="1" step="1"></label><label>Width <input data-field="w" type="number" min="0" step="any"></label><label>Height <input data-field="h" type="number" min="0" step="any"></label></div><button type="button" class="btn-ghost">Remove piece</button>';
+    for (const [key,value] of Object.entries({name,w,h,qty})) row.querySelector(`[data-field="${key}"]`).value = value;
+    row.querySelector('button').onclick = () => { row.remove(); render(); };
+    pieces.append(row);
+  }
+  function convert(next) {
+    if (next === currentUnit) return;
+    const factor = next === 'mm' ? 25.4 : 1/25.4;
+    for (const input of [width,height,kerf,...pieces.querySelectorAll('[data-field="w"],[data-field="h"]')]) {
+      if (input.value !== '') input.value = Number((input.valueAsNumber * factor).toPrecision(12));
+    }
+    currentUnit = unit.value = next;
+  }
+  function pack(parts,W,H,k,locked) {
+    const sheets = [];
+    for (const part of parts) {
+      let best;
+      function inspect(sheet) {
+        sheet.free.forEach((r,i) => {
+          const orientations = [[part.w,part.h]];
+          if (!locked && part.w !== part.h) orientations.push([part.h,part.w]);
+          for (const [w,h] of orientations) {
+            const eps = 1e-11;
+            if (w > r.w + eps*r.w || h > r.h + eps*r.h) continue;
+            const score = r.w*r.h - w*h;
+            if (!best || score < best.score) best = {sheet,r,i,w,h,score};
+          }
+        });
+      }
+      sheets.forEach(inspect);
+      if (!best) {
+        const sheet = {free:[{x:0,y:0,w:W,h:H}], placed:[]};
+        inspect(sheet);
+        if (!best) throw new Error(`“${part.name}” cannot fit on this sheet with the selected orientation settings.`);
+        sheets.push(sheet);
+      }
+      const {sheet,r,i,w,h} = best;
+      sheet.placed.push({...part,x:r.x,y:r.y,w,h});
+      sheet.free.splice(i,1);
+      const dw = r.w-w-k, dh = r.h-h-k;
+      const verticalFirst = dw*r.h > dh*r.w;
+      if (dw > 0) sheet.free.push({x:r.x+w+k,y:r.y,w:dw,h:verticalFirst?r.h:h});
+      if (dh > 0) sheet.free.push({x:r.x,y:r.y+h+k,w:verticalFirst?w:r.w,h:dh});
+    }
+    return sheets;
+  }
+  function svgNode(tag,attrs) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    return node;
+  }
+  function draw(sheet,index,W,H) {
+    const figure = document.createElement('figure');
+    const caption = document.createElement('figcaption');
+    caption.textContent = `Sheet ${index+1} · ${W} × ${H} ${currentUnit} · ${sheet.placed.length} pieces`;
+    const svg = svgNode('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':caption.textContent});
+    svg.style.cssText = 'display:block;width:100%;max-height:32rem;margin:.75rem auto';
+    svg.append(svgNode('rect',{width:W,height:H,fill:'#f1f5f9',stroke:'#64748b','vector-effect':'non-scaling-stroke'}));
+    const legend = new Map();
+    for (const p of sheet.placed) {
+      const desc = `${p.id}. ${p.name} · ${p.w} × ${p.h} ${currentUnit}`;
+      const rect = svgNode('rect',{x:p.x,y:p.y,width:p.w,height:p.h,fill:colors[(p.id-1)%colors.length],stroke:'#713f12','vector-effect':'non-scaling-stroke'});
+      const title = svgNode('title',{});
+      title.textContent = desc;
+      rect.append(title);
+      const label = svgNode('text',{x:p.x+p.w/2,y:p.y+p.h/2,'dominant-baseline':'central','text-anchor':'middle','font-size':Math.min(W/24,p.h*.6,p.w/(String(p.id).length+1)),fill:'#292524','pointer-events':'none'});
+      label.textContent = p.id;
+      svg.append(rect,label);
+      legend.set(desc,(legend.get(desc)||0)+1);
+    }
+    const list = document.createElement('ul');
+    for (const [desc,count] of legend) {
+      const li = document.createElement('li');
+      li.textContent = `${desc} · qty ${count}`;
+      list.append(li);
+    }
+    figure.append(caption,svg,list);
+    return figure;
+  }
+  function render() {
+    get('layout').replaceChildren();
+    get('results').hidden = true;
+    try {
+      const W = width.valueAsNumber,H = height.valueAsNumber,k = kerf.valueAsNumber;
+      if (!(W>0 && H>0 && Number.isFinite(W*H) && W*H>0 && k>=0)) throw new Error('Enter positive sheet dimensions and a kerf of zero or greater.');
+      const parts = [];
+      Array.from(pieces.children).forEach((row,index) => {
+        const field = key => row.querySelector(`[data-field="${key}"]`);
+        const name = field('name').value.trim() || `Piece ${index+1}`;
+        const w = field('w').valueAsNumber,h = field('h').valueAsNumber,q = field('qty').valueAsNumber;
+        if (!(w>0 && h>0 && Number.isInteger(q) && q>0)) throw new Error(`Enter positive dimensions and a whole quantity for “${name}”.`);
+        if (parts.length+q>1000) throw new Error('Use up to 1,000 pieces per layout.');
+        for (let i=0;i<q;i++) parts.push({name,w,h,id:index+1});
+      });
+      if (!parts.length) throw new Error('Add a piece to calculate a layout.');
+      const locked = get('lock').checked;
+      let best;
+      for (const score of [p=>p.w*p.h,p=>Math.max(p.w,p.h),p=>p.h,p=>p.w]) {
+        const sheets = pack(parts.slice().sort((a,b)=>score(b)-score(a)),W,H,k,locked);
+        if (!best || sheets.length<best.length) best = sheets;
+      }
+      const pct = Math.min(100,parts.reduce((sum,p)=>sum+(p.w/W)*(p.h/H),0)/best.length*100);
+      get('count').textContent = best.length;
+      get('yield').textContent = pct.toFixed(1)+'%';
+      get('waste').textContent = (100-pct).toFixed(1)+'%';
+      get('layout').append(...best.map((sheet,i)=>draw(sheet,i,W,H)));
+      get('results').hidden = false;
+      get('status').textContent = `${parts.length} pieces placed. Numbers identify cut-list entries. Shaded parts show finished sizes.`;
+    } catch (error) { get('status').textContent = error.message; }
+  }
+  stock.onchange = () => {
+    if (stock.value !== 'custom') {
+      const metric = stock.value === 'metric';
+      convert(metric?'mm':'in');
+      width.value = metric?2440:48;
+      height.value = metric?1220:96;
+      kerf.value = metric?3:0.125;
+    }
+    render();
+  };
+  unit.onchange = () => { convert(unit.value); stock.value='custom'; render(); };
+  root.addEventListener('input',event => {
+    if (event.target.tagName==='SELECT') return;
+    if (event.target===width || event.target===height) stock.value='custom';
+    render();
+  });
+  get('add').onclick = () => {
+    addRow('',currentUnit==='in'?12:300,currentUnit==='in'?18:450,1);
+    pieces.lastElementChild.querySelector('input').focus();
+    render();
+  };
+  root.style.accentColor='#d97706';
+  get('add').style.borderColor='#d97706';
+  addRow('Cabinet side',23.25,34.5,2);
+  addRow('Top and bottom',23.25,28.5,2);
+  addRow('Adjustable shelf',22.5,28,3);
+  addRow('Toe kick',4,28.5,1);
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How does saw blade kerf affect a plywood cut layout?</summary><p>Kerf is the width of material the blade removes. Enter your measured cut width. The optimizer reserves that space between pieces after each straight cut. Yield is finished part area divided by total sheet area. Waste includes saw cuts and leftover stock, including reusable offcuts.</p></details>
+  <details><summary>How do I preserve plywood grain direction?</summary><p>Use the same width and height axes for your stock and cut list. If the grain runs along the sheet height, enter each part’s desired along-grain dimension as its height and enable grain lock. Unlocking permits 90-degree rotation.</p></details>
+  <details><summary>Does the optimizer find the minimum sheet count, and can I plan offline on iPhone?</summary><p>The optimizer tries four piece orders and shows the one using the fewest sheets. Its straight-cut heuristic can miss a more efficient arrangement. For offline sheet-cut planning on iPhone, use <a href="https://apps.apple.com/app/id6843886476">PlyNest: Sheet Cut Optimizer</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>PlyNest: Sheet Cut Optimizer</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843886476" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../watch-beat-rate-drift-calculator/"><strong>Mechanical Watch Drift & Beat Rate Calculator</strong><span>Horology & Utilities · Powered by TickGraph</span></a>
+      <a class="tool-link" href="../jet-lag-calculator/"><strong>Jet Lag & Flight Sleep Schedule Calculator</strong><span>Travel & Sleep · Powered by JetLagShift</span></a>
+      <a class="tool-link" href="../pdf-size-compression-estimator/"><strong>PDF Compression & Attachment Size Planner</strong><span>PDF & Docs · Powered by PDFCraft</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843886476" target="_blank" rel="noopener">PlyNest on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

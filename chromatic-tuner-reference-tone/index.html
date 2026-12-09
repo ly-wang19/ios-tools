@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Guitar & Chromatic Reference Tone Generator (A440 / 432Hz) | StrobeTune</title>
+  <meta name="description" content="Play pure sine or plucked guitar reference tones for Standard, Drop D, DADGAD, Ukulele, and Violin tunings with adjustable A4 calibration (432-446 Hz).">
+  <meta name="keywords" content="online guitar tuner tone,a440 reference pitch generator,chromatic note frequency table,drop d tuning notes">
+  <meta name="apple-itunes-app" content="app-id=6843735972">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/chromatic-tuner-reference-tone/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Online Guitar & Chromatic Reference Tone Generator (A440 / 432Hz)">
+  <meta property="og:description" content="Play pure sine or plucked guitar reference tones for Standard, Drop D, DADGAD, Ukulele, and Violin tunings with adjustable A4 calibration (432-446 Hz).">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/chromatic-tuner-reference-tone/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Online Guitar & Chromatic Reference Tone Generator (A440 / 432Hz)">
+  <meta name="twitter:description" content="Play pure sine or plucked guitar reference tones for Standard, Drop D, DADGAD, Ukulele, and Violin tunings with adjustable A4 calibration (432-446 Hz).">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #ec4899; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Chromatic Pitch Reference & Guitar Tuner Tones",
+      "url": "https://ly-wang19.github.io/ios-tools/chromatic-tuner-reference-tone/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Play pure sine or plucked guitar reference tones for Standard, Drop D, DADGAD, Ukulele, and Violin tunings with adjustable A4 calibration (432-446 Hz)."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "StrobeTune: Chromatic Tuner",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843735972",
+      "url": "https://apps.apple.com/app/id6843735972",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843735972" target="_blank" rel="noopener">Get StrobeTune for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Music & Audio · 100% Free &amp; Private in Browser</span>
+      <h1>Chromatic Pitch Reference & Guitar Tuner Tones</h1>
+      <p class="lead">Play pure sine or plucked guitar reference tones for Standard, Drop D, DADGAD, Ukulele, and Violin tunings with adjustable A4 calibration (432-446 Hz).</p>
+    </section>
+
+<section class="card" id="tool-app" style="--pitch-accent:#ec4899;accent-color:var(--pitch-accent)">
+  <h1>Chromatic Pitch Reference &amp; Guitar Tuner Tones</h1>
+  <p>Choose a tuning, play a string, and match your instrument to the reference tone by ear.</p>
+  <div class="grid-2">
+    <label>Tuning preset
+      <select id="pitch-preset">
+        <option>Guitar Standard EADGBE</option><option>Drop D</option><option>Open G</option><option>DADGAD</option><option>Bass 4-String</option><option>Ukulele GCEA</option><option>Violin GDAE</option>
+      </select>
+    </label>
+    <label>Waveform
+      <select id="pitch-wave"><option value="sine">Pure Sine</option><option value="triangle">Warm Triangle</option><option value="pluck">Plucked String</option></select>
+    </label>
+  </div>
+  <label for="pitch-a4">A4 reference · <output id="pitch-cal">440 Hz</output></label>
+  <input id="pitch-a4" type="range" min="430" max="450" step="0.1" value="440">
+  <h2>String tones</h2>
+  <div class="grid-3" id="pitch-strings"></div>
+  <button type="button" class="btn-ghost" id="pitch-stop" disabled>Stop tone</button>
+  <output id="pitch-status" role="status">Ready to play</output>
+  <h2>Chromatic frequency &amp; cents converter</h2>
+  <p>Choose a note to calculate its frequency, or enter a frequency to find the nearest note. Negative cents mean flat and positive cents mean sharp.</p>
+  <div class="grid-3">
+    <label>Note<select id="pitch-note"></select></label>
+    <label>Octave<select id="pitch-octave"></select></label>
+    <label>Cents offset<input id="pitch-cents" type="number" min="-50" max="50" step="any" value="0"></label>
+  </div>
+  <label>Frequency (Hz)<input id="pitch-hz" type="number" min="0" step="any" value="440.00"></label>
+  <div class="metric-box"><span class="metric-label">Pitch result</span> <output class="metric-val" id="pitch-result" aria-live="polite">A4 · 0.00 cents · 440.00 Hz</output></div>
+  <button type="button" class="btn" id="pitch-play" style="background:#ec4899;color:#181018">Play converted pitch</button>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('tool-app');
+  const el = id => root.querySelector('#pitch-' + id);
+  const names = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+  const tunings = [
+    [40,45,50,55,59,64], [38,45,50,55,59,64], [38,43,50,55,59,62],
+    [38,45,50,55,57,62], [28,33,38,43], [67,60,64,69], [55,62,69,76]
+  ];
+  const freq = midi => Number(el('a4').value) * 2 ** ((midi - 69) / 12);
+  const name = midi => names[midi % 12] + (Math.floor(midi / 12) - 1);
+  names.forEach((n,i) => el('note').add(new Option(n,i)));
+  for (let i = -1; i <= 9; i++) el('octave').add(new Option(String(i),i));
+  el('note').value = '9';
+  el('octave').value = '4';
+  let context, voice, request = 0, converted = 440, frequencyMode = false;
+  function stop() {
+    request++;
+    if (voice) {
+      const old = voice;
+      voice = null;
+      const now = context.currentTime;
+      old.gain.gain.cancelScheduledValues(now);
+      old.gain.gain.setTargetAtTime(0, now, 0.004);
+      old.osc.stop(now + 0.025);
+    }
+    el('stop').disabled = true;
+    el('status').textContent = 'Ready to play';
+  }
+  async function play(hz, label) {
+    stop();
+    const ticket = request;
+    try {
+      context ||= new (window.AudioContext || window.webkitAudioContext)();
+      await context.resume();
+      if (ticket !== request) return;
+      const now = context.currentTime;
+      const pluck = el('wave').value === 'pluck';
+      const osc = context.createOscillator(), gain = context.createGain();
+      osc.type = pluck ? 'triangle' : el('wave').value;
+      osc.frequency.value = hz;
+      const end = now + (pluck ? 2.2 : 4);
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.16, now + 0.012);
+      if (!pluck) gain.gain.setValueAtTime(0.16, end - 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      osc.connect(gain).connect(context.destination);
+      voice = {osc, gain};
+      osc.onended = () => {
+        osc.disconnect();
+        gain.disconnect();
+        if (voice && voice.osc === osc) {
+          voice = null;
+          el('stop').disabled = true;
+          el('status').textContent = 'Ready to play';
+        }
+      };
+      osc.start(now);
+      osc.stop(end);
+      el('stop').disabled = false;
+      el('status').textContent = 'Playing ' + label + ' · ' + hz.toFixed(2) + ' Hz';
+    } catch {
+      if (ticket === request) el('status').textContent = 'Audio unavailable. Check browser audio settings and try again.';
+    }
+  }
+  function strings() {
+    el('strings').replaceChildren(...tunings[el('preset').selectedIndex].map(midi => {
+      const button = document.createElement('button');
+      const hz = freq(midi);
+      button.type = 'button';
+      button.className = 'btn-ghost';
+      button.style.borderColor = '#ec4899';
+      button.textContent = name(midi) + ' · ' + hz.toFixed(2) + ' Hz';
+      button.onclick = () => play(hz, name(midi));
+      return button;
+    }));
+  }
+  function convert() {
+    let midi = 12 * (Number(el('octave').value) + 1) + Number(el('note').value);
+    let cents = el('cents').valueAsNumber;
+    let hz = frequencyMode ? el('hz').valueAsNumber : freq(midi + cents / 100);
+    if (frequencyMode) {
+      const pitch = 69 + 12 * Math.log2(hz / Number(el('a4').value));
+      midi = Math.round(pitch);
+      cents = (pitch - midi) * 100;
+    }
+    if (!Number.isFinite(hz) || hz <= 0 || !(midi >= 0 && midi <= 131) || Math.abs(cents) > 50.000001) {
+      el('result').textContent = frequencyMode ? 'Enter a positive frequency with a nearest note from C−1 to B9.' : 'Enter a cents offset from −50 to +50.';
+      el('play').disabled = true;
+      return;
+    }
+    if (frequencyMode) {
+      el('note').value = String(midi % 12);
+      el('octave').value = String(Math.floor(midi / 12) - 1);
+      el('cents').value = String(Number(cents.toFixed(4)));
+    } else {
+      el('hz').value = hz.toFixed(2);
+    }
+    converted = hz;
+    el('play').disabled = false;
+    el('result').textContent = name(midi) + ' · ' + (cents > 0 ? '+' : '') + cents.toFixed(2) + ' cents · ' + hz.toFixed(2) + ' Hz';
+  }
+  for (const id of ['hz','note','octave','cents']) el(id).oninput = () => {
+    stop();
+    frequencyMode = id === 'hz';
+    convert();
+  };
+  el('a4').oninput = () => {
+    stop();
+    el('cal').textContent = el('a4').value + ' Hz';
+    strings();
+    convert();
+  };
+  el('preset').onchange = () => { stop(); strings(); };
+  el('wave').onchange = stop;
+  el('stop').onclick = stop;
+  el('play').onclick = () => play(converted, 'converted pitch');
+  strings();
+  convert();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How do I tune a guitar to Drop D by ear?</summary><p>Select Drop D and play the first D2 button. Lower your thickest string until it matches the tone. Then check the remaining strings against A2, D3, G3, B3, and E4.</p></details>
+  <details><summary>What changes when I adjust the A4 reference?</summary><p>Every reference tone follows the new concert pitch. If your ensemble tunes to A4 = 442 Hz, set the slider to 442 Hz before matching strings. A frequency entered in the converter stays fixed so you can see its cents offset under the new calibration.</p></details>
+  <details><summary>How can I check my instrument’s pitch offline on iPhone?</summary><p>This web tool plays a reference for you to match by ear. For offline chromatic tuning on iPhone, use the companion app <a href="https://apps.apple.com/app/id6843735972">StrobeTune: Chromatic Tuner</a> to check the pitch as you play.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>StrobeTune: Chromatic Tuner</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843735972" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../photo-watermark-maker/"><strong>Instant Photo Watermark & Brand Stamp Tool</strong><span>Creator & Photo · Powered by WatermarkPro</span></a>
+      <a class="tool-link" href="../online-signature-generator/"><strong>Draw & Download Transparent Signature PNG</strong><span>PDF & Docs · Powered by InkSignPDF</span></a>
+      <a class="tool-link" href="../private-period-cycle-calculator/"><strong>100% Private Period & Cycle Phase Calculator</strong><span>Health & Wellness · Powered by CycleBloom</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843735972" target="_blank" rel="noopener">StrobeTune on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

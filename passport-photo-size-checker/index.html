@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Passport & Visa Photo Size Checker & Biometric Crop Tool | PassBooth</title>
+  <meta name="description" content="Check official US, Schengen EU, UK, Japan, Canada, and China passport & visa photo dimensions in mm/inches/px and preview biometric head alignment on-device.">
+  <meta name="keywords" content="passport photo size checker,us passport photo 2x2,schengen visa photo 35x45mm,biometric photo crop online">
+  <meta name="apple-itunes-app" content="app-id=6843681253">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/passport-photo-size-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Passport & Visa Photo Size Checker & Biometric Crop Tool">
+  <meta property="og:description" content="Check official US, Schengen EU, UK, Japan, Canada, and China passport & visa photo dimensions in mm/inches/px and preview biometric head alignment on-device.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/passport-photo-size-checker/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Passport & Visa Photo Size Checker & Biometric Crop Tool">
+  <meta name="twitter:description" content="Check official US, Schengen EU, UK, Japan, Canada, and China passport & visa photo dimensions in mm/inches/px and preview biometric head alignment on-device.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #10b981; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Passport & Visa Photo Biometric Size Checker",
+      "url": "https://ly-wang19.github.io/ios-tools/passport-photo-size-checker/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Check official US, Schengen EU, UK, Japan, Canada, and China passport & visa photo dimensions in mm/inches/px and preview biometric head alignment on-device."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "PassBooth: Passport Photo ID",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843681253",
+      "url": "https://apps.apple.com/app/id6843681253",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843681253" target="_blank" rel="noopener">Get PassBooth for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Photo & ID · 100% Free &amp; Private in Browser</span>
+      <h1>Passport & Visa Photo Biometric Size Checker</h1>
+      <p class="lead">Check official US, Schengen EU, UK, Japan, Canada, and China passport & visa photo dimensions in mm/inches/px and preview biometric head alignment on-device.</p>
+    </section>
+
+<section class="card" id="tool-app" style="--accent:#10b981;accent-color:#10b981">
+  <h2>Passport &amp; Visa Photo Biometric Size Checker</h2>
+  <p>Choose a preset to see its dimensions. Use the sample to try the controls, or open a photo from your device.</p>
+  <div class="grid-2">
+    <div>
+      <label for="pb-country">Country or region</label>
+      <select id="pb-country">
+        <option value="us">United States · 2 × 2 in</option>
+        <option value="eu">EU / Schengen · 35 × 45 mm</option>
+        <option value="uk">United Kingdom · 35 × 45 mm</option>
+        <option value="jp">Japan · 35 × 45 mm</option>
+        <option value="ca">Canada · 50 × 70 mm</option>
+        <option value="cn">China · 33 × 48 mm</option>
+        <option value="in">India · 2 × 2 in</option>
+      </select>
+    </div>
+    <div>
+      <label for="pb-file">Open a photo</label>
+      <input id="pb-file" type="file" accept="image/jpeg,image/png,image/webp">
+      <button class="btn-ghost" type="button" id="pb-sample">Use sample portrait</button>
+    </div>
+  </div>
+  <div class="grid-3" style="margin-block:1rem">
+    <div class="metric-box"><div class="metric-label">Print dimensions</div><strong id="pb-mm">50.8 × 50.8 mm</strong></div>
+    <div class="metric-box"><div class="metric-label">Dimensions in inches</div><strong id="pb-in">2 × 2 in</strong></div>
+    <div class="metric-box"><div class="metric-label">Pixels at 300 DPI</div><strong id="pb-px">600 × 600 px</strong></div>
+    <div class="metric-box"><div class="metric-label">Head height · chin to crown</div><strong id="pb-head"></strong></div>
+    <div class="metric-box"><div class="metric-label">Eye-line · measured from bottom</div><strong id="pb-eye"></strong></div>
+    <div class="metric-box"><div class="metric-label">Background</div><strong id="pb-bg"></strong></div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3>Align your photo</h3>
+      <canvas id="pb-preview" width="600" height="600" aria-label="Photo crop with head oval and horizontal eye guide" style="display:block;width:100%;max-width:360px;height:auto"></canvas>
+      <label><input type="checkbox" id="pb-guides" checked style="width:auto"> Show alignment guides</label>
+    </div>
+    <div>
+      <h3>Adjust the crop</h3>
+      <label for="pb-zoom">Zoom <output id="pb-zval">100%</output></label>
+      <input id="pb-zoom" type="range" min="100" max="350" value="100" style="width:100%">
+      <label for="pb-x">Horizontal position <output id="pb-xval">0%</output></label>
+      <input id="pb-x" type="range" min="-100" max="100" value="0" style="width:100%">
+      <label for="pb-y">Vertical position <output id="pb-yval">0%</output></label>
+      <input id="pb-y" type="range" min="-100" max="100" value="0" style="width:100%">
+      <p>Align the crown and chin with the oval and the eyes with the dashed line. Zoom in for more room to pan.</p>
+      <button class="btn-ghost" type="button" id="pb-reset">Reset crop</button>
+      <button class="btn" type="button" id="pb-photo" style="background:#10b981;color:#052e22">Download 300-DPI PNG</button>
+    </div>
+  </div>
+  <h3>4 × 6 in print sheet</h3>
+  <p id="pb-count"></p>
+  <canvas id="pb-sheet" width="1200" height="1800" aria-label="Preview of the downloadable print sheet" style="display:block;width:100%;max-width:240px;height:auto;border:1px solid #aaa;margin-bottom:1rem"></canvas>
+  <button class="btn-ghost" type="button" id="pb-print">Download 4 × 6 print sheet</button>
+  <p id="pb-status" role="status">Showing the sample portrait.</p>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const el = key => root.querySelector('#pb-' + key);
+  // Eye positions are fractions of image height measured upward from the bottom.
+  const presets = {
+    us: [50.8,50.8,.50,.69,.625,.6875,'White or off-white'],
+    eu: [35,45,.70,.80,.60,null,'Plain light background (check issuing authority)'],
+    uk: [35,45,29/45,34/45,.60,null,'Plain cream or light grey'],
+    jp: [35,45,32/45,36/45,.60,null,'Plain, uniform background'],
+    ca: [50,70,31/70,36/70,.57,null,'White or light-coloured'],
+    cn: [33,48,28/48,33/48,.61,null,'White'],
+    in: [50.8,50.8,.50,.69,.62,null,'Plain white or off-white (check application)']
+  };
+  const preview = el('preview'), sheet = el('sheet');
+  const crop = document.createElement('canvas');
+  const sample = document.createElement('canvas');
+  sample.width = 800;
+  sample.height = 800;
+  const s = sample.getContext('2d');
+  const oval = (x,y,rx,ry,color) => {
+    s.beginPath();
+    s.ellipse(x,y,rx,ry,0,0,2*Math.PI);
+    s.fillStyle = color;
+    s.fill();
+  };
+  s.fillStyle = '#f7f5ee';
+  s.fillRect(0,0,800,800);
+  oval(400,810,320,236,'#325466');
+  s.fillStyle = '#bc8568';
+  s.fillRect(348,498,104,125);
+  oval(400,607,52,23,'#bc8568');
+  oval(400,321,156,232,'#483732');
+  oval(400,343,144,209,'#d6a182');
+  oval(400,178,129,48,'#483732');
+  for (const x of [347,453]) {
+    oval(x,278,30,5,'#63493e');
+    oval(x,297,20,8,'#fff9ef');
+    oval(x,297,8,8,'#403932');
+  }
+  oval(400,376,12,6,'#b57c60');
+  s.beginPath();
+  s.moveTo(367,433);
+  s.quadraticCurveTo(400,443,433,433);
+  s.strokeStyle = '#915e52';
+  s.lineWidth = 4;
+  s.stroke();
+  let source = sample, version = 0;
+  const pct = n => Number((n*100).toFixed(1)) + '%';
+  const reset = () => {
+    el('zoom').value = 100;
+    el('x').value = el('y').value = 0;
+  };
+  function render() {
+    const [mmW,mmH,low,high,eyeLow,eyeHigh,bg] = presets[el('country').value];
+    const w = Math.round(mmW*300/25.4), h = Math.round(mmH*300/25.4);
+    const eye = eyeHigh === null ? eyeLow : (eyeLow+eyeHigh)/2;
+    el('mm').textContent = `${mmW} × ${mmH} mm`;
+    el('in').textContent = [mmW,mmH].map(n => Number((n/25.4).toFixed(4))).join(' × ') + (mmW===50.8?' in':' in (approx.)');
+    el('px').textContent = `${w} × ${h} px`;
+    el('head').textContent = `${pct(low)}–${pct(high)}`;
+    el('eye').textContent = eyeHigh===null ? `${pct(eye)} positioning guide` : `${pct(eyeLow)}–${pct(eyeHigh)}`;
+    el('bg').textContent = bg;
+    const sw = source.naturalWidth || source.width, sh = source.naturalHeight || source.height;
+    const scale = Math.max(w/sw,h/sh)*Number(el('zoom').value)/100;
+    const dw = sw*scale, dh = sh*scale;
+    crop.width = preview.width = w;
+    crop.height = preview.height = h;
+    const c = crop.getContext('2d');
+    c.fillStyle = '#fff';
+    c.fillRect(0,0,w,h);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(source,(w-dw)*(1-Number(el('x').value)/100)/2,(h-dh)*(1-Number(el('y').value)/100)/2,dw,dh);
+    const p = preview.getContext('2d');
+    p.drawImage(crop,0,0);
+    if (el('guides').checked) {
+      const headH = h*(low+high)/2, eyeY = h*(1-eye);
+      p.beginPath();
+      p.ellipse(w/2,eyeY+.07*headH,.34*headH,headH/2,0,0,2*Math.PI);
+      p.fillStyle = 'rgba(16,185,129,.13)';
+      p.fill();
+      p.lineWidth = Math.max(2,w/220);
+      p.strokeStyle = '#10b981';
+      p.stroke();
+      p.beginPath();
+      p.setLineDash([w/50,w/90]);
+      p.moveTo(0,eyeY);
+      p.lineTo(w,eyeY);
+      p.stroke();
+    }
+    for (const [slider,out] of [['zoom','zval'],['x','xval'],['y','yval']]) el(out).textContent = el(slider).value+'%';
+    const cols = Math.floor(sheet.width/w), rows = Math.floor(sheet.height/h);
+    const sc = sheet.getContext('2d');
+    sc.fillStyle = '#fff';
+    sc.fillRect(0,0,sheet.width,sheet.height);
+    const left = Math.floor((sheet.width-cols*w)/2), top = Math.floor((sheet.height-rows*h)/2);
+    for (let row=0;row<rows;row++) for (let col=0;col<cols;col++) {
+      const x = left+col*w, y = top+row*h;
+      sc.drawImage(crop,x,y);
+      sc.strokeStyle = '#bbb';
+      sc.lineWidth = 1;
+      sc.strokeRect(x+.5,y+.5,w-1,h-1);
+    }
+    el('count').textContent = `${cols*rows} copies · 1200 × 1800 px. Print on 4 × 6 in paper at actual size. Edge-to-edge layouts require borderless printing with enlargement disabled.`;
+  }
+  for (const key of ['zoom','x','y']) el(key).addEventListener('input',render);
+  for (const key of ['country','guides']) el(key).addEventListener('change',render);
+  el('reset').onclick = () => {reset();render();};
+  el('sample').onclick = () => {
+    version++;
+    source = sample;
+    el('file').value = '';
+    reset();
+    render();
+    el('status').textContent = 'Showing the sample portrait.';
+  };
+  el('file').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const token = ++version;
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      if (token!==version) return;
+      source = img;
+      reset();
+      render();
+      el('status').textContent = 'Editing '+file.name+' on this device.';
+    } catch {
+      if (token===version) el('status').textContent = 'Could not open this photo. Try a JPEG, PNG or WebP file.';
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+  async function download(canvas,name) {
+    try {
+      const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      const view = new DataView(bytes.buffer);
+      // PNG pHYs stores integer pixels per metre. Replace the browser's density.
+      const chunk = new Uint8Array(21), data = new DataView(chunk.buffer);
+      data.setUint32(0,9);
+      chunk.set([112,72,89,115],4);
+      data.setUint32(8,11811);
+      data.setUint32(12,11811);
+      chunk[16] = 1;
+      let crc = 0xffffffff;
+      for (const byte of chunk.subarray(4,17)) {
+        crc ^= byte;
+        for (let i=0;i<8;i++) crc = (crc>>>1)^((crc&1)?0xedb88320:0);
+      }
+      data.setUint32(17,(crc^0xffffffff)>>>0);
+      const parts = [bytes.subarray(0,8)];
+      for (let pos=8;pos<bytes.length;) {
+        const end = pos+12+view.getUint32(pos);
+        const type = view.getUint32(pos+4);
+        if (type!==0x70485973) parts.push(bytes.subarray(pos,end));
+        if (type===0x49484452) parts.push(chunk);
+        pos=end;
+      }
+      const url = URL.createObjectURL(new Blob(parts,{type:'image/png'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = name+'.png';
+      root.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url),60000);
+      el('status').textContent = 'PNG ready. Download requested.';
+    } catch {
+      el('status').textContent = 'The PNG could not be exported. Please try again.';
+    }
+  }
+  el('photo').onclick = () => download(crop,'passport-photo-'+el('country').value);
+  el('print').onclick = () => download(sheet,'passport-sheet-4x6-'+el('country').value);
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How do I check head height and eye position for a passport photo?</summary><p>Select the preset for your application, then use zoom and position to align your portrait. Head height means the distance from chin to crown as a percentage of the full photo height. Eye-line percentages are measured upward from the bottom edge. Values marked “positioning guide” are approximate alignment aids. Check the issuing authority’s instructions for your document and application route. The checker relies on visual alignment and cannot certify acceptance.</p></details>
+  <details><summary>How do I print passport photos at the correct size on 4 × 6 paper?</summary><p>Download the 4 × 6 print sheet and select 4 × 6 inch paper, portrait orientation and actual size or 100% scale. Turn off fit-to-page and automatic borderless enlargement. After printing, measure one copy against the millimetre dimensions shown above before cutting.</p></details>
+  <details><summary>Can I prepare a passport photo privately on my iPhone?</summary><p>This checker processes your photo locally, and the downloaded portrait excludes the alignment guides. For an offline photo-preparation workflow on iPhone, use the companion app <a href="https://apps.apple.com/app/id6843681253">PassBooth: Passport Photo ID</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>PassBooth: Passport Photo ID</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843681253" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../online-signature-generator/"><strong>Draw & Download Transparent Signature PNG</strong><span>PDF & Docs · Powered by InkSignPDF</span></a>
+      <a class="tool-link" href="../pdf-size-compression-estimator/"><strong>PDF Compression & Attachment Size Planner</strong><span>PDF & Docs · Powered by PDFCraft</span></a>
+      <a class="tool-link" href="../tdee-protein-macro-calculator/"><strong>TDEE Calories & High-Protein Macro Calculator</strong><span>Fitness & Nutrition · Powered by MacroCraft</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843681253" target="_blank" rel="noopener">PassBooth on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

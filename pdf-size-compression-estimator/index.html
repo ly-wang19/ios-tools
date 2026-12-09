@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF File Size Estimator, Email Limit Checker & DPI Planner | PDFCraft</title>
+  <meta name="description" content="Estimate PDF size by page count, DPI, and image density, check email/portal upload limits (Gmail, Outlook, Gov Portals), and inspect local PDF metadata without uploading.">
+  <meta name="keywords" content="pdf size calculator,pdf dpi compression estimator,email attachment size checker,inspect pdf file size">
+  <meta name="apple-itunes-app" content="app-id=6843860684">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/pdf-size-compression-estimator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF File Size Estimator, Email Limit Checker & DPI Planner">
+  <meta property="og:description" content="Estimate PDF size by page count, DPI, and image density, check email/portal upload limits (Gmail, Outlook, Gov Portals), and inspect local PDF metadata without uploading.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/pdf-size-compression-estimator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF File Size Estimator, Email Limit Checker & DPI Planner">
+  <meta name="twitter:description" content="Estimate PDF size by page count, DPI, and image density, check email/portal upload limits (Gmail, Outlook, Gov Portals), and inspect local PDF metadata without uploading.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #ef4444; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PDF Compression & Attachment Size Planner",
+      "url": "https://ly-wang19.github.io/ios-tools/pdf-size-compression-estimator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Estimate PDF size by page count, DPI, and image density, check email/portal upload limits (Gmail, Outlook, Gov Portals), and inspect local PDF metadata without uploading."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "PDFCraft: Merge & Compress",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843860684",
+      "url": "https://apps.apple.com/app/id6843860684",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843860684" target="_blank" rel="noopener">Get PDFCraft for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">PDF & Docs · 100% Free &amp; Private in Browser</span>
+      <h1>PDF Compression & Attachment Size Planner</h1>
+      <p class="lead">Estimate PDF size by page count, DPI, and image density, check email/portal upload limits (Gmail, Outlook, Gov Portals), and inspect local PDF metadata without uploading.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h1>PDF Compression &amp; Attachment Size Planner</h1>
+  <p>Check your PDFs against attachment limits or estimate how much space a scanned document could save. All calculations run on your device.</p>
+
+  <div role="group" aria-label="Planner mode">
+    <button class="btn" type="button" data-mode="files" aria-controls="pdf-files" aria-pressed="true">Check attachment sizes</button>
+    <button class="btn-ghost" type="button" data-mode="estimate" aria-controls="pdf-estimate" aria-pressed="false">Smart DPI estimator</button>
+  </div>
+
+  <section id="pdf-files" aria-labelledby="pdf-files-title">
+    <h2 id="pdf-files-title">Will my PDFs fit?</h2>
+    <div id="pdf-drop" style="padding:1rem;border:2px dashed #ef4444;border-radius:.75rem">
+      <label for="pdf-picker"><strong>Drop PDFs here or choose files</strong></label>
+      <input id="pdf-picker" type="file" accept=".pdf,application/pdf" multiple>
+      <small>Only filenames and byte counts are used. Adding your first PDF replaces the example.</small>
+    </div>
+    <p id="pdf-notice" role="status"></p>
+    <ul id="pdf-list" aria-label="PDFs in this batch"></ul>
+    <button type="button" class="btn-ghost" id="pdf-clear">Clear batch</button>
+    <div class="metric-box">
+      <div class="metric-label">Combined size before merging</div>
+      <strong class="metric-val" id="pdf-total"></strong>
+      <div id="pdf-bytes"></div>
+    </div>
+    <p>A merged PDF can differ in size. These checks use the input total and decimal MB (1 MB = 1,000,000 bytes). Email encoding and account-specific limits can affect delivery.</p>
+    <div class="grid-3" id="pdf-limits" aria-label="Attachment limit checks"></div>
+  </section>
+
+  <section id="pdf-estimate" aria-labelledby="pdf-estimate-title" hidden>
+    <h2 id="pdf-estimate-title">Smart DPI estimator</h2>
+    <p>Model scanned A4 pages stored as JPEG images. Text-heavy scans, photographs, and PDFs with selectable text can produce different results.</p>
+    <div class="grid-2">
+      <div><label for="pdf-pages">Page count</label><input id="pdf-pages" type="number" min="1" max="100000" step="1" value="12" required></div>
+      <div><label for="pdf-original">Original total (MB)</label><input id="pdf-original" type="number" min="0" step="any" value="18.4" required></div>
+      <div><label for="pdf-color">Page color</label><select id="pdf-color"><option value="gray" selected>Grayscale</option><option value="color">Color</option></select></div>
+      <div><label for="pdf-dpi">Resolution (DPI)</label><select id="pdf-dpi"><option>72</option><option selected>150</option><option>300</option></select></div>
+      <div><label for="pdf-quality">JPEG quality · <output for="pdf-quality" id="pdf-quality-value">75%</output></label><input id="pdf-quality" type="range" min="10" max="95" step="1" value="75" style="accent-color:#ef4444"></div>
+      <div><label for="pdf-target">Attachment target</label><select id="pdf-target"><option value="2">2 MB · Portal</option><option value="5" selected>5 MB · Portal</option><option value="10">10 MB · Portal</option><option value="20">20 MB · Outlook</option><option value="25">25 MB · Gmail</option><option value="100">100 MB · WhatsApp</option></select></div>
+    </div>
+    <div class="grid-2" aria-live="polite">
+      <div class="metric-box"><div class="metric-label">Estimated compressed size</div><strong class="metric-val" id="pdf-prediction"></strong></div>
+      <div class="metric-box"><div class="metric-label">Estimated change from original</div><strong class="metric-val" id="pdf-savings"></strong></div>
+    </div>
+    <p id="pdf-advice" role="status"></p>
+    <button type="button" class="btn" id="pdf-apply">Apply recommended preset</button>
+    <p><small>The estimate uses page area, pixels per inch, color mode, a quality-dependent JPEG byte rate, and a small PDF overhead. Presets preserve your chosen color mode.</small></p>
+  </section>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const get = name => root.querySelector('#pdf-' + name);
+  const mb = 1000000;
+  const limits = [
+    ['Gmail', 25], ['Outlook', 20], ['WhatsApp', 100],
+    ['Visa/HR portal', 2], ['Visa/HR portal', 5], ['Visa/HR portal', 10]
+  ];
+  const format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 });
+  const size = bytes => bytes > 0 && bytes < 1000
+    ? bytes.toLocaleString() + ' bytes'
+    : format.format(bytes / mb) + ' MB';
+  let batch = [
+    { name: 'Application.pdf', size: 3400000 },
+    { name: 'Supporting scans.pdf', size: 15000000 }
+  ];
+  let example = true;
+  let recommended;
+
+  root.querySelectorAll('[data-mode]').forEach(button => {
+    button.addEventListener('click', () => {
+      root.querySelectorAll('[data-mode]').forEach(item => {
+        const active = item === button;
+        item.setAttribute('aria-pressed', String(active));
+        item.className = active ? 'btn' : 'btn-ghost';
+        get(item.dataset.mode).hidden = !active;
+      });
+    });
+  });
+
+  function renderBatch() {
+    const total = batch.reduce((sum, file) => sum + file.size, 0);
+    get('list').replaceChildren();
+    batch.forEach(file => {
+      const row = document.createElement('li');
+      row.textContent = file.name + ' · ' + file.size.toLocaleString() + ' bytes';
+      get('list').append(row);
+    });
+    get('total').textContent = size(total);
+    get('bytes').textContent = total.toLocaleString() + ' bytes across ' + batch.length + (batch.length === 1 ? ' PDF' : ' PDFs');
+    get('clear').disabled = !batch.length;
+    get('limits').replaceChildren();
+    limits.forEach(([label, limit]) => {
+      const box = document.createElement('div');
+      const title = document.createElement('div');
+      const badge = document.createElement('strong');
+      box.className = 'metric-box';
+      title.className = 'metric-label';
+      title.textContent = label + ' · ' + limit + ' MB';
+      const room = limit * mb - total;
+      badge.textContent = !batch.length ? 'Awaiting files' : room >= 0
+        ? 'PASS · ' + size(room) + ' available'
+        : 'FAIL · ' + size(-room) + ' over';
+      badge.style.color = !batch.length ? 'inherit' : room >= 0 ? '#166534' : '#b91c1c';
+      box.append(title, badge);
+      get('limits').append(box);
+    });
+  }
+
+  function addFiles(files) {
+    const accepted = Array.from(files).filter(file => file.type === 'application/pdf' || /\.pdf$/i.test(file.name));
+    if (accepted.length) {
+      if (example) batch = [];
+      example = false;
+      accepted.forEach(file => batch.push({ name: file.name, size: file.size }));
+      const total = batch.reduce((sum, file) => sum + file.size, 0);
+      get('original').value = String(total / mb);
+      renderBatch();
+      estimate();
+    }
+    const skipped = files.length - accepted.length;
+    get('notice').textContent = (accepted.length ? accepted.length + ' PDF(s) added. ' : 'No PDFs added. ') +
+      (skipped ? skipped + ' non-PDF item(s) skipped.' : '');
+  }
+
+  get('picker').addEventListener('change', event => {
+    addFiles(event.target.files);
+    event.target.value = '';
+  });
+  const drop = get('drop');
+  drop.addEventListener('dragover', event => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+    drop.style.backgroundColor = 'rgba(239,68,68,.08)';
+  });
+  drop.addEventListener('dragleave', () => { drop.style.backgroundColor = ''; });
+  drop.addEventListener('drop', event => {
+    event.preventDefault();
+    drop.style.backgroundColor = '';
+    addFiles(event.dataTransfer.files);
+  });
+  get('clear').addEventListener('click', () => {
+    batch = [];
+    example = false;
+    get('notice').textContent = 'Batch cleared. Choose or drop PDFs to check their sizes.';
+    renderBatch();
+  });
+
+  const presets = [
+    { name: 'Fine detail', dpi: 300, quality: 85 },
+    { name: 'Balanced scan', dpi: 150, quality: 75 },
+    { name: 'Compact scan', dpi: 150, quality: 50 },
+    { name: 'Small preview', dpi: 72, quality: 40 }
+  ];
+
+  function estimate() {
+    const pages = get('pages').valueAsNumber;
+    const original = get('original').valueAsNumber;
+    const quality = Number(get('quality').value);
+    const target = Number(get('target').value) * mb;
+    get('quality-value').textContent = quality + '%';
+    recommended = null;
+    get('apply').disabled = true;
+    if (!get('pages').validity.valid || !Number.isFinite(original) || original <= 0) {
+      get('prediction').textContent = '—';
+      get('savings').textContent = '—';
+      get('advice').textContent = 'Enter a whole page count from 1 to 100,000 and an original size greater than zero.';
+      return;
+    }
+    const colorFactor = get('color').value === 'color' ? 2.2 : 1;
+    function predict(dpi, jpegQuality) {
+      const pixels = Math.round(210 / 25.4 * dpi) * Math.round(297 / 25.4 * dpi);
+      const bytesPerPixel = colorFactor * (0.025 + 0.22 * (jpegQuality / 100) ** 3);
+      return Math.round(4096 + pages * (2048 + pixels * bytesPerPixel));
+    }
+    const predicted = predict(Number(get('dpi').value), quality);
+    const change = 100 * (1 - predicted / mb / original);
+    get('prediction').textContent = size(predicted);
+    get('savings').textContent = change === 0 ? 'Same size' :
+      Math.abs(change).toLocaleString(undefined, { maximumFractionDigits: 1 }) + (change > 0 ? '% smaller' : '% larger');
+    const fit = presets.find(preset => predict(preset.dpi, preset.quality) <= target);
+    recommended = fit || presets[presets.length - 1];
+    const presetSize = predict(recommended.dpi, recommended.quality);
+    get('advice').textContent = 'Current settings are estimated to ' +
+      (predicted <= target ? 'fit' : 'exceed') + ' the ' + size(target) + ' target. ' +
+      (fit ? 'Highest-detail preset estimated to fit' : 'Smallest preset still exceeds the target') +
+      ' — ' + recommended.name + ', ' + recommended.dpi + ' DPI at ' +
+      recommended.quality + '% quality (' + size(presetSize) + ').' +
+      (fit ? '' : ' Consider splitting the document if the recipient accepts multiple files.');
+    get('apply').disabled = Number(get('dpi').value) === recommended.dpi && quality === recommended.quality;
+  }
+
+  get('estimate').addEventListener('input', estimate);
+  get('apply').addEventListener('click', () => {
+    if (!recommended) return;
+    get('dpi').value = String(recommended.dpi);
+    get('quality').value = String(recommended.quality);
+    estimate();
+  });
+  get('notice').textContent = 'Example batch · 2 sample PDFs';
+  renderBatch();
+  estimate();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How can I check whether multiple PDFs fit an attachment limit?</summary><p>Drop the files into the planner to compare their combined byte count with the listed limits. After merging or compressing, drop the finished PDF into an empty batch to check its exact size. For email, leave room for message encoding and other attachments.</p></details>
+  <details><summary>What DPI and JPEG quality should I use for a scanned PDF?</summary><p>Try 150 DPI and 75% JPEG quality for ordinary text. Check small print, signatures, and stamps at normal reading size before submitting. The estimator can suggest a preset for your size target. Follow the receiving portal’s resolution and color requirements.</p></details>
+  <details><summary>Can I merge and compress PDFs offline on iPhone?</summary><p>Yes. Use the planner to choose a size target, then use PDFCraft: Merge &amp; Compress to merge and compress your PDFs offline on iPhone. Check the exported file against your target before sending it. <a href="https://apps.apple.com/app/id6843860684">View PDFCraft: Merge &amp; Compress on the App Store</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>PDFCraft: Merge & Compress</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843860684" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../business-stamp-seal-maker/"><strong>Custom Business Stamp & Date Seal Maker</strong><span>PDF & Docs · Powered by SignStamp</span></a>
+      <a class="tool-link" href="../one-rep-max-plate-calculator/"><strong>1RM Strength & Barbell Plate Calculator</strong><span>Fitness & Strength · Powered by SetForge</span></a>
+      <a class="tool-link" href="../chromatic-tuner-reference-tone/"><strong>Chromatic Pitch Reference & Guitar Tuner Tones</strong><span>Music & Audio · Powered by StrobeTune</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843860684" target="_blank" rel="noopener">PDFCraft on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

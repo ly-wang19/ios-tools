@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intermittent Fasting Schedule & Ketosis Stage Calculator (16:8 / 18:6 / OMAD) | FastOrbit</title>
+  <meta name="description" content="Map your exact eating window, fasting start/end times, and metabolic stages (fat burning, ketosis, autophagy) for 16:8, 18:6, 20:4, or custom fasts.">
+  <meta name="keywords" content="intermittent fasting calculator,16 8 fasting schedule,ketosis timeline hours,eating window planner">
+  <meta name="apple-itunes-app" content="app-id=6843680878">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/intermittent-fasting-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Intermittent Fasting Schedule & Ketosis Stage Calculator (16:8 / 18:6 / OMAD)">
+  <meta property="og:description" content="Map your exact eating window, fasting start/end times, and metabolic stages (fat burning, ketosis, autophagy) for 16:8, 18:6, 20:4, or custom fasts.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/intermittent-fasting-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Intermittent Fasting Schedule & Ketosis Stage Calculator (16:8 / 18:6 / OMAD)">
+  <meta name="twitter:description" content="Map your exact eating window, fasting start/end times, and metabolic stages (fat burning, ketosis, autophagy) for 16:8, 18:6, 20:4, or custom fasts.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #f97316; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Intermittent Fasting & Ketosis Timeline",
+      "url": "https://ly-wang19.github.io/ios-tools/intermittent-fasting-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Map your exact eating window, fasting start/end times, and metabolic stages (fat burning, ketosis, autophagy) for 16:8, 18:6, 20:4, or custom fasts."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "FastOrbit: Fasting & Ketosis",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843680878",
+      "url": "https://apps.apple.com/app/id6843680878",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843680878" target="_blank" rel="noopener">Get FastOrbit for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Health & Wellness · 100% Free &amp; Private in Browser</span>
+      <h1>Intermittent Fasting & Ketosis Timeline</h1>
+      <p class="lead">Map your exact eating window, fasting start/end times, and metabolic stages (fat burning, ketosis, autophagy) for 16:8, 18:6, 20:4, or custom fasts.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>Intermittent Fasting &amp; Ketosis Timeline</h2>
+  <p>Choose a fasting schedule and enter when you finished your last meal. All times use your local time zone.</p>
+
+  <div class="grid-2">
+    <div>
+      <label for="fo-protocol">Fasting protocol</label>
+      <select id="fo-protocol">
+        <option value="14">14:10 · Fast 14 hours</option>
+        <option value="16" selected>16:8 · Fast 16 hours</option>
+        <option value="18">18:6 · Fast 18 hours</option>
+        <option value="20">20:4 · Fast 20 hours</option>
+        <option value="23">OMAD 23:1 · Fast 23 hours</option>
+        <option value="36">36-hour fast · 12-hour eating window</option>
+      </select>
+    </div>
+    <div>
+      <label for="fo-start">Last meal finished</label>
+      <input id="fo-start" type="datetime-local" step="1" required>
+    </div>
+  </div>
+  <p id="fo-error" role="alert" hidden>Please enter a valid local date and time.</p>
+
+  <div class="grid-3" id="fo-results" aria-live="polite">
+    <div class="metric-box"><div class="metric-label">Fast start</div><time class="metric-val" id="fo-fast"></time></div>
+    <div class="metric-box"><div class="metric-label">Eating window opens</div><time class="metric-val" id="fo-open"></time></div>
+    <div class="metric-box"><div class="metric-label">Eating window closes</div><time class="metric-val" id="fo-close"></time></div>
+  </div>
+
+  <p><button class="btn" id="fo-now" type="button" style="background:#f97316;color:#211309">Start Fast Now</button></p>
+  <p><span id="fo-timer-label">Time since last meal</span> <strong id="fo-timer" role="timer" style="font-variant-numeric:tabular-nums"></strong></p>
+  <p id="fo-status"></p>
+
+  <div class="grid-2" id="fo-details">
+    <div>
+      <h3>24-hour clock</h3>
+      <label for="fo-day">Clock date</label>
+      <select id="fo-day"></select>
+      <svg id="fo-clock" viewBox="0 0 300 300" role="img" aria-label="24-hour local clock. Orange marks fasting and teal marks eating." style="display:block;width:100%;max-width:340px;margin:auto;touch-action:manipulation;cursor:crosshair">
+        <circle cx="150" cy="150" r="100" fill="none" stroke="#94a3b8" stroke-opacity=".35" stroke-width="18"></circle>
+        <g id="fo-arcs" fill="none" stroke-width="18"></g>
+        <g id="fo-ticks" stroke="currentColor"></g>
+        <g fill="currentColor" text-anchor="middle" font-size="14" font-family="inherit">
+          <text x="150" y="22">00</text><text x="280" y="155">06</text>
+          <text x="150" y="286">12</text><text x="20" y="155">18</text>
+          <text x="150" y="150" id="fo-face-time" font-size="28"></text>
+          <text x="150" y="174" id="fo-face-phase"></text>
+        </g>
+        <circle id="fo-hand" r="6" fill="white" stroke="#334155" stroke-width="3"></circle>
+      </svg>
+      <label for="fo-minute">Inspect a time</label>
+      <input id="fo-minute" type="range" min="0" max="1439" step="1" value="720" style="width:100%;accent-color:#f97316">
+      <small>Tap the ring or move the slider. Orange shows fasting, teal shows eating, and gray falls outside this schedule.</small>
+    </div>
+    <div>
+      <h3>Metabolic milestones</h3>
+      <p>These timestamps mark hours since your last meal. Ketone levels and cellular changes vary, and a clock cannot measure them.</p>
+      <div id="fo-milestones"></div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const el = name => root.querySelector('#fo-' + name);
+  const hour = 3600000;
+  const pad = n => String(n).padStart(2, '0');
+  const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const inputTime = d => `${dateKey(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  const format = new Intl.DateTimeFormat(undefined, {
+    year:'numeric', month:'short', day:'numeric', hour:'numeric', minute:'2-digit', second:'2-digit', timeZoneName:'short'
+  });
+  const dayFormat = new Intl.DateTimeFormat(undefined, {weekday:'short', month:'short', day:'numeric', year:'numeric'});
+  const svg = el('clock');
+  const svgNode = (tag, attrs, parent) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([k,v]) => node.setAttribute(k,v));
+    parent.appendChild(node);
+    return node;
+  };
+  const point = (minutes, radius) => {
+    const angle = minutes * Math.PI / 720;
+    return [150 + radius * Math.sin(angle), 150 - radius * Math.cos(angle)];
+  };
+  for (let h = 0; h < 24; h++) {
+    const [x1,y1] = point(h * 60,112);
+    const [x2,y2] = point(h * 60,h % 6 === 0 ? 120 : 116);
+    svgNode('line',{x1,y1,x2,y2},el('ticks'));
+  }
+
+  let start, open, close, selectedDay;
+  const timeNode = (node, ms) => {
+    const date = new Date(ms);
+    node.dateTime = date.toISOString();
+    node.textContent = format.format(date);
+  };
+  const duration = ms => {
+    const sec = Math.floor(Math.abs(ms) / 1000);
+    return `${pad(Math.floor(sec / 3600))}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`;
+  };
+  function tick() {
+    if (!Number.isFinite(start)) return;
+    const now = Date.now();
+    el('timer-label').textContent = now < start ? 'Fast starts in' : 'Time since last meal';
+    el('timer').textContent = duration(now - start);
+    el('status').textContent = now < start ? 'Fast scheduled.' : now < open
+      ? `Scheduled fast ends in ${duration(open - now)}.` : now < close
+      ? `Eating window closes in ${duration(close - now)}.` : 'This scheduled eating window has closed.';
+  }
+
+  const milestones = [
+    [0,'0–4h · Digestion','Your body digests the meal and absorbs nutrients. Meal size and composition affect the timing.'],
+    [12,'12h · Fat-burning shift','Your body may rely more on stored fat as time since eating increases. The shift is gradual.'],
+    [16,'16h · Early ketosis','Ketone production may rise. Reaching a particular ketone level can take longer.'],
+    [18,'18h+ · Cellular cleanup','Autophagy is an ongoing cellular recycling process. Research has not established an 18-hour onset in humans.']
+  ];
+  function renderMilestones() {
+    const box = el('milestones');
+    box.replaceChildren();
+    for (const [h,title,description] of milestones) {
+      const at = start + h * hour;
+      const card = document.createElement('article');
+      card.className = 'metric-box';
+      const heading = document.createElement('h4');
+      heading.textContent = title;
+      const stamp = document.createElement('time');
+      timeNode(stamp,at);
+      const body = document.createElement('p');
+      body.textContent = description;
+      card.append(heading,stamp);
+      if (h === 0) {
+        const end = document.createElement('time');
+        timeNode(end,start + 4 * hour);
+        card.append(' – ',end);
+      }
+      if (at >= open) card.append(document.createElement('br'),at === open ? 'At the scheduled end of your fast.' : 'Beyond your scheduled fast.');
+      card.append(body);
+      box.append(card);
+    }
+  }
+
+  function localMinute(m) {
+    const d = new Date(selectedDay);
+    d.setHours(Math.floor(m / 60),m % 60,0,0);
+    return d;
+  }
+  function phase(m) {
+    const d = localMinute(m);
+    if (d.getHours() * 60 + d.getMinutes() !== m) return 'Clock change';
+    if (+d >= start && +d < open) return 'Fasting';
+    if (+d >= open && +d < close) return 'Eating';
+    return 'Outside schedule';
+  }
+  function inspect() {
+    const m = Number(el('minute').value);
+    const [cx,cy] = point(m,100);
+    const clock = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+    const label = phase(m);
+    el('hand').setAttribute('cx',cx);
+    el('hand').setAttribute('cy',cy);
+    el('face-time').textContent = clock;
+    el('face-phase').textContent = label;
+    el('minute').setAttribute('aria-valuetext',`${clock}, ${label}`);
+  }
+  function renderClock() {
+    selectedDay = Number(el('day').value);
+    const arcs = el('arcs');
+    arcs.replaceChildren();
+    let first = 0, previous = phase(0);
+    for (let i = 1; i <= 1440; i++) {
+      const current = i === 1440 ? '' : phase(i);
+      if (current === previous) continue;
+      const color = previous === 'Fasting' ? '#f97316' : previous === 'Eating' ? '#0d9488' : '';
+      if (color) {
+        if (i - first === 1440) svgNode('circle',{cx:150,cy:150,r:100,stroke:color},arcs);
+        else {
+          const a = point(first,100), b = point(i,100);
+          svgNode('path',{d:`M${a} A100 100 0 ${i-first > 720 ? 1 : 0} 1 ${b}`,stroke:color},arcs);
+        }
+      }
+      first = i;
+      previous = current;
+    }
+    inspect();
+  }
+
+  function calculate() {
+    const value = el('start').value;
+    const date = new Date(value);
+    const valid = Number.isFinite(+date) && inputTime(date).slice(0,16) === value.slice(0,16);
+    el('start').setAttribute('aria-invalid',String(!valid));
+    el('error').hidden = valid;
+    for (const name of ['results','details','status']) el(name).style.display = valid ? '' : 'none';
+    if (!valid) {
+      start = NaN;
+      el('timer-label').textContent = '';
+      el('timer').textContent = '';
+      return;
+    }
+    start = +date;
+    const hours = Number(el('protocol').value);
+    open = start + hours * hour;
+    close = open + (hours === 36 ? 12 : 24 - hours) * hour;
+    timeNode(el('fast'),start);
+    timeNode(el('open'),open);
+    timeNode(el('close'),close);
+    const reference = new Date(Math.max(start,Math.min(Date.now(),close)));
+    const days = el('day');
+    days.replaceChildren();
+    const day = new Date(start);
+    day.setHours(0,0,0,0);
+    while (+day <= close) {
+      const option = new Option(dayFormat.format(day),String(+day));
+      days.add(option);
+      option.selected = dateKey(day) === dateKey(reference);
+      day.setDate(day.getDate() + 1);
+    }
+    el('minute').value = String(reference.getHours() * 60 + reference.getMinutes());
+    renderMilestones();
+    renderClock();
+    tick();
+  }
+
+  svg.addEventListener('click', event => {
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const p = svg.createSVGPoint();
+    p.x = event.clientX;
+    p.y = event.clientY;
+    const hit = p.matrixTransform(matrix.inverse());
+    if (Math.hypot(hit.x - 150,hit.y - 150) < 35) return;
+    const angle = Math.atan2(hit.x - 150,150 - hit.y);
+    el('minute').value = String((Math.round(angle * 720 / Math.PI) + 1440) % 1440);
+    inspect();
+  });
+  el('minute').addEventListener('input',inspect);
+  el('day').addEventListener('change',renderClock);
+  el('protocol').addEventListener('change',calculate);
+  el('start').addEventListener('input',calculate);
+  el('now').addEventListener('click',() => {
+    el('start').value = inputTime(new Date());
+    calculate();
+  });
+  const meal = new Date();
+  meal.setHours(20,0,0,0);
+  if (+meal > Date.now()) meal.setDate(meal.getDate() - 1);
+  el('start').value = inputTime(meal);
+  calculate();
+  window.setInterval(tick,1000);
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>When does my eating window open on a 16:8 fast?</summary><p>It opens 16 hours after you finish your last meal and stays open for eight hours. On a typical day, finishing dinner at 8 p.m. gives you an eating window from noon to 8 p.m. the next day. The calculator uses elapsed hours across daylight saving changes.</p></details>
+  <details><summary>Does fasting for 16 hours guarantee ketosis?</summary><p>No. Your last meal, activity and individual metabolism affect how quickly ketone levels rise. The timeline gives you reference points for elapsed time. It cannot confirm ketosis or determine when autophagy increases.</p></details>
+  <details><summary>How can I track a fast offline on iPhone?</summary><p>Use <a href="https://apps.apple.com/app/id6843680878">FastOrbit: Fasting &amp; Ketosis</a> to follow your fasting timeline offline on iPhone. In this web tool, “Start Fast Now” sets your last-meal time to the current moment. If you started earlier, enter the time you finished eating instead.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>FastOrbit: Fasting & Ketosis</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843680878" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../one-rep-max-plate-calculator/"><strong>1RM Strength & Barbell Plate Calculator</strong><span>Fitness & Strength · Powered by SetForge</span></a>
+      <a class="tool-link" href="../plywood-sheet-cut-optimizer/"><strong>2D Plywood Sheet Cut Optimizer & Layout</strong><span>Woodworking & Trades · Powered by PlyNest</span></a>
+      <a class="tool-link" href="../passport-photo-size-checker/"><strong>Passport & Visa Photo Biometric Size Checker</strong><span>Photo & ID · Powered by PassBooth</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843680878" target="_blank" rel="noopener">FastOrbit on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

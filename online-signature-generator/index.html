@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Online Signature Pad & Transparent PNG Exporter | InkSignPDF</title>
+  <meta name="description" content="Draw a smooth handwritten signature right in your browser and export a crisp transparent PNG for PDFs and contracts. 100% local, zero upload.">
+  <meta name="keywords" content="online signature generator,draw signature png,transparent signature maker,free e-signature pad">
+  <meta name="apple-itunes-app" content="app-id=6843733611">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/online-signature-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Online Signature Pad & Transparent PNG Exporter">
+  <meta property="og:description" content="Draw a smooth handwritten signature right in your browser and export a crisp transparent PNG for PDFs and contracts. 100% local, zero upload.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/online-signature-generator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Online Signature Pad & Transparent PNG Exporter">
+  <meta name="twitter:description" content="Draw a smooth handwritten signature right in your browser and export a crisp transparent PNG for PDFs and contracts. 100% local, zero upload.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #0ea5e9; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Draw & Download Transparent Signature PNG",
+      "url": "https://ly-wang19.github.io/ios-tools/online-signature-generator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Draw a smooth handwritten signature right in your browser and export a crisp transparent PNG for PDFs and contracts. 100% local, zero upload."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "InkSign: PDF Signer & Merger",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843733611",
+      "url": "https://apps.apple.com/app/id6843733611",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843733611" target="_blank" rel="noopener">Get InkSignPDF for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">PDF & Docs · 100% Free &amp; Private in Browser</span>
+      <h1>Draw & Download Transparent Signature PNG</h1>
+      <p class="lead">Draw a smooth handwritten signature right in your browser and export a crisp transparent PNG for PDFs and contracts. 100% local, zero upload.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>Draw &amp; Download Transparent Signature PNG</h2>
+  <p>Sign with your mouse, finger, or pen. Your first stroke replaces the sample signature.</p>
+
+  <div class="grid-3">
+    <label>Ink color
+      <select id="sig-ink">
+        <option value="#171717" selected>Black</option>
+        <option value="#182c54">Navy Blue</option>
+        <option value="#a51238">Crimson</option>
+      </select>
+    </label>
+    <label>Pen thickness <output id="sig-width-value" for="sig-width">4 px</output>
+      <input id="sig-width" type="range" min="1" max="12" step="0.5" value="4" style="width:100%;accent-color:#0ea5e9">
+    </label>
+    <label>Checkerboard preview
+      <select id="sig-board">
+        <option value="light" selected>Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+  </div>
+
+  <canvas id="sig-pad" width="1200" height="480" aria-label="Signature drawing pad. Draw with your mouse, finger, or pen." style="display:block;width:100%;height:clamp(220px,32vw,360px);margin:1rem 0;padding:0;border:0;border-radius:10px;box-shadow:0 0 0 1px #8794a3;touch-action:none;user-select:none;cursor:crosshair;background-size:20px 20px">
+    Your browser needs Canvas support to draw a signature.
+  </canvas>
+
+  <div style="display:flex;gap:.65rem;flex-wrap:wrap;align-items:center">
+    <button type="button" class="btn" id="sig-download" style="background:#0ea5e9;color:#082f49">Download Transparent PNG</button>
+    <button type="button" class="btn-ghost" id="sig-undo">Undo stroke</button>
+    <button type="button" class="btn-ghost" id="sig-clear">Clear pad</button>
+  </div>
+  <p id="sig-status" role="status" aria-live="polite">Sample signature ready to preview or download.</p>
+</section>
+<script>
+(() => {
+  'use strict';
+
+  const app = document.getElementById('tool-app');
+  const get = id => app.querySelector('#sig-' + id);
+  const pad = get('pad');
+  const ctx = pad.getContext('2d');
+  const ink = get('ink');
+  const width = get('width');
+  const board = get('board');
+  const undo = get('undo');
+  const clear = get('clear');
+  const download = get('download');
+  const status = get('status');
+  let strokes = [];
+  let sample = true;
+  let active = null;
+  let pointer = null;
+  let speed = 0;
+  let frame = 0;
+  let scale = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let pageWidth = 1;
+  let pageHeight = 1;
+
+  function updateControls() {
+    const empty = !sample && strokes.length === 0;
+    undo.disabled = sample || empty || active !== null;
+    clear.disabled = empty || active !== null;
+    download.disabled = empty || active !== null;
+  }
+
+  function updateBoard() {
+    const colors = board.value === 'dark' ? ['#687381', '#555f6c'] : ['#ffffff', '#e7ebef'];
+    pad.style.backgroundImage = `conic-gradient(${colors[0]} 25%, ${colors[1]} 0 50%, ${colors[0]} 0 75%, ${colors[1]} 0)`;
+  }
+
+  function drawSample() {
+    ctx.save();
+    const fit = Math.min(pad.width * 0.72 / 340, pad.height * 0.66 / 115);
+    ctx.translate((pad.width - 340 * fit) / 2, (pad.height - 115 * fit) / 2);
+    ctx.scale(fit, fit);
+    ctx.strokeStyle = ink.value;
+    ctx.lineWidth = Number(width.value);
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(4, 87);
+    ctx.bezierCurveTo(35, 92, 96, -23, 86, 14);
+    ctx.bezierCurveTo(77, 45, 55, 113, 74, 87);
+    ctx.moveTo(28, 68);
+    ctx.bezierCurveTo(59, 61, 95, 54, 107, 56);
+    ctx.moveTo(85, 85);
+    ctx.bezierCurveTo(109, 69, 141, 11, 129, 19);
+    ctx.bezierCurveTo(113, 29, 88, 96, 106, 82);
+    ctx.bezierCurveTo(127, 60, 135, 56, 122, 76);
+    ctx.bezierCurveTo(116, 94, 140, 65, 152, 61);
+    ctx.bezierCurveTo(142, 82, 148, 81, 171, 66);
+    ctx.moveTo(176, 80);
+    ctx.bezierCurveTo(203, 64, 228, 8, 212, 14);
+    ctx.bezierCurveTo(182, 29, 188, 93, 208, 79);
+    ctx.bezierCurveTo(231, 60, 246, 42, 232, 54);
+    ctx.bezierCurveTo(213, 72, 219, 89, 234, 74);
+    ctx.bezierCurveTo(254, 49, 240, 87, 260, 71);
+    ctx.bezierCurveTo(286, 47, 260, 78, 279, 73);
+    ctx.bezierCurveTo(299, 66, 312, 56, 332, 58);
+    ctx.moveTo(109, 102);
+    ctx.bezierCurveTo(171, 87, 261, 82, 334, 85);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function dot(x, y, r) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function midpoint(a, b) {
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, r: (a.r + b.r) / 2 };
+  }
+
+  function drawStroke(stroke) {
+    const points = stroke.points;
+    ctx.fillStyle = ctx.strokeStyle = stroke.color;
+    ctx.lineCap = 'round';
+    let start = points[0];
+    dot(start.x, start.y, start.r);
+    for (let i = 0; i < points.length; i++) {
+      const control = points[i];
+      const end = i + 1 < points.length ? midpoint(control, points[i + 1]) : control;
+      const distance = Math.hypot(start.x - control.x, start.y - control.y)
+        + Math.hypot(end.x - control.x, end.y - control.y);
+      const steps = Math.max(1, Math.ceil(distance / 3));
+      let prev = start;
+      for (let j = 1; j <= steps; j++) {
+        const t = j / steps;
+        const u = 1 - t;
+        const blend = key => u * u * start[key] + 2 * u * t * control[key] + t * t * end[key];
+        const next = { x: blend('x'), y: blend('y'), r: blend('r') };
+        ctx.lineWidth = prev.r + next.r;
+        ctx.beginPath();
+        ctx.moveTo(prev.x, prev.y);
+        ctx.lineTo(next.x, next.y);
+        ctx.stroke();
+        prev = next;
+      }
+      start = end;
+    }
+  }
+
+  function render() {
+    frame = 0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, pad.width, pad.height);
+    if (sample) {
+      drawSample();
+      return;
+    }
+    const rect = pad.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    ctx.scale(pad.width / rect.width, pad.height / rect.height);
+    ctx.translate(offsetX, offsetY);
+    ctx.scale(scale, scale);
+    strokes.forEach(drawStroke);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  function resize() {
+    const rect = pad.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const density = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+    const w = Math.round(rect.width * density);
+    const h = Math.round(rect.height * density);
+    if (pad.width !== w) pad.width = w;
+    if (pad.height !== h) pad.height = h;
+    if (!strokes.length) {
+      pageWidth = rect.width;
+      pageHeight = rect.height;
+    }
+    scale = Math.min(rect.width / pageWidth, rect.height / pageHeight);
+    offsetX = (rect.width - pageWidth * scale) / 2;
+    offsetY = (rect.height - pageHeight * scale) / 2;
+    schedule();
+  }
+
+  function addPoint(event) {
+    const rect = pad.getBoundingClientRect();
+    const x = (event.clientX - rect.left - offsetX) / scale;
+    const y = (event.clientY - rect.top - offsetY) / scale;
+    const points = active.points;
+    const prev = points[points.length - 1];
+    const time = event.timeStamp;
+    if (prev) {
+      const distance = Math.hypot(x - prev.x, y - prev.y);
+      if (distance * scale < 0.35) return;
+      const velocity = distance * scale / Math.max(1, time - prev.time);
+      speed = 0.72 * speed + 0.28 * Math.min(velocity, 5);
+    }
+    const r = active.width * (0.22 + 0.43 / (1 + speed));
+    points.push({ x, y, time, r });
+    schedule();
+  }
+
+  pad.addEventListener('pointerdown', event => {
+    if (pointer !== null || event.button !== 0) return;
+    if (!strokes.length) resize();
+    sample = false;
+    pointer = event.pointerId;
+    pad.setPointerCapture(pointer);
+    speed = 0;
+    active = { color: ink.value, width: Number(width.value) / scale, points: [] };
+    strokes.push(active);
+    addPoint(event);
+    updateControls();
+    status.textContent = 'Drawing…';
+  });
+
+  pad.addEventListener('pointermove', event => {
+    if (pointer !== event.pointerId) return;
+    const events = event.getCoalescedEvents ? event.getCoalescedEvents() : [];
+    events.forEach(addPoint);
+    addPoint(event);
+  });
+
+  function finish(event) {
+    if (pointer !== event.pointerId) return;
+    if (event.type === 'pointerup') addPoint(event);
+    active = null;
+    pointer = null;
+    updateControls();
+    status.textContent = 'Signature ready to download.';
+  }
+
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => pad.addEventListener(type, finish));
+  undo.addEventListener('click', () => {
+    strokes.pop();
+    schedule();
+    updateControls();
+    status.textContent = strokes.length ? 'Last stroke removed.' : 'Pad empty. Draw your signature.';
+  });
+  clear.addEventListener('click', () => {
+    strokes = [];
+    sample = false;
+    schedule();
+    updateControls();
+    status.textContent = 'Pad cleared. Draw your signature.';
+  });
+  width.addEventListener('input', () => {
+    get('width-value').textContent = width.value + ' px';
+    if (sample) schedule();
+  });
+  ink.addEventListener('change', () => { if (sample) schedule(); });
+  board.addEventListener('change', updateBoard);
+
+  download.addEventListener('click', () => {
+    if (frame) cancelAnimationFrame(frame);
+    render();
+    const w = pad.width;
+    const h = pad.height;
+    const pixels = ctx.getImageData(0, 0, w, h).data;
+    let left = w, top = h, right = -1, bottom = -1;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (!pixels[(y * w + x) * 4 + 3]) continue;
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        top = Math.min(top, y);
+        bottom = y;
+      }
+    }
+    if (right < left) {
+      status.textContent = 'Draw a signature before downloading.';
+      return;
+    }
+    const cropped = document.createElement('canvas');
+    cropped.width = right - left + 1;
+    cropped.height = bottom - top + 1;
+    cropped.getContext('2d').drawImage(pad, left, top, cropped.width, cropped.height, 0, 0, cropped.width, cropped.height);
+    cropped.toBlob(blob => {
+      if (!blob) {
+        status.textContent = 'PNG export failed. Please try again.';
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'signature.png';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      status.textContent = `PNG download started (${cropped.width} × ${cropped.height} pixels).`;
+    }, 'image/png');
+  });
+
+  updateBoard();
+  updateControls();
+  resize();
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(resize).observe(pad);
+  } else {
+    window.addEventListener('resize', resize);
+  }
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>Does the downloaded signature PNG have a transparent background?</summary><p>Yes. Both checkerboards preview the same transparent background. The download contains only your ink and trims the image to the outermost visible stroke pixels, so you can place it over text fields or colored pages.</p></details>
+  <details><summary>How can I make my handwritten signature look natural?</summary><p>Choose a comfortable pen thickness and sign at your usual pace. Slow movements produce wider marks, and quick strokes taper. Use Undo stroke to retry a flourish. Color and thickness changes apply to the next stroke.</p></details>
+  <details><summary>How can I sign a PDF offline on iPhone?</summary><p>This tool creates a reusable PNG entirely on your device. For a PDF workflow, <a href="https://apps.apple.com/app/id6843733611">InkSign: PDF Signer &amp; Merger</a> lets you sign PDFs and merge documents offline on iPhone.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>InkSign: PDF Signer & Merger</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843733611" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../quit-vaping-savings-calculator/"><strong>Quit Vaping Savings & Recovery Timeline</strong><span>Health & Habits · Powered by QuitPulse</span></a>
+      <a class="tool-link" href="../business-stamp-seal-maker/"><strong>Custom Business Stamp & Date Seal Maker</strong><span>PDF & Docs · Powered by SignStamp</span></a>
+      <a class="tool-link" href="../decibel-noise-level-guide/"><strong>Live Sound & Sleep Noise Decibel Reference</strong><span>Sleep & Audio · Powered by SnorePulse</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843733611" target="_blank" rel="noopener">InkSignPDF on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

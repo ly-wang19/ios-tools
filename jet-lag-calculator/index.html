@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Jet Lag & Circadian Light Schedule Calculator | JetLagShift</title>
+  <meta name="description" content="Plan exact bright light, sunglasses, sleep, and caffeine cutoff windows for any long-haul flight. 100% private in-browser jet lag reset calculator.">
+  <meta name="keywords" content="jet lag calculator,flight sleep schedule,circadian light planner,time zone reset,caffeine cutoff long haul">
+  <meta name="apple-itunes-app" content="app-id=6843861764">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/jet-lag-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Jet Lag & Circadian Light Schedule Calculator">
+  <meta property="og:description" content="Plan exact bright light, sunglasses, sleep, and caffeine cutoff windows for any long-haul flight. 100% private in-browser jet lag reset calculator.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/jet-lag-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Jet Lag & Circadian Light Schedule Calculator">
+  <meta name="twitter:description" content="Plan exact bright light, sunglasses, sleep, and caffeine cutoff windows for any long-haul flight. 100% private in-browser jet lag reset calculator.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #6366f1; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Jet Lag & Flight Sleep Schedule Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/jet-lag-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Plan exact bright light, sunglasses, sleep, and caffeine cutoff windows for any long-haul flight. 100% private in-browser jet lag reset calculator."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "JetLagShift: Time Zone Reset",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843861764",
+      "url": "https://apps.apple.com/app/id6843861764",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843861764" target="_blank" rel="noopener">Get JetLagShift for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Travel & Sleep · 100% Free &amp; Private in Browser</span>
+      <h1>Jet Lag & Flight Sleep Schedule Calculator</h1>
+      <p class="lead">Plan exact bright light, sunglasses, sleep, and caffeine cutoff windows for any long-haul flight. 100% private in-browser jet lag reset calculator.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>Jet Lag &amp; Flight Sleep Schedule Calculator</h2>
+  <p>Plan a gradual shift before departure. Each daily chart uses your departure clock, so you can follow it at home.</p>
+
+  <fieldset>
+    <legend>Route presets</legend>
+    <button type="button" class="btn-ghost" data-route="-8,9">SFO → TYO</button>
+    <button type="button" class="btn-ghost" data-route="-5,0">JFK → LHR</button>
+    <button type="button" class="btn-ghost" data-route="-8,11">LAX → SYD</button>
+    <button type="button" class="btn-ghost" data-route="0,8">LHR → SIN</button>
+    <p>Presets use January offsets. For other travel dates, enter the UTC offset each city observes when you fly.</p>
+  </fieldset>
+
+  <div class="grid-2">
+    <label>Departure UTC offset in hours
+      <input data-field="origin" type="number" min="-12" max="14" step="0.25" value="-8" required>
+    </label>
+    <label>Destination UTC offset in hours
+      <input data-field="destination" type="number" min="-12" max="14" step="0.25" value="9" required>
+    </label>
+  </div>
+  <div class="grid-3">
+    <label>Habitual bedtime at home
+      <input data-field="bed" type="time" value="23:00" required>
+    </label>
+    <label>Hours of sleep
+      <input data-field="sleep" type="number" min="5" max="10" step="0.25" value="8" required>
+    </label>
+    <label>Days to prepare before departure
+      <select data-field="days">
+        <option value="1">1 day</option>
+        <option value="2">2 days</option>
+        <option value="3" selected>3 days</option>
+        <option value="4">4 days</option>
+      </select>
+    </label>
+  </div>
+
+  <p data-error role="alert" hidden></p>
+  <div data-results>
+    <div class="grid-3" aria-live="polite" aria-atomic="true">
+      <div class="metric-box"><div class="metric-label">Shift direction</div><div class="metric-val" data-direction></div></div>
+      <div class="metric-box"><div class="metric-label">Total clock shift</div><div class="metric-val" data-total></div></div>
+      <div class="metric-box"><div class="metric-label">Estimated adaptation</div><div class="metric-val" data-estimate></div></div>
+    </div>
+    <p data-progress></p>
+    <h3>Your daily schedule</h3>
+    <p>Select a colored window to read its exact times. Windows that cross midnight appear at both ends of the chart. The caffeine cutoff marks the start of the caffeine-free window.</p>
+    <div data-charts></div>
+  </div>
+</section>
+<script>
+(() => {
+  "use strict";
+  const app = document.getElementById("tool-app");
+  const find = selector => app.querySelector(selector);
+  const fields = Object.fromEntries(Array.from(app.querySelectorAll("[data-field]"), el => [el.dataset.field, el]));
+  const charts = find("[data-charts]");
+  const error = find("[data-error]");
+  const wrap = minutes => ((minutes % 1440) + 1440) % 1440;
+  const clock = minutes => {
+    const m = wrap(minutes);
+    return [Math.floor(m / 60), m % 60].map(n => String(n).padStart(2, "0")).join(":");
+  };
+  const duration = minutes => {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return [h || !m ? h + " h" : "", m ? m + " min" : ""].filter(Boolean).join(" ");
+  };
+  function element(tag, text) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function drawDay(daysLeft, bed, sleep, sign, shifted) {
+    const day = element("article");
+    const wake = bed + sleep;
+    day.append(element("h4", daysLeft + (daysLeft === 1 ? " day" : " days") + " before departure"));
+    day.append(element("p", "Bedtime " + clock(bed) + " · Wake " + clock(wake) + " · Shift from usual bedtime " + duration(shifted)));
+    const axis = element("div");
+    axis.style.cssText = "display:flex;justify-content:space-between;font-size:.8em;font-variant-numeric:tabular-nums";
+    for (const tick of ["00", "06", "12", "18", "24"]) axis.append(element("span", tick));
+    day.append(axis);
+
+    const detail = element("p", "Sleep window from " + clock(bed) + " to " + clock(wake) + " on your departure clock.");
+    detail.setAttribute("aria-live", "polite");
+    const delay = sign > 0;
+    const windows = [
+      ["Seek Bright Light", delay ? bed - 180 : wake, 120, "#eab308"],
+      ["Avoid Light", delay ? wake : bed - 120, 120, "#475569"],
+      ["Caffeine Cutoff", bed - 360, 360, "#c2410c"],
+      ["Sleep", bed, sleep, "#6366f1"]
+    ];
+    for (const [name, start, length, color] of windows) {
+      const end = start + length;
+      const range = clock(start) + "–" + clock(end);
+      const row = element("button");
+      row.type = "button";
+      row.style.cssText = "display:block;width:100%;padding:.25rem 0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer";
+      row.append(element("span", name + " · " + range));
+      const track = element("span");
+      track.style.cssText = "position:relative;display:block;height:.75rem;background:#e2e8f0;border-radius:.3rem;overflow:hidden";
+      const left = wrap(start);
+      const first = Math.min(length, 1440 - left);
+      for (const [offset, width] of [[left, first], [0, length - first]]) {
+        if (!width) continue;
+        const segment = element("span");
+        segment.style.cssText = "position:absolute;inset-block:0;background:" + color + ";left:" + offset / 14.4 + "%;width:" + width / 14.4 + "%";
+        track.append(segment);
+      }
+      row.append(track);
+      row.addEventListener("click", () => {
+        detail.textContent = (name === "Caffeine Cutoff" ? "Skip caffeine" : name) + " from " + clock(start) + " to " + clock(end) +
+          (left + length >= 1440 ? " the following day" : "") + " on your departure clock (" + duration(length) + ").";
+      });
+      day.append(row);
+    }
+    day.append(detail);
+    charts.append(day);
+  }
+  function render() {
+    const invalid = Object.values(fields).find(el => !el.validity.valid);
+    find("[data-results]").hidden = Boolean(invalid);
+    error.hidden = !invalid;
+    if (invalid) {
+      error.textContent = invalid.closest("label").firstChild.textContent.trim() + " — " + invalid.validationMessage;
+      return;
+    }
+    const difference = Math.round((fields.destination.valueAsNumber - fields.origin.valueAsNumber) * 60);
+    const advance = wrap(difference);
+    const delay = wrap(-difference);
+    const total = Math.min(advance, delay);
+    const sign = !total ? 0 : advance < delay ? -1 : 1;
+    const rate = sign < 0 ? 60 : 90;
+    const days = Number(fields.days.value);
+    const [h, m] = fields.bed.value.split(":").map(Number);
+    const prepared = Math.min(days * rate, total);
+    const estimate = Math.ceil(total / rate);
+    find("[data-direction]").textContent = sign < 0 ? "Eastward advance" : sign > 0 ? "Westward delay" : "Keep usual bedtime";
+    find("[data-total]").textContent = duration(total);
+    find("[data-estimate]").textContent = estimate + (estimate === 1 ? " day" : " days") + " total";
+    find("[data-progress]").textContent = total
+      ? (advance === delay ? "Both directions are 12 hours. This plan uses a delay. " : "") +
+        "At up to " + duration(rate) + " per day, your planned preflight shift is " + duration(prepared) +
+        ", leaving " + duration(total - prepared) + " after departure. Actual adjustment varies."
+      : "Your two locations share the same clock time. Keep your usual sleep schedule.";
+    charts.replaceChildren();
+    for (let i = 1; i <= days; i++) {
+      const shifted = Math.min(i * rate, total);
+      drawDay(days - i + 1, h * 60 + m + sign * shifted, Math.round(fields.sleep.valueAsNumber * 60), sign, shifted);
+    }
+  }
+  app.addEventListener("input", render);
+  for (const button of app.querySelectorAll("[data-route]")) {
+    button.addEventListener("click", () => {
+      [fields.origin.value, fields.destination.value] = button.dataset.route.split(",");
+      render();
+    });
+  }
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>Why does San Francisco to Tokyo suggest a westward delay?</summary><p>With San Francisco at UTC−8 and Tokyo at UTC+9, moving bedtime 7 hours later lands on the same clock time as moving it 17 hours earlier. The calculator chooses the shorter shift across the 24-hour clock.</p></details>
+  <details><summary>Which clock should I use for my preflight sleep and light windows?</summary><p>Use local time at your departure city for every chart. If a sleep window reads 23:00–07:00, go to bed at 11 pm and wake at 7 am the next morning. Each day’s chart gives the target for that stage of preparation.</p></details>
+  <details><summary>Can I use a jet lag planner offline on my iPhone?</summary><p>Yes. The companion iOS app <a href="https://apps.apple.com/app/id6843861764">JetLagShift: Time Zone Reset</a> takes this planning further offline on iPhone, so you can consult your schedule while traveling in airplane mode.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>JetLagShift: Time Zone Reset</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843861764" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../passport-photo-size-checker/"><strong>Passport & Visa Photo Biometric Size Checker</strong><span>Photo & ID · Powered by PassBooth</span></a>
+      <a class="tool-link" href="../product-photo-studio-framer/"><strong>Product Photo Aspect Ratio & White-Studio Framer</strong><span>E-Commerce & Photo · Powered by CutoutLab</span></a>
+      <a class="tool-link" href="../one-rep-max-plate-calculator/"><strong>1RM Strength & Barbell Plate Calculator</strong><span>Fitness & Strength · Powered by SetForge</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843861764" target="_blank" rel="noopener">JetLagShift on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

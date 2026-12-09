@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Online Brown Noise, Pink Noise & Rain Focus Mixer | DriftNoise</title>
+  <meta name="description" content="Real-time WebAudio soundscape generator for deep sleep, ADHD focus, and tinnitus masking. Mix pure brown noise, pink noise, soft rain, and warm drone offline.">
+  <meta name="keywords" content="brown noise generator online,pink noise sleep mixer,focus rain soundscape,free white noise player">
+  <meta name="apple-itunes-app" content="app-id=6843860305">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/brown-noise-rain-mixer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Online Brown Noise, Pink Noise & Rain Focus Mixer">
+  <meta property="og:description" content="Real-time WebAudio soundscape generator for deep sleep, ADHD focus, and tinnitus masking. Mix pure brown noise, pink noise, soft rain, and warm drone offline.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/brown-noise-rain-mixer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Online Brown Noise, Pink Noise & Rain Focus Mixer">
+  <meta name="twitter:description" content="Real-time WebAudio soundscape generator for deep sleep, ADHD focus, and tinnitus masking. Mix pure brown noise, pink noise, soft rain, and warm drone offline.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #06b6d4; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Live Brown Noise, Pink Noise & Rain Mixer",
+      "url": "https://ly-wang19.github.io/ios-tools/brown-noise-rain-mixer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Real-time WebAudio soundscape generator for deep sleep, ADHD focus, and tinnitus masking. Mix pure brown noise, pink noise, soft rain, and warm drone offline."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "DriftNoise: Brown & Rain Mix",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843860305",
+      "url": "https://apps.apple.com/app/id6843860305",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843860305" target="_blank" rel="noopener">Get DriftNoise for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Sleep & Focus · 100% Free &amp; Private in Browser</span>
+      <h1>Live Brown Noise, Pink Noise & Rain Mixer</h1>
+      <p class="lead">Real-time WebAudio soundscape generator for deep sleep, ADHD focus, and tinnitus masking. Mix pure brown noise, pink noise, soft rain, and warm drone offline.</p>
+    </section>
+
+<section class="card" id="tool-app" aria-labelledby="noise-title" style="--mixer-accent:#06b6d4">
+  <h1 id="noise-title">Live Brown Noise, Pink Noise &amp; Rain Mixer</h1>
+  <p>Choose a preset or build your own mix, then press Play. All four sounds are synthesized on your device.</p>
+
+  <fieldset>
+    <legend>Mix presets</legend>
+    <button type="button" class="btn-ghost" data-preset="Focus" aria-pressed="true">Focus</button>
+    <button type="button" class="btn-ghost" data-preset="Deep Sleep" aria-pressed="false">Deep Sleep</button>
+    <button type="button" class="btn-ghost" data-preset="Cabin" aria-pressed="false">Cabin</button>
+  </fieldset>
+
+  <div class="grid-2" style="margin:1rem 0;gap:1rem">
+    <div class="metric-box">
+      <label for="noise-brown">Deep Brown Noise</label>
+      <input id="noise-brown" type="range" min="0" max="100" value="45" aria-valuetext="45 percent" style="width:100%;accent-color:var(--mixer-accent)">
+      <output for="noise-brown">45%</output>
+    </div>
+    <div class="metric-box">
+      <label for="noise-pink">Balanced Pink Noise</label>
+      <input id="noise-pink" type="range" min="0" max="100" value="35" aria-valuetext="35 percent" style="width:100%;accent-color:var(--mixer-accent)">
+      <output for="noise-pink">35%</output>
+    </div>
+    <div class="metric-box">
+      <label for="noise-rain">Soft Rain</label>
+      <input id="noise-rain" type="range" min="0" max="100" value="25" aria-valuetext="25 percent" style="width:100%;accent-color:var(--mixer-accent)">
+      <output for="noise-rain">25%</output>
+    </div>
+    <div class="metric-box">
+      <label for="noise-drone">Warm Low Drone</label>
+      <input id="noise-drone" type="range" min="0" max="100" value="10" aria-valuetext="10 percent" style="width:100%;accent-color:var(--mixer-accent)">
+      <output for="noise-drone">10%</output>
+    </div>
+  </div>
+
+  <figure style="margin:1rem 0">
+    <canvas width="720" height="120" aria-label="Audio waveform" style="display:block;width:100%;height:120px;background:#08232b;border-radius:8px"></canvas>
+    <figcaption class="metric-label" data-wave-label>Waveform preview · Focus</figcaption>
+  </figure>
+
+  <div class="grid-2" style="align-items:end;gap:1rem">
+    <div>
+      <label for="noise-timer">Sleep fade-out timer</label>
+      <select id="noise-timer">
+        <option value="0" selected>Off</option>
+        <option value="15">15 minutes</option>
+        <option value="30">30 minutes</option>
+        <option value="60">60 minutes</option>
+      </select>
+      <span data-countdown role="timer"></span>
+    </div>
+    <button type="button" class="btn" data-play style="background:#06b6d4;color:#08232b">Play</button>
+  </div>
+  <p class="metric-label">The mix fades during the final minute. Pausing also pauses the timer.</p>
+  <p role="status" data-status>Ready to play.</p>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const sliders = [...root.querySelectorAll('input[type="range"]')];
+  const outputs = [...root.querySelectorAll('output')];
+  const buttons = [...root.querySelectorAll('[data-preset]')];
+  const play = root.querySelector('[data-play]');
+  const timer = root.querySelector('select');
+  const countdown = root.querySelector('[data-countdown]');
+  const status = root.querySelector('[data-status]');
+  const caption = root.querySelector('[data-wave-label]');
+  const canvas = root.querySelector('canvas');
+  const pen = canvas.getContext('2d');
+  const presets = { Focus: [45, 35, 25, 10], 'Deep Sleep': [72, 8, 15, 5], Cabin: [30, 12, 70, 28] };
+  const scales = [0.44, 0.38, 0.46, 0.16];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let ctx, analyser, envelope, master, samples;
+  let gains = [];
+  let playing = false, busy = false, deadline = 0, remaining = 0, frame = 0, lastDraw = 0;
+  let mixName = 'Focus';
+
+  function connectFilter(source, type, frequency, q) {
+    const filter = ctx.createBiquadFilter();
+    filter.type = type;
+    filter.frequency.value = frequency;
+    filter.Q.value = q;
+    source.connect(filter);
+    return filter;
+  }
+
+  function buildAudio() {
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    samples = new Uint8Array(analyser.fftSize);
+    envelope = ctx.createGain();
+    master = ctx.createGain();
+    master.gain.value = 0;
+    envelope.connect(master);
+    master.connect(analyser);
+    analyser.connect(ctx.destination);
+    gains = sliders.map((slider, i) => {
+      const gain = ctx.createGain();
+      gain.gain.value = scales[i] * Number(slider.value) / 100;
+      gain.connect(envelope);
+      return gain;
+    });
+
+    // Independent local noise loops. A short overlap smooths each loop boundary.
+    for (let channel = 0; channel < 3; channel++) {
+      const rate = ctx.sampleRate;
+      const length = Math.round(rate * (6 + channel * 0.73));
+      const overlap = Math.round(rate * 0.08);
+      const buffer = ctx.createBuffer(1, length, rate);
+      const data = buffer.getChannelData(0);
+      const tail = new Float32Array(overlap);
+      let brown = 0;
+      const leak = Math.exp(-2 * Math.PI * 12 / rate);
+      const step = Math.sqrt(1 - leak * leak);
+      // Octave-spaced random processes contribute equal power per octave for pink noise.
+      const bands = Array.from({ length: 10 }, (_, i) => {
+        const pole = Math.exp(-2 * Math.PI * (20 * 2 ** i) / rate);
+        return { pole, step: Math.sqrt(1 - pole * pole), value: 0 };
+      });
+      for (let n = 0; n < length + overlap; n++) {
+        const white = Math.random() * 2 - 1;
+        let value = white;
+        if (channel === 0) {
+          brown = leak * brown + step * white;
+          value = brown * 0.55;
+        } else if (channel === 1) {
+          let sum = 0;
+          for (const band of bands) {
+            band.value = band.pole * band.value + band.step * (Math.random() * 2 - 1);
+            sum += band.value;
+          }
+          value = (sum + white * 0.5) * 0.17;
+        }
+        if (n < length) data[n] = value;
+        else tail[n - length] = value;
+      }
+      for (let i = 0; i < overlap; i++) {
+        const t = i / overlap;
+        data[i] = tail[i] * (1 - t) + data[i] * t;
+      }
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      if (channel === 2) {
+        const rain = connectFilter(source, 'bandpass', 1900, 0.65);
+        const breeze = ctx.createGain();
+        breeze.gain.value = 0.8;
+        const lfo = ctx.createOscillator();
+        const depth = ctx.createGain();
+        lfo.frequency.value = 0.095;
+        depth.gain.value = 0.15;
+        lfo.connect(depth);
+        depth.connect(breeze.gain);
+        rain.connect(breeze);
+        breeze.connect(gains[channel]);
+        lfo.start();
+      } else {
+        source.connect(gains[channel]);
+      }
+      source.start();
+    }
+
+    for (const [type, hz, level] of [['sine', 55, 0.7], ['triangle', 110, 0.22]]) {
+      const osc = ctx.createOscillator();
+      osc.type = type;
+      osc.frequency.value = hz;
+      const harmonic = ctx.createGain();
+      harmonic.gain.value = level;
+      connectFilter(osc, 'lowpass', 240, 0.65).connect(harmonic);
+      harmonic.connect(gains[3]);
+      osc.start();
+    }
+  }
+
+  function draw() {
+    if (!pen) return;
+    const width = Math.max(1, Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
+    const height = Math.round(120 * Math.min(window.devicePixelRatio || 1, 2));
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    pen.clearRect(0, 0, width, height);
+    pen.strokeStyle = '#28515a';
+    pen.lineWidth = 1;
+    pen.beginPath();
+    pen.moveTo(0, height / 2);
+    pen.lineTo(width, height / 2);
+    pen.stroke();
+    if (playing) analyser.getByteTimeDomainData(samples);
+    const levels = sliders.map(s => Number(s.value) / 100);
+    pen.strokeStyle = '#06b6d4';
+    pen.lineWidth = height / 75;
+    pen.beginPath();
+    for (let x = 0; x < width; x++) {
+      const t = x / width;
+      const preview = levels[0] * Math.sin(23 * t + Math.sin(43 * t)) +
+        levels[1] * Math.sin(109 * t + 2 * Math.sin(171 * t)) +
+        levels[2] * Math.sin(613 * t + Math.sin(421 * t)) + levels[3] * Math.sin(13 * t);
+      const v = playing ? (samples[Math.floor(t * samples.length)] - 128) / 128 * 2 : preview * 0.45;
+      const y = height * (0.5 - 0.46 * Math.max(-1, Math.min(1, v)));
+      if (x === 0) pen.moveTo(x, y);
+      else pen.lineTo(x, y);
+    }
+    pen.stroke();
+  }
+
+  function animate(time) {
+    if (!playing) return;
+    if (time - lastDraw >= (reducedMotion.matches ? 500 : 33)) {
+      draw();
+      lastDraw = time;
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function syncMix() {
+    sliders.forEach((slider, i) => {
+      outputs[i].value = slider.value + '%';
+      slider.setAttribute('aria-valuetext', slider.value + ' percent');
+      if (gains[i]) gains[i].gain.setTargetAtTime(scales[i] * slider.value / 100, ctx.currentTime, 0.035);
+    });
+    mixName = Object.keys(presets).find(name => presets[name].every((v, i) => v === Number(sliders[i].value))) || 'Custom';
+    for (const button of buttons) {
+      const selected = button.dataset.preset === mixName;
+      button.setAttribute('aria-pressed', String(selected));
+      button.style.boxShadow = selected ? 'inset 0 -3px #06b6d4' : '';
+    }
+    caption.textContent = (playing ? 'Live waveform' : 'Waveform preview') + ' · ' + mixName;
+    draw();
+  }
+
+  function showTime() {
+    const seconds = Math.ceil(playing && deadline ? Math.max(0, deadline - ctx.currentTime) : remaining);
+    countdown.textContent = Number(timer.value) ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' remaining' : '';
+  }
+
+  function scheduleFade() {
+    const now = ctx.currentTime;
+    deadline = remaining ? now + remaining : 0;
+    const gain = envelope.gain;
+    gain.cancelScheduledValues(now);
+    const startLevel = remaining ? Math.min(1, remaining / 60) : 1;
+    // Smooth changes when the user resets or disables a timer mid-fade.
+    gain.setTargetAtTime(startLevel, now, 0.015);
+    if (deadline) {
+      const fadeStart = Math.min(deadline, Math.max(now + 0.075, deadline - 60));
+      gain.setValueAtTime(Math.min(1, (deadline - fadeStart) / 60), fadeStart);
+      gain.linearRampToValueAtTime(0, deadline);
+    }
+    showTime();
+  }
+
+  async function stop(expired) {
+    busy = true;
+    play.disabled = true;
+    remaining = expired ? Number(timer.value) * 60 : deadline ? Math.max(0, deadline - ctx.currentTime) : 0;
+    deadline = 0;
+    playing = false;
+    cancelAnimationFrame(frame);
+    master.gain.setTargetAtTime(0, ctx.currentTime, 0.008);
+    try {
+      await new Promise(resolve => setTimeout(resolve, 55));
+      await ctx.suspend();
+      status.textContent = expired ? 'Sleep timer finished. Playback stopped.' : 'Paused.';
+    } catch {
+      status.textContent = 'Audio muted. Press Play to resume.';
+    } finally {
+      busy = false;
+      play.disabled = false;
+      play.textContent = 'Play';
+      syncMix();
+      showTime();
+    }
+  }
+
+  play.addEventListener('click', async () => {
+    if (busy) return;
+    if (playing) {
+      await stop(false);
+      return;
+    }
+    busy = true;
+    play.disabled = true;
+    try {
+      if (!ctx) {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) throw new Error('unsupported');
+        ctx = new Audio();
+      }
+      await ctx.resume();
+      if (!master) buildAudio();
+      if (!remaining) remaining = Number(timer.value) * 60;
+      playing = true;
+      scheduleFade();
+      master.gain.setTargetAtTime(0.85, ctx.currentTime, 0.04);
+      play.textContent = 'Pause';
+      status.textContent = 'Playing.';
+      syncMix();
+      frame = requestAnimationFrame(animate);
+    } catch {
+      playing = false;
+      if (ctx) await ctx.close().catch(() => {});
+      ctx = master = null;
+      gains = [];
+      play.textContent = 'Play';
+      status.textContent = 'Audio could not start. Try a browser with Web Audio support and press Play again.';
+    } finally {
+      busy = false;
+      play.disabled = false;
+    }
+  });
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    presets[button.dataset.preset].forEach((value, i) => { sliders[i].value = value; });
+    syncMix();
+  }));
+  sliders.forEach(slider => slider.addEventListener('input', syncMix));
+  timer.addEventListener('change', () => {
+    remaining = Number(timer.value) * 60;
+    if (playing) scheduleFade();
+    else showTime();
+  });
+  setInterval(() => {
+    if (!playing || !deadline) return;
+    if (ctx.currentTime >= deadline) void stop(true);
+    else showTime();
+  }, 250);
+  window.addEventListener('resize', draw);
+  syncMix();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>What is the difference between brown noise and pink noise?</summary><p>Pink noise has roughly equal power in each octave. Brown noise concentrates more power in the lower frequencies, giving it a deeper rumble. To hear the difference, turn down the rain and drone and try each noise slider on its own.</p></details>
+  <details><summary>How does the sleep fade-out timer work?</summary><p>Choose 15, 30, or 60 minutes of playback. The entire mix gradually fades to silence over the final minute. Pause holds your remaining time, and Play resumes it. Choosing a new duration restarts the countdown.</p></details>
+  <details><summary>Can I mix brown noise and rain offline on iPhone?</summary><p>This web mixer generates sound locally with the Web Audio API, so an open page can keep playing without streaming audio files. For offline mixing on iPhone, use the companion app <a href="https://apps.apple.com/app/id6843860305">DriftNoise: Brown &amp; Rain Mix</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>DriftNoise: Brown & Rain Mix</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843860305" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../intermittent-fasting-calculator/"><strong>Intermittent Fasting & Ketosis Timeline</strong><span>Health & Wellness · Powered by FastOrbit</span></a>
+      <a class="tool-link" href="../nurse-shift-overtime-calculator/"><strong>Shift Pay, Overtime & Night Differential Calculator</strong><span>Career & Finance · Powered by ShiftAudit</span></a>
+      <a class="tool-link" href="../jet-lag-calculator/"><strong>Jet Lag & Flight Sleep Schedule Calculator</strong><span>Travel & Sleep · Powered by JetLagShift</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843860305" target="_blank" rel="noopener">DriftNoise on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

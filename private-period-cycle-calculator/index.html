@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Period, Ovulation & Cycle Phase Calculator (Zero Cloud) | CycleBloom</title>
+  <meta name="description" content="Estimate your next 3 periods, ovulation window, and follicular/luteal cycle phases completely offline in your browser—no account, no cloud, zero tracking.">
+  <meta name="keywords" content="private period calculator,ovulation window calculator,menstrual cycle phase tracker,offline period predictor">
+  <meta name="apple-itunes-app" content="app-id=6843857860">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/private-period-cycle-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Private Period, Ovulation & Cycle Phase Calculator (Zero Cloud)">
+  <meta property="og:description" content="Estimate your next 3 periods, ovulation window, and follicular/luteal cycle phases completely offline in your browser—no account, no cloud, zero tracking.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/private-period-cycle-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Private Period, Ovulation & Cycle Phase Calculator (Zero Cloud)">
+  <meta name="twitter:description" content="Estimate your next 3 periods, ovulation window, and follicular/luteal cycle phases completely offline in your browser—no account, no cloud, zero tracking.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #ec4899; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "100% Private Period & Cycle Phase Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/private-period-cycle-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Estimate your next 3 periods, ovulation window, and follicular/luteal cycle phases completely offline in your browser—no account, no cloud, zero tracking."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CycleBloom: Private Period",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843857860",
+      "url": "https://apps.apple.com/app/id6843857860",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843857860" target="_blank" rel="noopener">Get CycleBloom for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Health & Wellness · 100% Free &amp; Private in Browser</span>
+      <h1>100% Private Period & Cycle Phase Calculator</h1>
+      <p class="lead">Estimate your next 3 periods, ovulation window, and follicular/luteal cycle phases completely offline in your browser—no account, no cloud, zero tracking.</p>
+    </section>
+
+<section class="card" id="tool-app" style="--accent:#ec4899">
+  <h2>100% Private Period &amp; Cycle Phase Calculator</h2>
+  <p>See where you are in your cycle and explore estimates for the next three calendar months. Your dates stay on this page.</p>
+
+  <div class="grid-3">
+    <div>
+      <label for="cycle-start">First day of your last period</label>
+      <input id="cycle-start" type="date" required>
+    </div>
+    <div>
+      <label for="cycle-length">Average cycle length (days)</label>
+      <input id="cycle-length" type="number" min="21" max="40" step="1" value="28" required>
+    </div>
+    <div>
+      <label for="cycle-duration">Period duration (days)</label>
+      <input id="cycle-duration" type="number" min="2" max="9" step="1" value="5" required>
+    </div>
+  </div>
+
+  <p id="cycle-status" role="status" aria-live="polite"></p>
+
+  <div id="cycle-results">
+    <div class="grid-3">
+      <div class="metric-box" style="border-top:3px solid var(--accent)">
+        <div class="metric-label">Today’s estimated phase</div>
+        <strong class="metric-val" id="cycle-phase"></strong>
+        <div id="cycle-day"></div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Estimated ovulation</div>
+        <strong id="cycle-ovulation"></strong>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Estimated fertile window</div>
+        <strong id="cycle-window"></strong>
+      </div>
+    </div>
+
+    <h3>Three-month cycle calendar</h3>
+    <p style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.9rem">
+      <span><b style="color:#9d174d">●</b> Period</span>
+      <span><b style="color:#be185d">○</b> Fertile window</span>
+      <span><u>Underlined</u> today</span>
+    </p>
+    <div id="cycle-calendar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem"></div>
+  </div>
+
+  <p><small>For wellness education only. Cycle timing can vary, even with regular periods. Calendar estimates cannot confirm ovulation or identify days when unprotected sex is safe. Use reliable contraception if you want to prevent pregnancy.</small></p>
+</section>
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('tool-app');
+  const get = id => root.querySelector('#cycle-' + id);
+  const start = get('start');
+  const length = get('length');
+  const duration = get('duration');
+  const dayMs = 86400000;
+  const dateFormat = new Intl.DateTimeFormat('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+  });
+  const monthFormat = new Intl.DateTimeFormat('en-US', {
+    month: 'long', year: 'numeric', timeZone: 'UTC'
+  });
+  const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  function localToday() {
+    const now = new Date();
+    return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / dayMs;
+  }
+
+  const iso = day => new Date(day * dayMs).toISOString().slice(0, 10);
+  const format = day => dateFormat.format(day * dayMs);
+  start.value = iso(localToday() - 9);
+
+  function renderMonth(monthStart, today, anchor, cycleLength, periodLength) {
+    const table = document.createElement('table');
+    table.style.cssText = 'width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 .25rem;text-align:center;font-variant-numeric:tabular-nums';
+    const caption = table.createCaption();
+    caption.textContent = monthFormat.format(monthStart);
+    caption.style.cssText = 'text-align:left;font-weight:700;padding-bottom:.45rem';
+    const header = table.createTHead().insertRow();
+    for (const weekday of weekdays) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = weekday;
+      th.style.fontSize = '.76rem';
+      header.append(th);
+    }
+
+    const body = table.createTBody();
+    const first = monthStart.getTime() / dayMs;
+    const offset = monthStart.getUTCDay();
+    const nextMonth = new Date(monthStart);
+    nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);
+    const count = nextMonth.getTime() / dayMs - first;
+    const slots = Math.ceil((offset + count) / 7) * 7;
+    let row;
+    for (let slot = 0; slot < slots; slot++) {
+      if (slot % 7 === 0) row = body.insertRow();
+      const cell = row.insertCell();
+      const n = slot - offset;
+      if (n < 0 || n >= count) continue;
+
+      const day = first + n;
+      const position = (day - anchor) % cycleLength + 1;
+      const ovulationDay = cycleLength - 14;
+      const period = day >= anchor && position <= periodLength;
+      const fertile = day >= anchor && position >= ovulationDay - 5 && position <= ovulationDay;
+      const labels = [format(day)];
+      const badge = document.createElement('span');
+      badge.textContent = String(n + 1);
+      badge.style.cssText = 'display:inline-grid;place-items:center;box-sizing:border-box;width:min(100%,1.9rem);height:1.9rem;border-radius:50%;font-size:.88rem';
+      if (period) {
+        badge.style.background = '#fbcfe8';
+        badge.style.color = '#831843';
+        labels.push('estimated period');
+      }
+      if (fertile) {
+        badge.style.border = '2px solid #be185d';
+        labels.push('estimated fertile window');
+      }
+      if (day === today) {
+        badge.style.textDecoration = 'underline';
+        badge.style.fontWeight = 'bold';
+        cell.setAttribute('aria-current', 'date');
+        labels.push('today');
+      }
+      cell.title = labels.join(', ');
+      cell.setAttribute('aria-label', cell.title);
+      cell.append(badge);
+    }
+    return table;
+  }
+
+  function render() {
+    const today = localToday();
+    start.max = iso(today);
+    const inputs = [start, length, duration];
+    for (const input of inputs) {
+      input.setAttribute('aria-invalid', String(!input.validity.valid));
+    }
+    const invalid = inputs.find(input => !input.validity.valid);
+    const results = get('results');
+    results.hidden = Boolean(invalid);
+    if (invalid) {
+      get('status').textContent = invalid === start
+        ? 'Choose the first day of a period that started today or earlier.'
+        : invalid === length
+          ? 'Enter a whole cycle length from 21 to 40 days.'
+          : 'Enter a whole period duration from 2 to 9 days.';
+      return;
+    }
+
+    const anchor = start.valueAsNumber / dayMs;
+    const cycleLength = length.valueAsNumber;
+    const periodLength = duration.valueAsNumber;
+    const position = (today - anchor) % cycleLength + 1;
+    const cycleStart = today - position + 1;
+    const ovulationDay = cycleLength - 14;
+    const ovulation = cycleStart + ovulationDay - 1;
+    const phase = position === ovulationDay ? 'Ovulation'
+      : position <= periodLength ? 'Menstrual'
+      : position < ovulationDay ? 'Follicular' : 'Luteal';
+
+    get('phase').textContent = phase;
+    get('day').textContent = 'Day ' + position + ' of ' + cycleLength;
+    get('ovulation').textContent = format(ovulation);
+    get('window').textContent = format(ovulation - 5) + ' – ' + format(ovulation);
+    get('status').textContent = 'Showing the cycle beginning ' + format(cycleStart)
+      + (cycleStart === anchor ? '.' : ' (projected from your last period).');
+
+    const month = new Date(today * dayMs);
+    month.setUTCDate(1);
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < 3; i++) {
+      fragment.append(renderMonth(month, today, anchor, cycleLength, periodLength));
+      month.setUTCMonth(month.getUTCMonth() + 1);
+    }
+    get('calendar').replaceChildren(fragment);
+  }
+
+  root.addEventListener('input', render);
+  root.addEventListener('change', render);
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details>
+    <summary>How do I count my menstrual cycle length?</summary>
+    <p>Count from the first day of one period through the day before the next period starts. For example, if your periods begin on June 1 and June 29, your cycle is 28 days. Period duration is the number of days you bleed.</p>
+  </details>
+  <details>
+    <summary>How are ovulation and fertile days estimated?</summary>
+    <p>The calculator subtracts 14 from your cycle length to estimate the day of ovulation. For a 28-day cycle, that gives day 14. The fertile window includes that day and the five preceding days. In a short cycle, this window can overlap predicted period days, so some calendar dates may have both a pink fill and a ring. Actual ovulation can occur earlier or later.</p>
+  </details>
+  <details>
+    <summary>Are my period dates saved, and can I track my cycle offline on iPhone?</summary>
+    <p>This calculator uses your dates only while the page is open. It sends no entries to a server and keeps no cycle history. For ongoing offline period tracking on iPhone, see the companion app <a href="https://apps.apple.com/app/id6843857860" rel="noreferrer">CycleBloom: Private Period</a>.</p>
+  </details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>CycleBloom: Private Period</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843857860" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../brown-noise-rain-mixer/"><strong>Live Brown Noise, Pink Noise & Rain Mixer</strong><span>Sleep & Focus · Powered by DriftNoise</span></a>
+      <a class="tool-link" href="../decibel-noise-level-guide/"><strong>Live Sound & Sleep Noise Decibel Reference</strong><span>Sleep & Audio · Powered by SnorePulse</span></a>
+      <a class="tool-link" href="../iphone-mockup-frame-generator/"><strong>iPhone Mockup & Gradient Screenshot Framer</strong><span>Creator & Design · Powered by MockupCraft</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843857860" target="_blank" rel="noopener">CycleBloom on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

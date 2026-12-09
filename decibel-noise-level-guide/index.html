@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Browser Sound Level & Sleep Noise Decibel (dB) Meter | SnorePulse</title>
+  <meta name="description" content="Measure relative room sound levels using your browser microphone (100% local, never recorded) and compare bedroom noise against sleep-disruption dB thresholds.">
+  <meta name="keywords" content="online decibel meter,snore loudness db chart,bedroom sleep noise level,sound level monitor browser">
+  <meta name="apple-itunes-app" content="app-id=6843859595">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/decibel-noise-level-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Browser Sound Level & Sleep Noise Decibel (dB) Meter">
+  <meta property="og:description" content="Measure relative room sound levels using your browser microphone (100% local, never recorded) and compare bedroom noise against sleep-disruption dB thresholds.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/decibel-noise-level-guide/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Browser Sound Level & Sleep Noise Decibel (dB) Meter">
+  <meta name="twitter:description" content="Measure relative room sound levels using your browser microphone (100% local, never recorded) and compare bedroom noise against sleep-disruption dB thresholds.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #8b5cf6; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Live Sound & Sleep Noise Decibel Reference",
+      "url": "https://ly-wang19.github.io/ios-tools/decibel-noise-level-guide/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Measure relative room sound levels using your browser microphone (100% local, never recorded) and compare bedroom noise against sleep-disruption dB thresholds."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SnorePulse: Night Sound Meter",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843859595",
+      "url": "https://apps.apple.com/app/id6843859595",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843859595" target="_blank" rel="noopener">Get SnorePulse for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Sleep & Audio · 100% Free &amp; Private in Browser</span>
+      <h1>Live Sound & Sleep Noise Decibel Reference</h1>
+      <p class="lead">Measure relative room sound levels using your browser microphone (100% local, never recorded) and compare bedroom noise against sleep-disruption dB thresholds.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>Live Sound &amp; Sleep Noise Decibel Reference</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Live microphone level</h3>
+      <p>Audio is processed on this device. Nothing is recorded, saved, or uploaded.</p>
+      <button type="button" class="btn" id="sleep-mic" style="background:#8b5cf6">Start microphone</button>
+      <p id="sleep-status" role="status">Microphone off. Showing an illustrative sample.</p>
+      <div class="grid-2">
+        <div class="metric-box"><span class="metric-label">Relative level</span><div class="metric-val" id="sleep-level">−42 dBFS</div></div>
+        <div class="metric-box"><span class="metric-label">Session peak</span><div class="metric-val" id="sleep-peak">−36 dBFS</div></div>
+      </div>
+      <meter id="sleep-gauge" aria-label="Relative microphone level in dBFS" min="-90" max="0" value="-42" style="width:100%;accent-color:#8b5cf6"></meter>
+      <p><strong id="sleep-zone" style="border:1px solid #8b5cf6;border-radius:1em;padding:.15em .65em">Quiet</strong></p>
+      <canvas id="sleep-wave" width="600" height="120" style="width:100%;height:120px;background:#171124" aria-label="Scrolling waveform of recent relative sound levels">Recent microphone levels appear here.</canvas>
+      <p>Zones describe the signal at your microphone. Device gain and distance affect the reading. The peak is the highest observed signal level.</p>
+    </div>
+    <div>
+      <h3>Sleep &amp; snore decibel comparator</h3>
+      <label for="sleep-slider">Reference sound level</label>
+      <input id="sleep-slider" type="range" min="20" max="95" step="1" value="40" style="width:100%;accent-color:#8b5cf6">
+      <small>20 dB · whisper &emsp; 95 dB · heavy snoring</small>
+      <div class="metric-box"><output for="sleep-slider" id="sleep-reference" class="metric-val">40 dB</output><p id="sleep-impact"></p></div>
+      <p>WHO’s <cite>Guidelines for Community Noise</cite> gives indoor bedroom guidelines of 30 dB(A) averaged over eight nighttime hours and 45 dB(A) maximum for individual sounds. A brief snore and a sustained background sound contribute differently to the average.</p>
+      <p>The slider uses illustrative sound levels. Comparing a bedroom measurement with the guidelines requires calibrated A-weighted readings.</p>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const el = id => document.getElementById('sleep-' + id);
+  const slider = el('slider'), button = el('mic'), canvas = el('wave');
+  const pen = canvas.getContext('2d');
+  function compare() {
+    const db = Number(slider.value);
+    const example = db < 28 ? 'A soft whisper' : db < 36 ? 'A quiet bedroom' : db < 50 ? 'Soft indoor sound' : db < 65 ? 'Conversation nearby' : db < 80 ? 'Loud snoring nearby' : 'Very loud snoring nearby';
+    el('reference').textContent = db + ' dB';
+    el('impact').textContent = example + '. At the same weighting, this represents ' + (10 ** ((db - 30) / 10)).toLocaleString('en-US', {maximumFractionDigits: 2}) + ' times the sound intensity of 30 dB.';
+  }
+  slider.addEventListener('input', compare);
+  compare();
+  const history = new Float32Array(180);
+  let cursor = 0, context, stream, analyser, frame, generation = 0, peak;
+  function draw() {
+    if (!pen) return;
+    const w = canvas.width, h = canvas.height;
+    pen.clearRect(0, 0, w, h);
+    pen.beginPath();
+    for (let i = 0; i < history.length; i++) {
+      const x = i * w / (history.length - 1);
+      const amplitude = history[(cursor + i) % history.length] * h * .47;
+      pen.moveTo(x, h / 2 - amplitude);
+      pen.lineTo(x, h / 2 + amplitude + 1);
+    }
+    pen.strokeStyle = '#8b5cf6';
+    pen.lineWidth = 2;
+    pen.stroke();
+  }
+  function display(level, high) {
+    el('level').textContent = Math.round(level) + ' dBFS';
+    el('peak').textContent = Math.round(high) + ' dBFS';
+    el('gauge').value = level;
+    el('zone').textContent = level < -40 ? 'Quiet' : level < -20 ? 'Moderate' : 'Loud';
+  }
+  function preview() {
+    cursor = 0;
+    for (let i = 0; i < history.length; i++) history[i] = .06 + .24 * Math.abs(Math.sin(i * .31) * Math.cos(i * .083));
+    display(-42, -36);
+    draw();
+  }
+  function stop(message) {
+    generation++;
+    cancelAnimationFrame(frame);
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    if (context && context.state !== 'closed') context.close().catch(() => {});
+    stream = context = analyser = null;
+    button.textContent = 'Start microphone';
+    el('status').textContent = message + ' Showing an illustrative sample.';
+    preview();
+  }
+  preview();
+  button.addEventListener('click', async () => {
+    if (context) return stop('Microphone off.');
+    const token = ++generation;
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio || !navigator.mediaDevices?.getUserMedia) return stop('Live audio requires a supported browser on HTTPS or localhost.');
+      context = new Audio();
+      button.textContent = 'Cancel microphone start';
+      el('status').textContent = 'Waiting for microphone access. Sample displayed.';
+      await context.resume();
+      if (token !== generation) return;
+      const source = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+      if (token !== generation) {
+        source.getTracks().forEach(track => track.stop());
+        return;
+      }
+      stream = source;
+      analyser = context.createAnalyser();
+      analyser.fftSize = 2048;
+      context.createMediaStreamSource(stream).connect(analyser);
+      const samples = new Float32Array(analyser.fftSize);
+      history.fill(0);
+      peak = -90;
+      button.textContent = 'Stop microphone';
+      el('status').textContent = 'Microphone active. Showing live input.';
+      stream.getAudioTracks()[0].onended = () => { if (token === generation) stop('Microphone disconnected.'); };
+      function tick() {
+        if (token !== generation) return;
+        analyser.getFloatTimeDomainData(samples);
+        let sum = 0, max = 0;
+        for (const sample of samples) {
+          sum += sample * sample;
+          max = Math.max(max, Math.abs(sample));
+        }
+        const decibels = amplitude => Math.min(0, Math.max(-90, 20 * Math.log10(amplitude || 1e-10)));
+        peak = Math.max(peak, decibels(max));
+        display(decibels(Math.sqrt(sum / samples.length)), peak);
+        history[cursor] = Math.sqrt(Math.min(1, max));
+        cursor = (cursor + 1) % history.length;
+        draw();
+        frame = requestAnimationFrame(tick);
+      }
+      tick();
+    } catch (error) {
+      if (token === generation) stop(error.name === 'NotAllowedError' ? 'Microphone permission was declined.' : 'Microphone unavailable.');
+    }
+  });
+  window.addEventListener('pagehide', () => stop('Microphone off.'));
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>Why does a quiet bedroom show a negative decibel reading?</summary><p>The live meter uses dBFS, where zero is digital full scale. Quieter signals fall below zero. A reading of −40 dBFS cannot be converted to bedroom dB(A) without calibrating the microphone and accounting for frequency weighting.</p></details>
+  <details><summary>Is 95 dB typical for snoring?</summary><p>The slider uses 95 dB as a very loud example. Snoring varies from breath to breath, and the measured level depends on how close the microphone is. A single peak cannot describe a whole night or diagnose a sleep disorder.</p></details>
+  <details><summary>Can I check nighttime sound offline on iPhone?</summary><p>Once this page is loaded, the meter and comparator work locally. For a dedicated offline night sound meter on iPhone, use the companion app <a href="https://apps.apple.com/app/id6843859595">SnorePulse: Night Sound Meter</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>SnorePulse: Night Sound Meter</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843859595" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../nurse-shift-overtime-calculator/"><strong>Shift Pay, Overtime & Night Differential Calculator</strong><span>Career & Finance · Powered by ShiftAudit</span></a>
+      <a class="tool-link" href="../photo-watermark-maker/"><strong>Instant Photo Watermark & Brand Stamp Tool</strong><span>Creator & Photo · Powered by WatermarkPro</span></a>
+      <a class="tool-link" href="../35mm-film-grain-preview/"><strong>35mm Analog Film Grain & Border Simulator</strong><span>Photo & Film · Powered by FilmGrainLab</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 20 Tools</a> · <a href="https://apps.apple.com/app/id6843859595" target="_blank" rel="noopener">SnorePulse on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>
