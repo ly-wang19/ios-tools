@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Room Area, Flooring Boxes & Wall Paint Gallons Calculator | FloorDraft</title>
+  <meta name="description" content="Calculate exact room floor area (sq ft / m²), flooring boxes with waste factor, wall paint gallons (minus doors & windows), and furniture clearance check.">
+  <meta name="keywords" content="room area calculator sq ft,flooring waste calculator,how much paint for a room,furniture clearance check">
+  <meta name="apple-itunes-app" content="app-id=6844165454">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/room-area-flooring-paint-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Room Area, Flooring Boxes & Wall Paint Gallons Calculator">
+  <meta property="og:description" content="Calculate exact room floor area (sq ft / m²), flooring boxes with waste factor, wall paint gallons (minus doors & windows), and furniture clearance check.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/room-area-flooring-paint-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Room Area, Flooring Boxes & Wall Paint Gallons Calculator">
+  <meta name="twitter:description" content="Calculate exact room floor area (sq ft / m²), flooring boxes with waste factor, wall paint gallons (minus doors & windows), and furniture clearance check.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #10b981; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Room Square Footage, Flooring & Paint Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/room-area-flooring-paint-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Calculate exact room floor area (sq ft / m²), flooring boxes with waste factor, wall paint gallons (minus doors & windows), and furniture clearance check."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "FloorDraft: Room & Floor Plan",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6844165454",
+      "url": "https://apps.apple.com/app/id6844165454",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6844165454" target="_blank" rel="noopener">Get FloorDraft for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Home & Design · 100% Free &amp; Private in Browser</span>
+      <h1>Room Square Footage, Flooring & Paint Calculator</h1>
+      <p class="lead">Calculate exact room floor area (sq ft / m²), flooring boxes with waste factor, wall paint gallons (minus doors & windows), and furniture clearance check.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>Room Square Footage, Flooring &amp; Paint Calculator</h2>
+  <p>Enter your room’s inside measurements to estimate flooring, paint, and furniture clearance.</p>
+
+  <fieldset>
+    <legend>Measurement units</legend>
+    <label><input type="radio" name="roomcalc-unit" value="ft" checked> Feet</label>
+    <label><input type="radio" name="roomcalc-unit" value="m"> Meters</label>
+  </fieldset>
+
+  <div class="grid-3">
+    <label>Room length (<span data-length-unit>ft</span>)
+      <input data-field="length" type="number" min="0" step="any" value="16" required>
+    </label>
+    <label>Room width (<span data-length-unit>ft</span>)
+      <input data-field="width" type="number" min="0" step="any" value="12" required>
+    </label>
+    <label>Ceiling height (<span data-length-unit>ft</span>)
+      <input data-field="height" type="number" min="0" step="any" value="8" required>
+    </label>
+  </div>
+
+  <h3>Materials</h3>
+  <div class="grid-3">
+    <label>Doors
+      <input data-field="doors" type="number" min="0" step="1" value="1" required>
+    </label>
+    <label>Windows
+      <input data-field="windows" type="number" min="0" step="1" value="2" required>
+    </label>
+    <label>Paint coats
+      <select data-field="coats">
+        <option value="1">1 coat</option>
+        <option value="2" selected>2 coats</option>
+        <option value="3">3 coats</option>
+      </select>
+    </label>
+    <label>Flooring waste allowance
+      <select data-field="waste">
+        <option value="5">5%</option>
+        <option value="10" selected>10%</option>
+        <option value="15">15%</option>
+      </select>
+    </label>
+    <label>Coverage per flooring box (<span data-area-unit>ft²</span>)
+      <input data-field="box" type="number" min="0" step="any" value="20" required>
+    </label>
+  </div>
+  <p data-assumptions></p>
+
+  <h3>Material estimate</h3>
+  <p data-error role="status" style="color:inherit;font-weight:600"></p>
+  <div class="grid-2">
+    <div class="metric-box"><div class="metric-label">Net floor area</div><div class="metric-val" data-result="floor">—</div></div>
+    <div class="metric-box"><div class="metric-label">Flooring with waste</div><div class="metric-val" data-result="flooring">—</div><small data-result="boxes"></small></div>
+    <div class="metric-box"><div class="metric-label">Paintable wall area</div><div class="metric-val" data-result="walls">—</div><small>One coat, excluding openings and ceiling</small></div>
+    <div class="metric-box"><div class="metric-label">Paint for selected coats</div><div class="metric-val" data-result="paint">—</div></div>
+  </div>
+
+  <h3>Room plan &amp; furniture clearance</h3>
+  <div class="grid-3">
+    <label>Furniture footprint
+      <select data-field="piece">
+        <option value="sofa">Three-seat sofa</option>
+        <option value="bed">Queen bed</option>
+      </select>
+    </label>
+    <label>Long side orientation
+      <select data-field="orientation">
+        <option value="auto">Best fit</option>
+        <option value="length">Along room length</option>
+        <option value="width">Along room width</option>
+      </select>
+    </label>
+    <label>Desired clearance on each side (<span data-length-unit>ft</span>)
+      <input data-field="gap" type="number" min="0" step="any" value="2.5" required>
+    </label>
+  </div>
+  <figure style="margin:1em 0">
+    <svg data-plan viewBox="0 0 560 330" role="img" aria-labelledby="roomcalc-title roomcalc-desc" style="display:block;width:100%;max-width:760px;height:auto;background:#102a30;border-radius:10px">
+      <title id="roomcalc-title">Scaled rectangular room plan</title>
+      <desc id="roomcalc-desc">Room and centered furniture shown from above.</desc>
+      <defs>
+        <pattern id="roomcalc-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M16 0H0V16" fill="none" stroke="#39545a" stroke-width="0.6"/>
+        </pattern>
+        <marker id="roomcalc-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L8 4L0 8Z" fill="#cdeee4"/>
+        </marker>
+      </defs>
+      <rect width="560" height="330" fill="url(#roomcalc-grid)"/>
+      <g data-drawing></g>
+    </svg>
+    <figcaption>Solid green outline shows the room. The filled shape shows the furniture. The dashed line includes your clearance on all four sides.</figcaption>
+  </figure>
+  <p data-fit role="status"></p>
+</section>
+<script>
+(() => {
+  "use strict";
+  const root = document.getElementById("tool-app");
+  const get = selector => root.querySelector(selector);
+  const fields = Object.fromEntries(Array.from(root.querySelectorAll("[data-field]"), el => [el.dataset.field, el]));
+  const results = Object.fromEntries(Array.from(root.querySelectorAll("[data-result]"), el => [el.dataset.result, el]));
+  const drawing = get("[data-drawing]");
+  const fit = get("[data-fit]");
+  const error = get("[data-error]");
+  const meter = 0.3048;
+  const liter = 3.785411784;
+  const formatter = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
+  const fmt = n => n > 0 && n < 0.01 ? "<0.01" : formatter.format(n);
+  let unit = "ft";
+  const factor = () => unit === "m" ? meter : 1;
+  const dimensions = {length: 1, width: 1, height: 1, box: 2, gap: 1};
+  const feet = {};
+  function readDimension(key) {
+    feet[key] = fields[key].valueAsNumber / Math.pow(factor(), dimensions[key]);
+  }
+  Object.keys(dimensions).forEach(readDimension);
+
+  function svg(tag, attrs, label) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    if (label !== undefined) node.textContent = label;
+    drawing.appendChild(node);
+  }
+
+  function render() {
+    const f = factor();
+    const areaUnit = unit + "²";
+    const distance = n => fmt(n * f) + " " + unit;
+    const area = n => fmt(n * f * f) + " " + areaUnit;
+    root.querySelectorAll("[data-length-unit]").forEach(el => el.textContent = unit);
+    root.querySelectorAll("[data-area-unit]").forEach(el => el.textContent = areaUnit);
+    get("[data-assumptions]").textContent = "Each door deducts " + area(21) + " and each window deducts " + area(15) +
+      " from the walls. Assumed paint coverage per coat is " +
+      (unit === "ft" ? "350 ft² per US gallon." : fmt(350 * meter * meter / liter) + " m² per liter.");
+
+    const {length, width, height, box, gap} = feet;
+    const doors = fields.doors.valueAsNumber;
+    const windows = fields.windows.valueAsNumber;
+    const floor = length * width;
+    const flooring = floor * (1 + Number(fields.waste.value) / 100);
+    const gross = 2 * (length + width) * height;
+    const openings = 21 * doors + 15 * windows;
+    const gallons = (gross - openings) / 350 * Number(fields.coats.value);
+    const boxCount = flooring / box;
+    let message = "";
+    if (![length, width, height, box].every(n => Number.isFinite(n) && n > 0)) {
+      message = "Enter positive values for room length, width, ceiling height, and box coverage.";
+    } else if (![doors, windows].every(n => Number.isSafeInteger(n) && n >= 0)) {
+      message = "Enter a whole number of zero or more for doors and windows.";
+    } else if (openings > gross) {
+      message = "The estimated openings exceed the total wall area. Check the counts and room measurements.";
+    } else if (![floor, flooring, gross, gallons * liter, boxCount].every(Number.isFinite) || floor === 0) {
+      message = "These measurements exceed the calculator’s numeric range.";
+    }
+    error.textContent = message;
+    if (message) {
+      Object.values(results).forEach(el => el.textContent = "—");
+    } else {
+      results.floor.textContent = area(floor);
+      results.flooring.textContent = area(flooring);
+      const nearest = Math.round(boxCount);
+      const boxes = Math.max(1, Math.abs(boxCount - nearest) <= Number.EPSILON * boxCount * 2 ? nearest : Math.ceil(boxCount));
+      results.boxes.textContent = fmt(boxes) + (boxes === 1 ? " box" : " boxes");
+      results.walls.textContent = area(gross - openings);
+      results.paint.textContent = unit === "ft" ? fmt(gallons) + " US gal" : fmt(gallons * liter) + " L";
+    }
+
+    drawing.replaceChildren();
+    const desc = get("#roomcalc-desc");
+    if (![length, width].every(n => Number.isFinite(n) && n > 0) || !Number.isFinite(gap) || gap < 0 || !Number.isFinite(2 * gap + 7)) {
+      fit.textContent = "Enter positive room dimensions and a clearance of zero or more to see the plan.";
+      desc.textContent = fit.textContent;
+      return;
+    }
+
+    const sofa = fields.piece.value === "sofa";
+    const long = sofa ? 7 : 80 / 12;
+    const short = sofa ? 3 : 5;
+    const name = sofa ? "Three-seat sofa" : "Queen bed";
+    const choice = fields.orientation.value;
+    const rotate = choice === "width" || (choice === "auto" && width > length);
+    const xSize = rotate ? short : long;
+    const ySize = rotate ? long : short;
+    const outerX = xSize + 2 * gap;
+    const outerY = ySize + 2 * gap;
+    const scale = Math.min(398 / Math.max(length, outerX), 218 / Math.max(width, outerY));
+    const cx = 260, cy = 178;
+    const rw = length * scale, rh = width * scale;
+    const left = cx - rw / 2, top = cy - rh / 2;
+    const slack = Math.min((length - xSize) / 2, (width - ySize) / 2);
+    const fits = slack + 1e-10 >= gap;
+    function rect(w, h, attrs) {
+      svg("rect", {x: cx - w * scale / 2, y: cy - h * scale / 2, width: w * scale, height: h * scale, ...attrs});
+    }
+    rect(length, width, {fill: "#10b981", "fill-opacity": 0.09, stroke: "#10b981", "stroke-width": 3});
+    rect(outerX, outerY, {fill: "none", stroke: fits ? "#a7f3d0" : "#ffad99", "stroke-dasharray": "6 4", "stroke-width": 2});
+    rect(xSize, ySize, {fill: "#467682", stroke: "#def8fc", "stroke-width": 1.5});
+    function arrow(x1, y1, x2, y2) {
+      svg("line", {x1, y1, x2, y2, stroke: "#cdeee4", "marker-start": "url(#roomcalc-arrow)", "marker-end": "url(#roomcalc-arrow)"});
+    }
+    const textStyle = {fill: "#ecfdf5", "font-family": "system-ui,sans-serif", "font-size": 15, "text-anchor": "middle"};
+    arrow(left, top - 14, left + rw, top - 14);
+    svg("text", {...textStyle, x: cx, y: top - 23}, distance(length));
+    const side = left + rw + 15;
+    arrow(side, top, side, top + rh);
+    svg("text", {...textStyle, transform: "translate(" + (side + 18) + " " + cy + ") rotate(-90)"}, distance(width));
+
+    const verdict = fits ? "Fits with the requested clearance." :
+      slack >= -1e-10 ? "The furniture fits, but the requested clearance is too large." : "The furniture exceeds the room footprint in this orientation.";
+    fit.textContent = name + " (" + distance(long) + " × " + distance(short) + "), long side along room " +
+      (rotate ? "width" : "length") + ". " + verdict +
+      (slack >= 0 ? " Smallest gap when centered: " + distance(slack) + "." : "");
+    desc.textContent = "Room measuring " + distance(length) + " by " + distance(width) + ". " + fit.textContent;
+  }
+
+  function update(event) {
+    const el = event.target;
+    if (el.name === "roomcalc-unit" && el.checked && el.value !== unit) {
+      unit = el.value;
+      Object.keys(dimensions).forEach(key => {
+        const n = feet[key] * Math.pow(factor(), dimensions[key]);
+        fields[key].value = Number.isFinite(n) ? String(Number(n.toPrecision(12))) : "";
+      });
+    } else if (Object.hasOwn(dimensions, el.dataset.field)) {
+      readDimension(el.dataset.field);
+    }
+    render();
+  }
+  root.addEventListener("input", update);
+  root.addEventListener("change", update);
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details>
+    <summary>How much flooring should I buy for a rectangular room?</summary>
+    <p>Multiply inside length by width, add your chosen waste percentage, then divide by the coverage printed on a box and round up. A 16 ft × 12 ft room with 10% waste needs 211.2 ft², or 11 boxes covering 20 ft² each.</p>
+  </details>
+  <details>
+    <summary>How does the calculator estimate wall paint?</summary>
+    <p>It multiplies room perimeter by ceiling height, subtracts 21 ft² per door and 15 ft² per window, then accounts for your coat count. The estimate assumes 350 ft² per US gallon. Check the paint label for coverage on your surface.</p>
+  </details>
+  <details>
+    <summary>Will a sofa or queen bed fit, and can I plan my room offline on iPhone?</summary>
+    <p>The checker centers a 7 ft × 3 ft sofa or an 80 in × 60 in queen bed and measures the smallest gap to a wall. Compare the preset with your furniture’s outside dimensions, including the bed frame. To take the layout further, use <a href="https://apps.apple.com/app/id6844165454">FloorDraft: Room &amp; Floor Plan</a> to work on your floor plan offline on iPhone.</p>
+  </details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>FloorDraft: Room & Floor Plan</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6844165454" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../habit-streak-365-calculator/"><strong>365-Day Micro-Habit Compounding & Grid Simulator</strong><span>Productivity · Powered by MicroHabitGrid</span></a>
+      <a class="tool-link" href="../teleprompter-script-reading-time/"><strong>Script Speaking Time & Mini Browser Teleprompter</strong><span>Video & Creator · Powered by CueGlide</span></a>
+      <a class="tool-link" href="../guitar-capo-chord-transposer/"><strong>Guitar Capo Calculator & Chord Progression Transposer</strong><span>Music & Guitar · Powered by ChordGrid</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6844165454" target="_blank" rel="noopener">FloorDraft on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Caffeine Half-Life & Last Coffee Cutoff Time Calculator | CaffDecay</title>
+  <meta name="description" content="Add your coffees, espresso, matcha, or energy drinks to plot exact mg of caffeine left in your bloodstream at bedtime and find your personal last-cup cutoff.">
+  <meta name="keywords" content="caffeine half life calculator,when to stop drinking coffee,caffeine left at bedtime mg,last coffee cutoff">
+  <meta name="apple-itunes-app" content="app-id=6843856326">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/caffeine-half-life-bedtime-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Caffeine Half-Life & Last Coffee Cutoff Time Calculator">
+  <meta property="og:description" content="Add your coffees, espresso, matcha, or energy drinks to plot exact mg of caffeine left in your bloodstream at bedtime and find your personal last-cup cutoff.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/caffeine-half-life-bedtime-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Caffeine Half-Life & Last Coffee Cutoff Time Calculator">
+  <meta name="twitter:description" content="Add your coffees, espresso, matcha, or energy drinks to plot exact mg of caffeine left in your bloodstream at bedtime and find your personal last-cup cutoff.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #d97706; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Caffeine Half-Life & Bedtime Cutoff Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/caffeine-half-life-bedtime-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Add your coffees, espresso, matcha, or energy drinks to plot exact mg of caffeine left in your bloodstream at bedtime and find your personal last-cup cutoff."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CaffDecay: Caffeine Half-Life",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843856326",
+      "url": "https://apps.apple.com/app/id6843856326",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843856326" target="_blank" rel="noopener">Get CaffDecay for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Sleep & Energy · 100% Free &amp; Private in Browser</span>
+      <h1>Caffeine Half-Life & Bedtime Cutoff Calculator</h1>
+      <p class="lead">Add your coffees, espresso, matcha, or energy drinks to plot exact mg of caffeine left in your bloodstream at bedtime and find your personal last-cup cutoff.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h1>Caffeine Half-Life &amp; Bedtime Cutoff Calculator</h1>
+  <p>Log your drinks to see how much caffeine may remain at bedtime. Each drink is assigned to its most recent occurrence at or before bedtime.</p>
+  <div class="grid-3">
+    <label>Time consumed <input id="cd-time" type="time" value="14:00" required></label>
+    <label>Bedtime <input id="cd-bed" type="time" value="23:00" required></label>
+    <label>Half-life · <output id="cd-hours">5 h · average</output>
+      <input id="cd-half" type="range" min="4" max="7" step="0.5" value="5" style="accent-color:#d97706">
+    </label>
+  </div>
+  <small>Half-life presets on the slider range from 4 h (fast) through 5 h (average) to 7 h (slow).</small>
+  <h2>Add a drink</h2>
+  <div id="cd-presets" class="grid-3"></div>
+  <p id="cd-status" role="status"></p>
+  <h3>Your drinks</h3>
+  <ul id="cd-log"></ul>
+  <label>Drink to use for a new cup <select id="cd-cup"></select></label>
+  <h2>Bedtime estimate</h2>
+  <div class="grid-3" aria-live="polite">
+    <div class="metric-box"><div class="metric-label">Caffeine remaining</div><strong class="metric-val" id="cd-total"></strong></div>
+    <div class="metric-box"><div class="metric-label">Sleep quality verdict</div><strong class="metric-val" id="cd-verdict"></strong></div>
+    <div class="metric-box"><div class="metric-label">Personal last-cup cutoff</div><strong class="metric-val" id="cd-cutoff"></strong></div>
+  </div>
+  <p>The cutoff is the latest whole minute to have the selected extra cup and keep your combined bedtime estimate below 50 mg.</p>
+  <h2>24 hours leading up to bedtime</h2>
+  <svg id="cd-chart" viewBox="0 0 720 210" role="img" aria-label="Estimated caffeine in milligrams over the 24 hours before bedtime" style="display:block;width:100%;height:auto"></svg>
+  <label>Inspect the curve <input id="cd-probe" type="range" min="0" max="1440" value="1440" style="width:100%;accent-color:#d97706"></label>
+  <output id="cd-reading"></output>
+</section>
+<script>
+(() => {
+  const app = document.getElementById('tool-app');
+  const el = id => app.querySelector('#cd-' + id);
+  const drinks = [['Espresso',64],['Drip Coffee',120],['Cold Brew',200],['Matcha',70],['Black Tea',47],['Energy Drink',160]];
+  const log = [{kind:1,time:540},{kind:0,time:840}];
+  const minutes = s => s ? Number(s.slice(0,2))*60 + Number(s.slice(3)) : NaN;
+  const clock = n => {
+    const m = ((n % 1440) + 1440) % 1440;
+    return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+  };
+  const stamp = n => clock(n) + (n < 0 ? ' (previous day)' : '');
+  drinks.forEach(([name,mg],i) => {
+    const title = name + ' · ' + mg + ' mg';
+    el('cup').add(new Option(title,i));
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = '+ ' + title;
+    b.onclick = () => {
+      if (!el('time').reportValidity()) return;
+      log.push({kind:i,time:minutes(el('time').value)});
+      el('cup').value = String(i);
+      el('status').textContent = 'Added ' + name + ' at ' + el('time').value + '.';
+      render();
+    };
+    el('presets').append(b);
+  });
+  el('cup').value = '1';
+  function render() {
+    const bed = minutes(el('bed').value), h = Number(el('half').value);
+    el('hours').textContent = h + ' h' + ({4:' · fast',5:' · average',7:' · slow'}[h] || '');
+    const valid = Number.isFinite(bed);
+    const events = log.map(({kind,time},i) => ({kind,i,t:time-(time>bed?1440:0),mg:drinks[kind][1]})).sort((a,b)=>a.t-b.t);
+    el('log').replaceChildren();
+    for (const e of events) {
+      const li = document.createElement('li'), b = document.createElement('button');
+      li.append(stamp(e.t)+' · '+drinks[e.kind][0]+' · '+e.mg+' mg ');
+      b.type='button'; b.className='btn-ghost'; b.textContent='Remove';
+      b.setAttribute('aria-label','Remove '+drinks[e.kind][0]+' at '+stamp(e.t));
+      b.onclick=()=>{log.splice(e.i,1); el('status').textContent='Removed '+drinks[e.kind][0]+'.'; render();};
+      li.append(b); el('log').append(li);
+    }
+    if (!events.length) el('log').textContent='No drinks logged.';
+    if (!valid) {
+      for (const key of ['total','verdict','cutoff']) el(key).textContent='—';
+      el('chart').replaceChildren(); el('reading').textContent='Choose a bedtime.'; return;
+    }
+    const amount = (t, before=false) => events.reduce((sum,e)=>sum+((before?e.t<t:e.t<=t)?e.mg*2**((e.t-t)/(60*h)):0),0);
+    const total = amount(bed), room=50-total;
+    el('total').textContent=total.toFixed(1)+' mg';
+    el('verdict').textContent=total<50?'Clear':total<100?'Mild':'Disrupted';
+    const latest = room>0 ? Math.min(bed,Math.ceil(bed-60*h*Math.log2(drinks[Number(el('cup').value)][1]/room))-1) : NaN;
+    el('cutoff').textContent=!Number.isFinite(latest)?'Already at limit':clock(latest)+(latest<0?' ('+Math.ceil(-latest/1440)+' day'+(latest < -1440?'s':'')+' earlier)':'');
+    const start=bed-1440, peak=Math.max(50,...events.map(e=>amount(e.t)));
+    const x=t=>48+(t-start)*650/1440, y=m=>176-150*m/peak;
+    const times=new Set([bed,...events.map(e=>e.t)]);
+    for(let t=start;t<bed;t+=10) times.add(t);
+    let path='';
+    for(const t of [...times].sort((a,b)=>a-b)) {
+      path+=(path?' L':'M')+x(t)+' '+y(amount(t,true))+' L'+x(t)+' '+y(amount(t));
+    }
+    const t=start+Number(el('probe').value), m=amount(t);
+    el('chart').innerHTML=`<g fill="currentColor" font-size="13"><text x="2" y="26">${Math.ceil(peak)}</text><text x="2" y="176">0 mg</text><text x="48" y="200">${clock(start)} · start</text><text x="698" y="200" text-anchor="end">${clock(bed)} · bed</text></g><path d="M48 22 V176 H698" fill="none" stroke="currentColor" opacity=".4"/><path d="${path}" stroke="#d97706" stroke-width="3" fill="none"/><circle cx="${x(t)}" cy="${y(m)}" r="5" fill="#d97706" stroke="currentColor"/>`;
+    el('reading').textContent=stamp(t)+' · '+m.toFixed(1)+' mg remaining';
+  }
+  el('chart').onpointermove = event => {
+    const svg=el('chart'), matrix=svg.getScreenCTM();
+    if (!matrix) return;
+    const p=svg.createSVGPoint(); p.x=event.clientX; p.y=event.clientY;
+    el('probe').value=Math.round((p.matrixTransform(matrix.inverse()).x-48)*1440/650);
+    render();
+  };
+  for(const key of ['half','bed','cup','probe']) el(key).addEventListener('input',render);
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How does caffeine half-life affect my bedtime estimate?</summary><p>With a five-hour half-life, a 120 mg coffee leaves an estimated 60 mg after five hours and 30 mg after ten. The calculator applies that decay to each logged drink and adds the amounts remaining at bedtime.</p></details>
+  <details><summary>What do Clear, Mild and Disrupted mean?</summary><p>These labels describe the estimated caffeine remaining at bedtime. Clear means under 50 mg, Mild means 50 to under 100 mg, and Disrupted means 100 mg or more. They are calculator thresholds. Your sleep response can vary even at the same dose.</p></details>
+  <details><summary>How can I check my last-cup cutoff offline on iPhone?</summary><p>Choose the drink you are considering to see how early it would need to be consumed alongside your logged drinks. For offline caffeine half-life estimates on iPhone, use the companion app <a href="https://apps.apple.com/app/id6843856326">CaffDecay: Caffeine Half-Life</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>CaffDecay: Caffeine Half-Life</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843856326" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../coffee-brew-ratio-calculator/"><strong>Coffee-to-Water Ratio & Pour-Over Recipe Calculator</strong><span>Coffee & Food · Powered by BrewRatio</span></a>
+      <a class="tool-link" href="../jet-lag-calculator/"><strong>Jet Lag & Flight Sleep Schedule Calculator</strong><span>Travel & Sleep · Powered by JetLagShift</span></a>
+      <a class="tool-link" href="../pdf-size-compression-estimator/"><strong>PDF Compression & Attachment Size Planner</strong><span>PDF & Docs · Powered by PDFCraft</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843856326" target="_blank" rel="noopener">CaffDecay on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

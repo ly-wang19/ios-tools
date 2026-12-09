@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Guitar Capo Transposer & Chord Progression Key Shifter | ChordGrid</title>
+  <meta name="description" content="Transpose any song chord progression up or down by semitones or find the easiest open-chord capo fret (C/G/D/A/E shapes) in one click.">
+  <meta name="keywords" content="guitar capo calculator,chord transposer online,transpose chord progression,easiest capo fret finder">
+  <meta name="apple-itunes-app" content="app-id=6843861695">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/guitar-capo-chord-transposer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Guitar Capo Transposer & Chord Progression Key Shifter">
+  <meta property="og:description" content="Transpose any song chord progression up or down by semitones or find the easiest open-chord capo fret (C/G/D/A/E shapes) in one click.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/guitar-capo-chord-transposer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Guitar Capo Transposer & Chord Progression Key Shifter">
+  <meta name="twitter:description" content="Transpose any song chord progression up or down by semitones or find the easiest open-chord capo fret (C/G/D/A/E shapes) in one click.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #a855f7; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Guitar Capo Calculator & Chord Progression Transposer",
+      "url": "https://ly-wang19.github.io/ios-tools/guitar-capo-chord-transposer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Transpose any song chord progression up or down by semitones or find the easiest open-chord capo fret (C/G/D/A/E shapes) in one click."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ChordGrid: Guitar & Capo Lab",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843861695",
+      "url": "https://apps.apple.com/app/id6843861695",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843861695" target="_blank" rel="noopener">Get ChordGrid for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Music & Guitar · 100% Free &amp; Private in Browser</span>
+      <h1>Guitar Capo Calculator & Chord Progression Transposer</h1>
+      <p class="lead">Transpose any song chord progression up or down by semitones or find the easiest open-chord capo fret (C/G/D/A/E shapes) in one click.</p>
+    </section>
+
+<section class="card" id="tool-app" style="--accent:#a855f7">
+  <h1>Guitar Capo Calculator &amp; Chord Progression Transposer</h1>
+  <div class="grid-2">
+    <label>Chord progression
+      <input id="cg-input" type="text" value="Bb F Gm Eb" maxlength="400" spellcheck="false" autocomplete="off" aria-describedby="cg-help">
+    </label>
+    <label>Song-key preset
+      <select id="cg-preset">
+        <option value="">Custom progression</option>
+        <option selected value="Bb F Gm Eb">B♭ major · pop</option>
+        <option value="C#m A E B">C♯ minor · pop rock</option>
+        <option value="G D Em C">G major · acoustic pop</option>
+        <option value="Am F C G">A minor · four-chord loop</option>
+        <option value="D G A7 D">D major · country turnaround</option>
+      </select>
+    </label>
+  </div>
+  <p id="cg-help">Separate chords with spaces, commas or bar lines. Try major, m, 7, maj7, m7, sus2, sus4, dim, aug, 6, m6, add9 or slash chords such as D/F#.</p>
+  <label for="cg-shift">Semitone shift <output id="cg-offset" for="cg-shift">0</output></label>
+  <input id="cg-shift" type="range" min="-11" max="11" step="1" value="0" style="width:100%;accent-color:#a855f7">
+  <p id="cg-error" role="status"></p>
+  <div id="cg-results">
+    <h2>Transposed chords</h2>
+    <p>Tap a chord to hear its notes.</p>
+    <div id="cg-sounds" style="display:flex;flex-wrap:wrap;gap:.5rem"></div>
+    <h2>Best Capo Fret Finder</h2>
+    <p id="cg-best" aria-live="polite"></p>
+    <label>Capo position <select id="cg-fret"></select></label>
+    <h3>Shapes to play</h3>
+    <div id="cg-shapes" style="display:flex;flex-wrap:wrap;gap:.5rem"></div>
+    <p>A purple border marks G, C, D, Em and Am. Tap a shape to hear it with the selected capo.</p>
+    <details><summary>Compare all ten capo positions</summary>
+      <div style="overflow-x:auto"><table><thead><tr><th scope="col">Fret</th><th scope="col">Ease / 100</th><th scope="col">Shapes</th></tr></thead><tbody id="cg-ranking"></tbody></table></div>
+    </details>
+  </div>
+  <p id="cg-audio" role="status"></p>
+</section>
+<script>
+(() => {
+  'use strict';
+  const app = document.getElementById('tool-app');
+  const el = name => app.querySelector('#cg-' + name);
+  const pitches = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const sharp = 'C C# D D# E F F# G G# A A# B'.split(' ');
+  const flat = 'C Db D Eb E F Gb G Ab A Bb B'.split(' ');
+  const tones = {'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],sus2:[0,2,7],sus4:[0,5,7],dim:[0,3,6],aug:[0,4,8],'6':[0,4,7,9],m6:[0,3,7,9],add9:[0,4,7,14]};
+  const easy = new Set('G C D Em Am'.split(' '));
+  const open = new Set('A E A7 B7 C7 D7 E7 G7 Am7 Dm Dm7 Em7 Cmaj7 Dmaj7 Amaj7 Emaj7 Asus2 Asus4 Dsus2 Dsus4 Cadd9'.split(' '));
+  const mod = n => (n % 12 + 12) % 12;
+  const pitch = (letter, accidental) => mod(pitches[letter.toUpperCase()] + (accidental === '#' ? 1 : accidental === 'b' ? -1 : 0));
+  let context;
+  function parse(token) {
+    const m = /^([A-G])([#b]?)(maj7|m7|m6|m|7|6|sus2|sus4|dim|aug|add9)?(?:\/([A-G])([#b]?))?$/.exec(token);
+    return m && {root:pitch(m[1],m[2]), quality:m[3] || '', bass:m[4] ? pitch(m[4],m[5]) : null};
+  }
+  const move = (c,n) => ({root:mod(c.root+n),quality:c.quality,bass:c.bass === null ? null : mod(c.bass+n)});
+  const label = (c,names) => names[c.root]+c.quality+(c.bass === null ? '' : '/'+names[c.bass]);
+  function weight(c) {
+    const shape = sharp[c.root]+c.quality;
+    return Math.max(0,(easy.has(shape) ? 100 : open.has(shape) ? 84 : 30) - (c.bass !== null && c.bass !== c.root ? 18 : 0));
+  }
+  async function play(c) {
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!context) context = new Audio();
+      await context.resume();
+      const bass = c.bass ?? c.root;
+      const low = 40 + mod(bass-4);
+      const root = low + mod(c.root-bass);
+      const notes = [...new Set([low,...tones[c.quality].map(n => root+n)])];
+      notes.forEach((note,i) => {
+        const osc = context.createOscillator(), gain = context.createGain();
+        const t = context.currentTime + .025*i;
+        osc.type = 'triangle';
+        osc.frequency.value = 440 * 2 ** ((note-69)/12);
+        gain.gain.setValueAtTime(.0001,t);
+        gain.gain.exponentialRampToValueAtTime(.13/Math.sqrt(notes.length),t+.01);
+        gain.gain.exponentialRampToValueAtTime(.0001,t+1.25);
+        osc.connect(gain); gain.connect(context.destination);
+        osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+        osc.start(t); osc.stop(t+1.26);
+      });
+      el('audio').textContent = '';
+    } catch {
+      el('audio').textContent = 'Audio playback is unavailable. Check your browser’s audio settings.';
+    }
+  }
+  function buttons(container, shapes, sounding, names, highlight) {
+    container.replaceChildren(...shapes.map((shape,i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn-ghost'; b.textContent = label(shape,names);
+      b.setAttribute('aria-label','Play '+b.textContent+(highlight ? ', sounding '+label(sounding[i],names) : ''));
+      if (highlight && easy.has(label(shape,sharp))) b.style.border = '2px solid #a855f7';
+      b.onclick = () => play(sounding[i]);
+      return b;
+    }));
+  }
+  el('fret').add(new Option('Automatic · best fret','auto'));
+  for (let f=0; f<=9; f++) el('fret').add(new Option(f ? 'Fret '+f : 'Open · no capo',String(f)));
+  function render() {
+    const raw = el('input').value.trim().replace(/♯/g,'#').replace(/♭/g,'b');
+    const tokens = raw.split(/[\s,|]+/).filter(Boolean);
+    const chords = tokens.map(parse);
+    const shift = Number(el('shift').value);
+    el('offset').textContent = (shift>0 ? '+' : '')+shift;
+    const bad = chords.indexOf(null);
+    const error = !tokens.length ? 'Enter a chord progression.' : bad>=0 ? 'Unrecognized chord “'+tokens[bad]+'”. Try a symbol from the examples above.' : '';
+    el('error').textContent = error;
+    el('input').setAttribute('aria-invalid',String(Boolean(error)));
+    el('results').hidden = Boolean(error);
+    if (error) return;
+    const names = raw.includes('#') ? sharp : flat;
+    const sounding = chords.map(c => move(c,shift));
+    const ranks = Array.from({length:10},(_,fret) => {
+      const shapes = sounding.map(c => move(c,-fret));
+      const score = shapes.reduce((sum,c) => sum+weight(c),0)/shapes.length;
+      return {fret,shapes,score};
+    });
+    const best = ranks.reduce((a,b) => b.score>a.score ? b : a);
+    const selected = el('fret').value === 'auto' ? best : ranks[Number(el('fret').value)];
+    el('best').textContent = (best.fret ? 'Best fit: capo '+best.fret : 'Best fit: no capo')+' · '+Math.round(best.score)+'/100 for open-shape ease. Ties favor the lower fret.';
+    buttons(el('sounds'),sounding,sounding,names,false);
+    buttons(el('shapes'),selected.shapes,sounding,names,true);
+    el('ranking').replaceChildren(...ranks.map(r => {
+      const row = document.createElement('tr');
+      for (const value of [r.fret+(r===best ? ' ★' : ''),Math.round(r.score),r.shapes.map(c => label(c,names)).join(' · ')]) row.insertCell().textContent = value;
+      return row;
+    }));
+  }
+  el('input').oninput = () => {
+    el('preset').value = [...el('preset').options].some(o => o.value===el('input').value) ? el('input').value : '';
+    render();
+  };
+  el('preset').onchange = () => {
+    if (el('preset').value) el('input').value = el('preset').value;
+    else el('input').focus();
+    render();
+  };
+  el('shift').oninput = render;
+  el('fret').onchange = render;
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How do I transpose a guitar progression to suit my voice?</summary><p>Move the semitone slider up to sing higher or down to sing lower. For example, shifting Bb F Gm Eb up two semitones gives C G Am F. Tap each transposed chord to hear the new key.</p></details>
+  <details><summary>Which capo fret lets me play Bb F Gm Eb with open chords?</summary><p>Place the capo at fret 3 and play G D Em C. The capo raises each shape by three semitones, so the progression still sounds as Bb F Gm Eb. The finder scores frets 0 through 9 and gives these four shapes its highest ease rating.</p></details>
+  <details><summary>Can I explore guitar chords and capo positions offline on iPhone?</summary><p>After installing <a href="https://apps.apple.com/app/id6843861695">ChordGrid: Guitar &amp; Capo Lab</a>, you can continue exploring chords and capo positions offline on iPhone, including during rehearsals without an internet connection.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>ChordGrid: Guitar & Capo Lab</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843861695" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../jet-lag-calculator/"><strong>Jet Lag & Flight Sleep Schedule Calculator</strong><span>Travel & Sleep · Powered by JetLagShift</span></a>
+      <a class="tool-link" href="../35mm-film-grain-preview/"><strong>35mm Analog Film Grain & Border Simulator</strong><span>Photo & Film · Powered by FilmGrainLab</span></a>
+      <a class="tool-link" href="../intermittent-fasting-calculator/"><strong>Intermittent Fasting & Ketosis Timeline</strong><span>Health & Wellness · Powered by FastOrbit</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843861695" target="_blank" rel="noopener">ChordGrid on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

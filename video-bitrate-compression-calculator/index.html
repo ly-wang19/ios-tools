@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Video Bitrate & Target File Size (MB) Compression Calculator | ClipShrink</title>
+  <meta name="description" content="Calculate exact H.264/HEVC video bitrate to fit Discord (10MB), Gmail (25MB), or Slack limits cleanly without blurry pixelation.">
+  <meta name="keywords" content="video bitrate calculator,compress video to 10mb discord,target file size video calculator,mp4 size estimator">
+  <meta name="apple-itunes-app" content="app-id=6843857386">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/video-bitrate-compression-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Video Bitrate & Target File Size (MB) Compression Calculator">
+  <meta property="og:description" content="Calculate exact H.264/HEVC video bitrate to fit Discord (10MB), Gmail (25MB), or Slack limits cleanly without blurry pixelation.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/video-bitrate-compression-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Video Bitrate & Target File Size (MB) Compression Calculator">
+  <meta name="twitter:description" content="Calculate exact H.264/HEVC video bitrate to fit Discord (10MB), Gmail (25MB), or Slack limits cleanly without blurry pixelation.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #f43f5e; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Video Target MB & Optimal Bitrate Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/video-bitrate-compression-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Calculate exact H.264/HEVC video bitrate to fit Discord (10MB), Gmail (25MB), or Slack limits cleanly without blurry pixelation."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ClipShrink: MP4 & GIF Shrink",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843857386",
+      "url": "https://apps.apple.com/app/id6843857386",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843857386" target="_blank" rel="noopener">Get ClipShrink for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Video & Creator · 100% Free &amp; Private in Browser</span>
+      <h1>Video Target MB & Optimal Bitrate Calculator</h1>
+      <p class="lead">Calculate exact H.264/HEVC video bitrate to fit Discord (10MB), Gmail (25MB), or Slack limits cleanly without blurry pixelation.</p>
+    </section>
+
+<section class="card" id="tool-app" style="--accent:#f43f5e;border-top:4px solid var(--accent)">
+  <h2>Video Target MB &amp; Optimal Bitrate Calculator</h2>
+  <p>Set a file size limit to find the video bitrate you can afford after audio and container overhead.</p>
+  <div class="grid-3">
+    <label>Video duration (mm:ss)
+      <input id="clip-duration" type="text" value="02:00" placeholder="02:00" maxlength="12" spellcheck="false">
+    </label>
+    <label>Target file size
+      <select id="clip-target">
+        <option value="10" selected>Discord · 10 MB</option>
+        <option value="25">Email · 25 MB</option>
+        <option value="64">WhatsApp · 64 MB</option>
+        <option value="custom">Custom MB</option>
+      </select>
+    </label>
+    <label id="clip-custom-row" hidden>Custom target (MB)
+      <input id="clip-custom" type="number" min="0.001" step="any" value="15" disabled>
+    </label>
+    <label>Audio bitrate
+      <select id="clip-audio">
+        <option value="64">64 kbps</option>
+        <option value="128" selected>128 kbps</option>
+        <option value="192">192 kbps</option>
+      </select>
+    </label>
+    <label>Video codec
+      <select id="clip-codec"><option value="avc">H.264</option><option value="hevc">HEVC / H.265</option></select>
+    </label>
+    <label>Resolution
+      <select id="clip-resolution"><option value="0">1080p</option><option value="1" selected>720p</option><option value="2">480p</option></select>
+    </label>
+    <label>Frame rate
+      <select id="clip-fps"><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select>
+    </label>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <p id="clip-error" hidden></p>
+    <div id="clip-results">
+      <div class="grid-3">
+        <div class="metric-box"><div class="metric-label">Target video bitrate</div><strong class="metric-val" id="clip-rate" style="color:var(--accent)"></strong></div>
+        <div class="metric-box"><div class="metric-label">Bits per pixel per frame</div><strong class="metric-val" id="clip-quality"></strong></div>
+        <div class="metric-box"><div class="metric-label">Estimated GIF size</div><strong class="metric-val" id="clip-gif"></strong></div>
+      </div>
+      <p id="clip-advice"></p>
+      <p id="clip-comparison"></p>
+    </div>
+  </div>
+  <p><small>Uses decimal MB, reserves 2% for container overhead, and rounds the average video bitrate down to whole kbps. Actual export size varies by encoder.</small></p>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('tool-app');
+  const el = name => root.querySelector('#clip-' + name);
+  const sizes = [[1920,1080],[1280,720],[854,480]];
+  const format = (n, digits = 0) => n.toLocaleString('en-US', {maximumFractionDigits: digits});
+  function render() {
+    const custom = el('target').value === 'custom';
+    el('custom-row').hidden = !custom;
+    el('custom').disabled = !custom;
+    const mb = Number(custom ? el('custom').value : el('target').value);
+    const match = /^(\d+):([0-5]\d)$/.exec(el('duration').value.trim());
+    const seconds = match ? Number(match[1]) * 60 + Number(match[2]) : 0;
+    const audio = Number(el('audio').value);
+    const rate = Math.floor(mb * 7840 / seconds - audio);
+    let error = '';
+    if (!seconds) error = 'Enter a positive duration in mm:ss, such as 01:30.';
+    else if (!(mb > 0) || !Number.isSafeInteger(rate)) error = 'Enter a positive target size within the calculator’s numeric range.';
+    else if (rate < 1) error = 'This target leaves less than 1 kbps for video. Increase the size, shorten the clip, or lower the audio bitrate.';
+    el('error').textContent = error;
+    el('error').hidden = !error;
+    el('results').hidden = Boolean(error);
+    if (error) return;
+    const fps = Number(el('fps').value);
+    const index = Number(el('resolution').value);
+    const [width,height] = sizes[index];
+    const bpp = ([w,h]) => rate * 1000 / (w * h * fps);
+    const good = el('codec').value === 'hevc' ? 0.045 : 0.07;
+    const value = bpp(sizes[index]);
+    const rating = value >= good * 2 ? 'Crisp' : value >= good ? 'Good' : 'Soft';
+    el('rate').textContent = format(rate) + ' kbps';
+    el('quality').textContent = value.toPrecision(3) + ' · ' + rating;
+    const next = sizes.findIndex((size,i) => i > index && bpp(size) >= good);
+    el('advice').textContent = rating !== 'Soft' ? 'Keep ' + height + 'p at ' + fps + ' fps for this budget.'
+      : next >= 0 ? 'Try ' + sizes[next][1] + 'p at ' + fps + ' fps to reach the Good range within the same budget.'
+      : 'Even 480p falls in the Soft range at this frame rate. Try a larger target or a shorter clip.';
+    const gif = width * height * 12 * seconds * 0.25 / 1e6;
+    el('gif').textContent = format(gif, 2) + ' MB';
+    el('comparison').textContent = 'At ' + width + ' × ' + height + ' and 12 fps, the modeled GIF is ' + (gif / mb).toPrecision(3) + '× the video size target. This estimate assumes 0.25 compressed bytes per pixel per frame.';
+  }
+  root.addEventListener('input', render);
+  root.addEventListener('change', render);
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>What video bitrate fits a 10 MB upload?</summary><p>For a two-minute clip with 128 kbps audio, set the average video bitrate to 525 kbps. That leaves 2% of the 10 MB budget for container overhead. Check the exported file size before uploading.</p></details>
+  <details><summary>Why does lowering resolution improve the quality estimate?</summary><p>At a fixed bitrate and frame rate, smaller frames give each pixel more bits. The Crisp, Good, and Soft ratings use codec-specific rules of thumb, with a lower threshold for HEVC. Fast motion, grain, and encoder settings can change the visible result.</p></details>
+  <details><summary>How can I compare MP4 and GIF sizes offline on iPhone?</summary><p>GIF size depends heavily on how much changes between frames. A static background may compress well, while full-frame motion can produce a much larger file. Use <a href="https://apps.apple.com/app/id6843857386">ClipShrink: MP4 &amp; GIF Shrink</a> to shrink MP4s and GIFs offline on iPhone and compare actual output sizes.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>ClipShrink: MP4 & GIF Shrink</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843857386" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../teleprompter-script-reading-time/"><strong>Script Speaking Time & Mini Browser Teleprompter</strong><span>Video & Creator · Powered by CueGlide</span></a>
+      <a class="tool-link" href="../box-breathing-478-pacer/"><strong>Live Box Breathing & 4-7-8 Calm Pacer</strong><span>Calm & Focus · Powered by BreathTide</span></a>
+      <a class="tool-link" href="../quit-vaping-savings-calculator/"><strong>Quit Vaping Savings & Recovery Timeline</strong><span>Health & Habits · Powered by QuitPulse</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843857386" target="_blank" rel="noopener">ClipShrink on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

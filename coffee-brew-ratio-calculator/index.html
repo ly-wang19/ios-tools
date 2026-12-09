@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Pour-Over V60, AeroPress, French Press & Espresso Ratio Calculator | BrewRatio</title>
+  <meta name="description" content="Dial in exact coffee grounds (g), water (ml), bloom pour, and step-by-step timed pours for V60, Chemex, French Press, AeroPress, Cold Brew, and Espresso.">
+  <meta name="keywords" content="coffee to water ratio calculator,v60 pour over recipe calculator,espresso brew ratio,french press grams water">
+  <meta name="apple-itunes-app" content="app-id=6843861761">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/coffee-brew-ratio-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Pour-Over V60, AeroPress, French Press & Espresso Ratio Calculator">
+  <meta property="og:description" content="Dial in exact coffee grounds (g), water (ml), bloom pour, and step-by-step timed pours for V60, Chemex, French Press, AeroPress, Cold Brew, and Espresso.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/coffee-brew-ratio-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Pour-Over V60, AeroPress, French Press & Espresso Ratio Calculator">
+  <meta name="twitter:description" content="Dial in exact coffee grounds (g), water (ml), bloom pour, and step-by-step timed pours for V60, Chemex, French Press, AeroPress, Cold Brew, and Espresso.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #b45309; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Coffee-to-Water Ratio & Pour-Over Recipe Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/coffee-brew-ratio-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Dial in exact coffee grounds (g), water (ml), bloom pour, and step-by-step timed pours for V60, Chemex, French Press, AeroPress, Cold Brew, and Espresso."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "BrewRatio: V60 & Espresso",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843861761",
+      "url": "https://apps.apple.com/app/id6843861761",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843861761" target="_blank" rel="noopener">Get BrewRatio for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Coffee & Food · 100% Free &amp; Private in Browser</span>
+      <h1>Coffee-to-Water Ratio & Pour-Over Recipe Calculator</h1>
+      <p class="lead">Dial in exact coffee grounds (g), water (ml), bloom pour, and step-by-step timed pours for V60, Chemex, French Press, AeroPress, Cold Brew, and Espresso.</p>
+    </section>
+
+<section class="card" id="tool-app" aria-labelledby="brew-title" style="--accent:#b45309;accent-color:#b45309">
+  <h2 id="brew-title">Coffee-to-Water Ratio &amp; Pour-Over Recipe Calculator</h2>
+  <fieldset>
+    <legend>Brew method</legend>
+    <div id="brew-tabs" role="tablist" aria-label="Brew method" style="display:flex;flex-wrap:wrap;gap:.4rem">
+      <button type="button" class="btn" role="tab" id="tab-v60" aria-controls="brew-panel" aria-selected="true" data-method="v60">V60</button>
+      <button type="button" class="btn-ghost" role="tab" id="tab-chemex" aria-controls="brew-panel" aria-selected="false" tabindex="-1" data-method="chemex">Chemex</button>
+      <button type="button" class="btn-ghost" role="tab" id="tab-press" aria-controls="brew-panel" aria-selected="false" tabindex="-1" data-method="press">French Press</button>
+      <button type="button" class="btn-ghost" role="tab" id="tab-aero" aria-controls="brew-panel" aria-selected="false" tabindex="-1" data-method="aero">AeroPress</button>
+      <button type="button" class="btn-ghost" role="tab" id="tab-cold" aria-controls="brew-panel" aria-selected="false" tabindex="-1" data-method="cold">Cold Brew</button>
+      <button type="button" class="btn-ghost" role="tab" id="tab-espresso" aria-controls="brew-panel" aria-selected="false" tabindex="-1" data-method="espresso">Espresso</button>
+    </div>
+  </fieldset>
+
+  <div id="brew-panel" role="tabpanel" aria-labelledby="tab-v60">
+    <div class="grid-2">
+      <label>Calculate by
+        <select id="brew-lock">
+          <option value="coffee">Coffee grams</option>
+          <option value="target">Target water / cups</option>
+        </select>
+      </label>
+      <label id="brew-dose-wrap">Coffee dose (g)
+        <input id="brew-dose" type="number" min="0" step="any" value="20" inputmode="decimal">
+      </label>
+      <div id="brew-target-wrap" hidden>
+        <label><span id="brew-target-label">Target water</span>
+          <input id="brew-target" type="number" min="0" step="any" value="320" inputmode="decimal">
+        </label>
+        <label>Unit
+          <select id="brew-unit">
+            <option value="grams">Grams</option>
+            <option value="cups">Cups (240 ml each)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <label for="brew-ratio">Strength ratio <strong id="brew-ratio-text" style="color:var(--accent)">1:16</strong></label>
+    <input id="brew-ratio" type="range" min="12" max="18" step="0.1" value="16" style="width:100%">
+    <p id="brew-ratio-help">Use less water per gram for a stronger brew. The V60 preset is 1:16.</p>
+    <p id="brew-error" role="alert" hidden></p>
+
+    <div id="brew-results">
+      <div class="grid-3">
+        <div class="metric-box"><div class="metric-label">Coffee</div><strong class="metric-val" id="brew-coffee-out">20 g</strong></div>
+        <div class="metric-box"><div class="metric-label" id="brew-water-label">Water</div><strong class="metric-val" id="brew-water-out">320 g / 320 ml</strong></div>
+        <div class="metric-box"><div class="metric-label">Bloom water</div><strong class="metric-val" id="brew-bloom-out">40 g</strong></div>
+      </div>
+      <h3 id="brew-schedule-title">V60 pour schedule</h3>
+      <ol id="brew-schedule"></ol>
+
+      <h3>Live brew timer</h3>
+      <div class="metric-box">
+        <strong id="brew-clock" class="metric-val" role="timer" aria-label="Elapsed brew time" style="font-variant-numeric:tabular-nums">0:00</strong>
+        <span id="brew-duration"> / 3:00</span>
+        <progress id="brew-progress" aria-label="Brew progress" value="0" max="180" style="display:block;width:100%"></progress>
+        <p id="brew-cue" aria-live="polite"></p>
+      </div>
+      <button class="btn" type="button" id="brew-start" style="background:var(--accent);color:white">Start timer</button>
+      <button class="btn-ghost" type="button" id="brew-reset" disabled>Reset timer</button>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const el = id => root.querySelector('#brew-' + id);
+  const tabs = Array.from(el('tabs').querySelectorAll('[role="tab"]'));
+  const format = new Intl.NumberFormat('en', { maximumSignificantDigits: 10 });
+  const g = value => format.format(value) + ' g';
+  const methods = {
+    v60: ['V60', 16, 180],
+    chemex: ['Chemex', 15, 270],
+    press: ['French Press', 15, 270],
+    aero: ['AeroPress', 14, 120],
+    cold: ['Cold Brew', 8, 43200],
+    espresso: ['Espresso', 2, 30]
+  };
+  let method = 'v60', ratio = 16, steps = [];
+  let elapsed = 0, started = null, interval = null, lastCue = '';
+  let previousUnit = 'grams';
+  const cupsFactor = () => el('unit').value === 'cups' ? 240 : 1;
+  const duration = () => methods[method][2];
+  const time = seconds => {
+    const s = Math.floor(seconds);
+    const pad = n => String(n).padStart(2, '0');
+    return s >= 3600
+      ? Math.floor(s / 3600) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60)
+      : Math.floor(s / 60) + ':' + pad(s % 60);
+  };
+  function schedule(coffee, water) {
+    const bloom = g(2 * coffee), total = g(water);
+    switch (method) {
+      case 'v60':
+      case 'chemex': {
+        const large = method === 'chemex';
+        return [
+          [0, 'Tare your scale. Wet all the grounds with ' + bloom + ' and let them bloom.'],
+          [large ? 45 : 30, 'Pour slowly in circles until the scale reads ' + g(water * 0.6) + '.'],
+          [large ? 105 : 75, 'Resume pouring and bring the scale to ' + total + ' total.'],
+          [large ? 165 : 120, 'Let the water drain through the bed.'],
+          [duration(), 'Target finish. Remove the filter once the drawdown ends.']
+        ];
+      }
+      case 'press': return [
+        [0, 'Wet the grounds with ' + bloom + ' and let them bloom.'],
+        [30, 'Fill to ' + total + ' total, stir gently and steep.'],
+        [240, 'Lower the plunger slowly.'],
+        [270, 'Decant and serve.']
+      ];
+      case 'aero': return [
+        [0, 'Place the AeroPress over a sturdy cup. Wet the grounds with ' + bloom + '.'],
+        [20, 'Fill to ' + total + ' total and stir gently.'],
+        [90, 'Press slowly and evenly.'],
+        [120, 'Finish pressing and lift the brewer off the cup.']
+      ];
+      case 'cold': return [
+        [0, 'Combine the grounds with ' + total + ' of cold water. Stir, cover and refrigerate.'],
+        [43200, 'Filter the concentrate and dilute to taste.']
+      ];
+      case 'espresso': return [
+        [0, 'Dose ' + g(coffee) + ', distribute and tamp. Tare the cup and start the shot.'],
+        [20, 'Watch the scale as the shot approaches ' + total + '.'],
+        [30, 'Aim for ' + total + ' in the cup. Stop at the target yield even if the time differs.']
+      ];
+    }
+  }
+  function stopClock() {
+    clearInterval(interval);
+    interval = null;
+    started = null;
+  }
+  function drawClock() {
+    const t = Math.min(duration(), elapsed + (started === null ? 0 : (Date.now() - started) / 1000));
+    const done = t >= duration();
+    if (done) { elapsed = duration(); stopClock(); }
+    el('clock').textContent = time(t);
+    el('duration').textContent = ' / ' + time(duration());
+    el('progress').max = duration();
+    el('progress').value = t;
+    el('start').textContent = done ? 'Brew again' : started !== null ? 'Pause timer' : elapsed ? 'Resume timer' : 'Start timer';
+    el('reset').disabled = started === null && elapsed === 0;
+    let index = 0;
+    steps.forEach(([at], i) => { if (t >= at) index = i; });
+    const cue = (done ? 'Finished. ' : started !== null ? '' : elapsed ? 'Paused. ' : 'Ready. ') + (steps[index]?.[1] || '');
+    if (cue !== lastCue) {
+      el('cue').textContent = cue;
+      lastCue = cue;
+      Array.from(el('schedule').children).forEach((item, i) => {
+        item.style.fontWeight = i === index ? '700' : '';
+        if (i === index) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+      });
+    }
+  }
+  function calculate() {
+    stopClock();
+    elapsed = 0;
+    lastCue = '';
+    const byCoffee = el('lock').value === 'coffee';
+    const shot = method === 'espresso';
+    el('dose-wrap').hidden = !byCoffee;
+    el('target-wrap').hidden = byCoffee;
+    el('target-label').textContent = shot ? 'Target espresso yield' : 'Target water';
+    el('lock').options[1].textContent = shot ? 'Target espresso yield' : 'Target water / cups';
+    const factor = cupsFactor();
+    const water = byCoffee ? el('dose').valueAsNumber * ratio : el('target').valueAsNumber * factor;
+    const coffee = byCoffee ? el('dose').valueAsNumber : water / ratio;
+    const valid = Number.isFinite(water) && water > 0 && Number.isFinite(coffee) && coffee > 0;
+    el('results').hidden = !valid;
+    el('error').hidden = valid;
+    el('error').textContent = valid ? '' : 'Enter an amount greater than zero within the supported numeric range.';
+    el('ratio-text').textContent = '1:' + ratio;
+    if (!valid) return;
+    if (byCoffee) el('target').value = String(Number((water / factor).toPrecision(12)));
+    else el('dose').value = String(Number(coffee.toPrecision(12)));
+    el('coffee-out').textContent = g(coffee);
+    el('water-label').textContent = shot ? 'Espresso yield in cup' : 'Water';
+    el('water-out').textContent = shot ? g(water) : g(water) + ' / ' + format.format(water) + ' ml';
+    el('bloom-out').textContent = shot || method === 'cold' ? 'No separate bloom' : g(2 * coffee);
+    el('schedule-title').textContent = methods[method][0] + (['v60','chemex'].includes(method) ? ' pour schedule' : ' brew schedule');
+    steps = schedule(coffee, water);
+    el('schedule').replaceChildren(...steps.map(([at, instruction]) => {
+      const item = document.createElement('li');
+      item.textContent = time(at) + ' — ' + instruction;
+      return item;
+    }));
+    drawClock();
+  }
+  function selectMethod(tab) {
+    const oldFactor = cupsFactor();
+    method = tab.dataset.method;
+    const [name, preset] = methods[method];
+    ratio = preset;
+    const shot = method === 'espresso', cold = method === 'cold';
+    if (shot && oldFactor !== 1) {
+      el('target').value = String(el('target').valueAsNumber * oldFactor);
+      el('unit').value = previousUnit = 'grams';
+    }
+    el('unit').disabled = shot;
+    el('ratio').min = shot ? 1 : cold ? 4 : 12;
+    el('ratio').max = shot ? 3 : cold ? 12 : 18;
+    el('ratio').value = ratio;
+    el('ratio-help').textContent = shot
+      ? 'Espresso uses the weight of the finished shot. The preset yields 2 g of espresso per gram of coffee.'
+      : 'Use less water per gram for a stronger brew. The ' + name + ' preset is 1:' + preset + '.';
+    tabs.forEach(button => {
+      const active = button === tab;
+      button.setAttribute('aria-selected', String(active));
+      button.tabIndex = active ? 0 : -1;
+      button.className = active ? 'btn' : 'btn-ghost';
+      button.style.backgroundColor = active ? '#b45309' : '';
+      button.style.color = active ? 'white' : '';
+    });
+    el('panel').setAttribute('aria-labelledby', tab.id);
+    calculate();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectMethod(tab));
+    tab.addEventListener('keydown', event => {
+      const next = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+      if (typeof next !== 'number') return;
+      event.preventDefault();
+      tabs[next].focus();
+      selectMethod(tabs[next]);
+    });
+  });
+  el('lock').addEventListener('change', calculate);
+  el('dose').addEventListener('input', calculate);
+  el('target').addEventListener('input', calculate);
+  el('unit').addEventListener('change', () => {
+    const amount = el('target').valueAsNumber;
+    if (Number.isFinite(amount)) {
+      el('target').value = String(Number((amount * (previousUnit === 'cups' ? 240 : 1) / cupsFactor()).toPrecision(12)));
+    }
+    previousUnit = el('unit').value;
+    calculate();
+  });
+  el('ratio').addEventListener('input', () => {
+    ratio = el('ratio').valueAsNumber;
+    calculate();
+  });
+  el('start').addEventListener('click', () => {
+    if (started !== null) {
+      elapsed = Math.min(duration(), elapsed + (Date.now() - started) / 1000);
+      stopClock();
+    } else {
+      if (elapsed >= duration()) elapsed = 0;
+      started = Date.now();
+      interval = setInterval(drawClock, 250);
+    }
+    drawClock();
+  });
+  el('reset').addEventListener('click', () => {
+    stopClock();
+    elapsed = 0;
+    drawClock();
+  });
+  selectMethod(tabs[0]);
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How much coffee do I need for one cup of pour-over?</summary><p>For 240 ml of brewing water, use 15 g of coffee at the V60 preset of 1:16. Choose “Target water / cups” to scale the recipe. The grounds retain some water, so the finished drink will be smaller than the amount you pour.</p></details>
+  <details><summary>Does bloom water count toward the recipe total?</summary><p>Yes. With 20 g of coffee and 320 g of water, pour 40 g for the bloom. Leave the scale running and add the remaining 280 g in stages until it reads 320 g. The timer shows when to begin each stage.</p></details>
+  <details><summary>How do I calculate an espresso ratio offline on iPhone?</summary><p>Use the companion iOS app for offline brewing calculations on iPhone. For espresso, weigh the dry dose and the finished shot. An 18 g dose at 1:2 gives a target of 36 g in the cup. <a href="https://apps.apple.com/app/id6843861761">BrewRatio: V60 &amp; Espresso on the App Store</a></p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>BrewRatio: V60 & Espresso</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843861761" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../box-breathing-478-pacer/"><strong>Live Box Breathing & 4-7-8 Calm Pacer</strong><span>Calm & Focus · Powered by BreathTide</span></a>
+      <a class="tool-link" href="../passport-photo-size-checker/"><strong>Passport & Visa Photo Biometric Size Checker</strong><span>Photo & ID · Powered by PassBooth</span></a>
+      <a class="tool-link" href="../business-stamp-seal-maker/"><strong>Custom Business Stamp & Date Seal Maker</strong><span>PDF & Docs · Powered by SignStamp</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843861761" target="_blank" rel="noopener">BrewRatio on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Video Script Speaking Time Calculator & Browser Teleprompter | CueGlide</title>
+  <meta name="description" content="Paste any YouTube, TikTok, or presentation script to get exact speaking duration by WPM pace and rehearse immediately with an auto-scrolling teleprompter.">
+  <meta name="keywords" content="script reading time calculator,words to minutes speech,free browser teleprompter,video script pacing wpm">
+  <meta name="apple-itunes-app" content="app-id=6843680667">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/teleprompter-script-reading-time/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Video Script Speaking Time Calculator & Browser Teleprompter">
+  <meta property="og:description" content="Paste any YouTube, TikTok, or presentation script to get exact speaking duration by WPM pace and rehearse immediately with an auto-scrolling teleprompter.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/teleprompter-script-reading-time/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Video Script Speaking Time Calculator & Browser Teleprompter">
+  <meta name="twitter:description" content="Paste any YouTube, TikTok, or presentation script to get exact speaking duration by WPM pace and rehearse immediately with an auto-scrolling teleprompter.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #06b6d4; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Script Speaking Time & Mini Browser Teleprompter",
+      "url": "https://ly-wang19.github.io/ios-tools/teleprompter-script-reading-time/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Paste any YouTube, TikTok, or presentation script to get exact speaking duration by WPM pace and rehearse immediately with an auto-scrolling teleprompter."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CueGlide: Voice Teleprompter",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843680667",
+      "url": "https://apps.apple.com/app/id6843680667",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843680667" target="_blank" rel="noopener">Get CueGlide for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Video & Creator · 100% Free &amp; Private in Browser</span>
+      <h1>Script Speaking Time & Mini Browser Teleprompter</h1>
+      <p class="lead">Paste any YouTube, TikTok, or presentation script to get exact speaking duration by WPM pace and rehearse immediately with an auto-scrolling teleprompter.</p>
+    </section>
+
+<section class="card" id="tool-app" style="accent-color:#06b6d4">
+  <h2>Script Speaking Time &amp; Mini Browser Teleprompter</h2>
+  <label for="cue-script">Your script</label>
+  <textarea id="cue-script" rows="8" style="width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:.75rem">Ever hit record, deliver what feels like a perfect introduction, and realize you spent half the video getting to the point? Today we're going to fix that with one small edit.
+
+Open the last script you wrote. Find the first sentence that tells your audience something they actually came to learn. Read it out loud. Now try starting your video right there.
+
+In the next minute, I'll show you my original opening, the line I cut, and how the shorter version sounds on camera. Listen for the moment you stop waiting for the video to start. That's the line you want to keep.</textarea>
+
+  <div class="grid-2">
+    <div>
+      <label for="cue-pace">Speaking pace</label>
+      <select id="cue-pace">
+        <option value="115">Slow · 115 WPM</option>
+        <option value="140" selected>Conversational · 140 WPM</option>
+        <option value="170">Fast Reels · 170 WPM</option>
+        <option value="custom">Custom pace</option>
+      </select>
+    </div>
+    <div>
+      <label for="cue-custom">Custom pace · <output id="cue-wpm" for="cue-custom">140</output> WPM</label>
+      <input id="cue-custom" type="range" min="60" max="260" value="140">
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="metric-box"><div class="metric-label">Word Count</div><div class="metric-val" id="cue-count"></div></div>
+    <div class="metric-box"><div class="metric-label">Estimated Speaking Time</div><div class="metric-val" id="cue-time"></div></div>
+    <div class="metric-box">
+      <label class="metric-label" for="cue-meter">Short-Form 60s Fit</label>
+      <progress id="cue-meter" value="0" max="60" style="width:100%"></progress>
+      <div id="cue-fit"></div>
+    </div>
+  </div>
+
+  <h3>Mini browser teleprompter</h3>
+  <div class="grid-3">
+    <div>
+      <label for="cue-font">Font size · <output id="cue-font-val">32</output> px</label>
+      <input id="cue-font" type="range" min="18" max="72" value="32">
+    </div>
+    <div>
+      <label for="cue-speed">Scroll speed · <output id="cue-speed-val">36</output> px/s</label>
+      <input id="cue-speed" type="range" min="5" max="150" value="36">
+    </div>
+    <div><label><input type="checkbox" id="cue-mirror"> Mirror flip</label></div>
+  </div>
+  <div id="cue-view" tabindex="0" role="region" aria-label="Scrolling script" style="height:16rem;overflow-y:auto;background:#101820;color:#fff;border-top:3px solid #06b6d4;border-radius:.5rem;scroll-behavior:auto;overflow-anchor:none">
+    <div id="cue-text" style="white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem 1.25rem 12rem;line-height:1.45;font-size:32px"></div>
+  </div>
+  <button class="btn" type="button" id="cue-play" style="margin-top:.75rem;background:#06b6d4;color:#08252b">Start</button>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('tool-app');
+  const el = name => root.querySelector('#cue-' + name);
+  const script = el('script'), pace = el('pace'), custom = el('custom');
+  const view = el('view'), copy = el('text'), play = el('play');
+  let running = false, frame = 0, previous = null, position = 0;
+
+  function stop(label = 'Start') {
+    running = false;
+    cancelAnimationFrame(frame);
+    previous = null;
+    play.textContent = label;
+  }
+
+  function metrics() {
+    const words = (script.value.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []).length;
+    const rate = Number(pace.value === 'custom' ? custom.value : pace.value);
+    const duration = words * 60 / rate;
+    const seconds = Math.round(duration);
+    el('count').textContent = words.toLocaleString();
+    el('time').textContent = [Math.floor(seconds / 60), seconds % 60]
+      .map(n => String(n).padStart(2, '0')).join(':');
+    el('meter').value = Math.min(60, duration);
+    el('fit').textContent = !words ? 'Add a script to check the fit' :
+      duration > 60 ? Math.ceil(duration - 60) + 's over' :
+      duration === 60 ? 'Exactly 60s' : Math.floor(60 - duration) + 's to spare';
+    el('wpm').textContent = custom.value;
+  }
+
+  function refreshScript() {
+    stop();
+    copy.textContent = script.value;
+    view.scrollTop = 0;
+    play.disabled = !script.value.trim();
+    metrics();
+  }
+
+  function tick(now) {
+    if (!running) return;
+    if (Math.abs(view.scrollTop - position) > 1) position = view.scrollTop;
+    const end = Math.max(0, view.scrollHeight - view.clientHeight);
+    position = Math.min(end, position + (previous === null ? 0 :
+      Math.min(now - previous, 100) * Number(el('speed').value) / 1000));
+    previous = now;
+    view.scrollTop = position;
+    if (position >= end) stop('Replay');
+    else frame = requestAnimationFrame(tick);
+  }
+
+  play.addEventListener('click', () => {
+    if (running) {
+      stop('Resume');
+      return;
+    }
+    if (view.scrollTop >= view.scrollHeight - view.clientHeight - 1) view.scrollTop = 0;
+    position = view.scrollTop;
+    running = true;
+    play.textContent = 'Pause';
+    frame = requestAnimationFrame(tick);
+  });
+  script.addEventListener('input', refreshScript);
+  pace.addEventListener('change', metrics);
+  custom.addEventListener('input', () => {
+    pace.value = 'custom';
+    metrics();
+  });
+  el('font').addEventListener('input', event => {
+    copy.style.fontSize = event.target.value + 'px';
+    el('font-val').textContent = event.target.value;
+  });
+  el('speed').addEventListener('input', event => {
+    el('speed-val').textContent = event.target.value;
+  });
+  el('mirror').addEventListener('change', event => {
+    copy.style.transform = event.target.checked ? 'scaleX(-1)' : '';
+  });
+  refreshScript();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How many words fit in a 60-second video?</summary><p>At 140 words per minute, 140 words take about one minute. Leave room for breaths, visual beats, and emphasis. Time one spoken rehearsal to find your own pace.</p></details>
+  <details><summary>How do I match teleprompter scrolling to my voice?</summary><p>Choose a comfortable font size first, then press Start and read aloud. If the lines slip away before you finish them, lower the scroll speed. The WPM setting controls the time estimate independently.</p></details>
+  <details><summary>Can I use a teleprompter offline on iPhone?</summary><p>Yes. <a href="https://apps.apple.com/app/id6843680667">CueGlide: Voice Teleprompter</a> takes script rehearsal further with offline prompting on iPhone, so you can bring your script to a recording location without a connection.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>CueGlide: Voice Teleprompter</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843680667" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../guided-kegel-exercise-timer/"><strong>Discreet Visual Kegel Hold & Relax Timer</strong><span>Health & Wellness · Powered by KegelPulse</span></a>
+      <a class="tool-link" href="../billable-hours-tenth-increment-calculator/"><strong>0.1-Hour Legal & Consultant Billable Time Calculator</strong><span>Career & Business · Powered by BillableClock</span></a>
+      <a class="tool-link" href="../35mm-film-grain-preview/"><strong>35mm Analog Film Grain & Border Simulator</strong><span>Photo & Film · Powered by FilmGrainLab</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843680667" target="_blank" rel="noopener">CueGlide on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

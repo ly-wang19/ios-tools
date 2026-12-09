@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>365-Day Habit Consistency, Annual Volume & Heatmap Simulator | MicroHabitGrid</title>
+  <meta name="description" content="See how tiny 5-15 minute daily micro-habits compound over 365 days with an interactive GitHub-style yearly heatmap preview and missed-day resilience score.">
+  <meta name="keywords" content="365 day habit calculator,micro habits compounding,habit heatmap generator,consistency percentage calculator">
+  <meta name="apple-itunes-app" content="app-id=6843861541">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/habit-streak-365-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="365-Day Habit Consistency, Annual Volume & Heatmap Simulator">
+  <meta property="og:description" content="See how tiny 5-15 minute daily micro-habits compound over 365 days with an interactive GitHub-style yearly heatmap preview and missed-day resilience score.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/habit-streak-365-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="365-Day Habit Consistency, Annual Volume & Heatmap Simulator">
+  <meta name="twitter:description" content="See how tiny 5-15 minute daily micro-habits compound over 365 days with an interactive GitHub-style yearly heatmap preview and missed-day resilience score.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #22c55e; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "365-Day Micro-Habit Compounding & Grid Simulator",
+      "url": "https://ly-wang19.github.io/ios-tools/habit-streak-365-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "See how tiny 5-15 minute daily micro-habits compound over 365 days with an interactive GitHub-style yearly heatmap preview and missed-day resilience score."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "MicroHabitGrid: 365 Heatmap",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843861541",
+      "url": "https://apps.apple.com/app/id6843861541",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843861541" target="_blank" rel="noopener">Get MicroHabitGrid for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Productivity · 100% Free &amp; Private in Browser</span>
+      <h1>365-Day Micro-Habit Compounding & Grid Simulator</h1>
+      <p class="lead">See how tiny 5-15 minute daily micro-habits compound over 365 days with an interactive GitHub-style yearly heatmap preview and missed-day resilience score.</p>
+    </section>
+
+<section class="card" id="tool-app" aria-labelledby="habit-heading">
+  <h1 id="habit-heading">365-Day Micro-Habit Compounding &amp; Grid Simulator</h1>
+  <p>See how a small habit adds up over a year. Select any square to add or remove a session.</p>
+  <div class="grid-3">
+    <label>Habit name <input id="mh-name" type="text" value="Read before bed" maxlength="80"></label>
+    <label>Measure sessions in
+      <select id="mh-mode"><option value="minutes">Minutes</option><option value="units">Units</option></select>
+    </label>
+    <label><span id="mh-amount-label">Minutes per session</span>
+      <input id="mh-amount" type="number" min="0.01" max="1000000" step="any" value="15" required>
+    </label>
+    <label>Target days per week
+      <select id="mh-days">
+        <option>1</option><option>2</option><option>3</option><option>4</option>
+        <option selected>5</option><option>6</option><option>7</option>
+      </select>
+    </label>
+    <label>Realistic consistency <output id="mh-percent" for="mh-rate">85%</output>
+      <input id="mh-rate" type="range" min="50" max="100" value="85" style="accent-color:#22c55e">
+    </label>
+    <label>Theme color
+      <select id="mh-theme">
+        <option value="#22c55e">Emerald</option><option value="#6366f1">Indigo</option>
+        <option value="#f59e0b">Amber</option><option value="#f43f5e">Rose</option>
+      </select>
+    </label>
+  </div>
+  <h2 id="mh-title"></h2>
+  <div class="grid-3" aria-live="polite">
+    <div class="metric-box"><div class="metric-label">Completed sessions</div><strong class="metric-val" id="mh-count"></strong></div>
+    <div class="metric-box"><div class="metric-label" id="mh-total-label"></div><strong class="metric-val" id="mh-total"></strong></div>
+    <div class="metric-box"><div class="metric-label" id="mh-equiv-label"></div><strong class="metric-val" id="mh-equiv"></strong></div>
+  </div>
+  <p id="mh-basis"></p>
+  <p>Weeks run left to right, with day 1 at the top. The final column holds day 365. Filled squares count toward your total. Use arrow keys to move and Enter or Space to toggle.</p>
+  <div style="overflow-x:auto;padding:4px">
+    <svg id="mh-grid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 114" role="group" aria-label="Interactive 365-day habit grid" style="display:block;width:100%;min-width:700px"></svg>
+  </div>
+  <p><button class="btn" id="mh-download" type="button">Download PNG grid</button>
+    <button class="btn-ghost" id="mh-reset" type="button">Reset grid to projection</button></p>
+  <p id="mh-status" role="status"></p>
+</section>
+<script>
+(() => {
+  const get = key => document.getElementById('mh-' + key);
+  const grid = get('grid');
+  const cells = [];
+  const active = new Set();
+  const format = new Intl.NumberFormat(undefined, {maximumFractionDigits: 3});
+  const name = () => get('name').value.trim() || 'My habit';
+  const color = () => get('theme').value;
+  let current = 0;
+
+  function render() {
+    const minutes = get('mode').value === 'minutes';
+    const valid = get('amount').validity.valid;
+    const total = active.size * get('amount').valueAsNumber / (minutes ? 60 : 1);
+    get('title').textContent = name();
+    get('amount-label').textContent = minutes ? 'Minutes per session' : 'Units per session';
+    get('count').textContent = active.size;
+    get('total-label').textContent = minutes ? 'Annual hours' : 'Annual units';
+    get('total').textContent = valid ? format.format(total) : '—';
+    get('equiv-label').textContent = minutes ? 'Books equivalent' : 'Projects equivalent';
+    get('equiv').textContent = valid ? format.format(total / (minutes ? 6 : 100)) : '—';
+    get('basis').textContent = valid
+      ? (minutes ? 'Book estimate assumes 6 hours per book.' : 'Project estimate assumes 100 units per project.')
+      : 'Enter a session size between 0.01 and 1,000,000.';
+    get('percent').textContent = get('rate').value + '%';
+    cells.forEach((cell, i) => {
+      cell.setAttribute('fill', active.has(i) ? color() : '#e2e8f0');
+      cell.setAttribute('aria-pressed', String(active.has(i)));
+      cell.firstChild.textContent = 'Day ' + (i + 1) + (active.has(i) ? ' · completed' : ' · empty');
+    });
+  }
+
+  function project() {
+    const target = Number(get('days').value);
+    const planned = [];
+    for (let i = 0; i < 365; i++) {
+      const weekday = i % 7;
+      if (Math.ceil((weekday + 1) * target / 7) > Math.ceil(weekday * target / 7)) planned.push(i);
+    }
+    let seed = 365;
+    for (let i = planned.length - 1; i > 0; i--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const j = Math.floor(seed / 4294967296 * (i + 1));
+      [planned[i], planned[j]] = [planned[j], planned[i]];
+    }
+    active.clear();
+    planned.slice(0, Math.round(planned.length * Number(get('rate').value) / 100)).forEach(i => active.add(i));
+    get('status').textContent = 'Projection uses ' + planned.length + ' scheduled days.';
+    render();
+  }
+
+  function focusDay(i) {
+    cells[current].setAttribute('tabindex', '-1');
+    current = i;
+    cells[i].setAttribute('tabindex', '0');
+    cells[i].focus();
+  }
+
+  for (let i = 0; i < 365; i++) {
+    const cell = document.createElementNS(grid.namespaceURI, 'rect');
+    const attributes = {
+      x: 3 + Math.floor(i / 7) * 16, y: 3 + (i % 7) * 16,
+      width: 13, height: 13, rx: 3, role: 'button',
+      tabindex: i === 0 ? 0 : -1, 'aria-label': 'Day ' + (i + 1)
+    };
+    Object.entries(attributes).forEach(([k,v]) => cell.setAttribute(k,v));
+    cell.style.cursor = 'pointer';
+    cell.appendChild(document.createElementNS(grid.namespaceURI, 'title'));
+    cell.addEventListener('click', () => {
+      focusDay(i);
+      if (active.has(i)) active.delete(i); else active.add(i);
+      get('status').textContent = 'Day ' + (i + 1) + (active.has(i) ? ' added.' : ' removed.');
+      render();
+    });
+    cell.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cell.dispatchEvent(new MouseEvent('click'));
+        return;
+      }
+      const offsets = {ArrowLeft:-7, ArrowRight:7, ArrowUp:-1, ArrowDown:1};
+      if (Object.hasOwn(offsets, e.key)) {
+        e.preventDefault();
+        focusDay(Math.max(0, Math.min(364, i + offsets[e.key])));
+      }
+    });
+    cells.push(cell);
+    grid.appendChild(cell);
+  }
+  ['name','amount','mode','theme'].forEach(key => get(key).addEventListener('input', render));
+  get('days').addEventListener('change', project);
+  get('rate').addEventListener('input', project);
+  get('reset').addEventListener('click', project);
+  get('download').addEventListener('click', () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1760;
+    canvas.height = 440;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(2,2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0,0,880,220);
+    ctx.fillStyle = '#17251c';
+    ctx.font = 'bold 22px sans-serif';
+    ctx.fillText(name(),16,33,848);
+    ctx.font = '15px sans-serif';
+    ctx.fillText(active.size + ' sessions in 365 days · ' + get('total-label').textContent + ': ' + get('total').textContent,16,59);
+    cells.forEach((cell,i) => {
+      ctx.fillStyle = cell.getAttribute('fill');
+      ctx.fillRect(16 + Math.floor(i/7)*16, 79 + (i%7)*16, 13, 13);
+    });
+    ctx.fillStyle = '#334155';
+    ctx.fillText('Week 1',16,209);
+    ctx.textAlign = 'right';
+    ctx.fillText('Day 365',861,209);
+    const link = document.createElement('a');
+    link.href = canvas.toDataURL('image/png');
+    link.download = '365-day-habit-grid.png';
+    link.click();
+  });
+  project();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How does the simulator calculate annual habit hours?</summary><p>Your weekly target sets the scheduled days. The simulator multiplies that count by your consistency percentage and rounds to a whole session. Annual hours equal completed sessions times minutes per session, divided by 60. In units mode, each completed session adds the number of units you entered.</p></details>
+  <details><summary>Why does a 52-week habit heatmap have one extra square?</summary><p>Fifty-two weeks contain 364 days. The extra square starts week 53 and brings the grid to 365. You can toggle any day to see how an extra or missed session changes your annual total. Changing the weekly target or consistency rebuilds the projection and replaces manual edits.</p></details>
+  <details><summary>Can I save my habit grid or track my habit offline on iPhone?</summary><p>Download PNG grid saves a snapshot in your chosen color. For ongoing offline habit tracking on iPhone, use the companion app <a href="https://apps.apple.com/app/id6843861541">MicroHabitGrid: 365 Heatmap</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>MicroHabitGrid: 365 Heatmap</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843861541" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../weekly-home-cleaning-schedule-generator/"><strong>Custom Weekly Home Cleaning Rota Generator</strong><span>Home & Lifestyle · Powered by ChoreWheel</span></a>
+      <a class="tool-link" href="../guided-kegel-exercise-timer/"><strong>Discreet Visual Kegel Hold & Relax Timer</strong><span>Health & Wellness · Powered by KegelPulse</span></a>
+      <a class="tool-link" href="../jet-lag-calculator/"><strong>Jet Lag & Flight Sleep Schedule Calculator</strong><span>Travel & Sleep · Powered by JetLagShift</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843861541" target="_blank" rel="noopener">MicroHabitGrid on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

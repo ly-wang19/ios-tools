@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Weekly Home Cleaning Schedule & Room Rotation Generator | ChoreWheel</title>
+  <meta name="description" content="Generate a stress-free 15-minute/day room-by-room cleaning schedule customized to your bedrooms, bathrooms, pets, and household members.">
+  <meta name="keywords" content="weekly cleaning schedule generator,room cleaning rota,daily chore chart maker,home tidy planner">
+  <meta name="apple-itunes-app" content="app-id=6843861329">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/weekly-home-cleaning-schedule-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Weekly Home Cleaning Schedule & Room Rotation Generator">
+  <meta property="og:description" content="Generate a stress-free 15-minute/day room-by-room cleaning schedule customized to your bedrooms, bathrooms, pets, and household members.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/weekly-home-cleaning-schedule-generator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Weekly Home Cleaning Schedule & Room Rotation Generator">
+  <meta name="twitter:description" content="Generate a stress-free 15-minute/day room-by-room cleaning schedule customized to your bedrooms, bathrooms, pets, and household members.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #14b8a6; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Custom Weekly Home Cleaning Rota Generator",
+      "url": "https://ly-wang19.github.io/ios-tools/weekly-home-cleaning-schedule-generator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Generate a stress-free 15-minute/day room-by-room cleaning schedule customized to your bedrooms, bathrooms, pets, and household members."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ChoreWheel: Home Clean Pace",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843861329",
+      "url": "https://apps.apple.com/app/id6843861329",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843861329" target="_blank" rel="noopener">Get ChoreWheel for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Home & Lifestyle · 100% Free &amp; Private in Browser</span>
+      <h1>Custom Weekly Home Cleaning Rota Generator</h1>
+      <p class="lead">Generate a stress-free 15-minute/day room-by-room cleaning schedule customized to your bedrooms, bathrooms, pets, and household members.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <style>
+    #tool-app { --accent: #14b8a6; accent-color: var(--accent); }
+    #tool-app h2, #tool-app h3, #tool-app h4 { margin-bottom: .4rem; }
+    #tool-app .rota-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+    #tool-app .rota-fields label { display: grid; align-content: start; gap: .35rem; }
+    #tool-app .rota-fields input:not([type="checkbox"]), #tool-app select { box-sizing: border-box; width: 100%; }
+    #tool-app input[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin: .15rem 0 0; flex: none; }
+    #tool-app .rota-fields .rota-toggle, #tool-app .rota-task { display: flex; align-items: flex-start; gap: .65rem; cursor: pointer; }
+    #tool-app .rota-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    #tool-app .rota-primary { background: var(--accent); color: #062d29; }
+    #tool-app .rota-week { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .85rem; }
+    #tool-app .rota-day { border-top: 3px solid var(--accent); padding: .75rem; background: rgba(20,184,166,.055); }
+    #tool-app .rota-day h4 { margin-top: 0; }
+    #tool-app .rota-task { margin: .7rem 0; overflow-wrap: anywhere; }
+    #tool-app .rota-task small { display: block; margin-top: .15rem; }
+    #tool-app .rota-task input:checked + span strong { text-decoration: line-through; }
+    #tool-app #rota-copy-text { width: 100%; box-sizing: border-box; }
+    @media print {
+      body:has(#tool-app) * { visibility: hidden; }
+      body:has(#tool-app) :is(#tool-app, #tool-app *) { visibility: visible; }
+      body:has(#tool-app) *:not(:has(#tool-app)):not(#tool-app):not(#tool-app *) { display: none !important; }
+      #tool-app .rota-controls, #tool-app .rota-actions, #tool-app #rota-status, #tool-app #rota-copy-text { display: none !important; }
+      #tool-app .rota-week { display: block; }
+      #tool-app .rota-day { break-inside: avoid; margin-bottom: .5rem; }
+      #tool-app { border: 0; box-shadow: none; }
+    }
+  </style>
+  <h2>Custom Weekly Home Cleaning Rota Generator</h2>
+  <div class="rota-controls">
+    <p>Choose how much time your household can spend each day. Your checklist updates as you edit.</p>
+    <div class="rota-fields">
+      <label>Home size
+        <select id="rota-size">
+          <option value="0">Studio</option>
+          <option value="1" selected>1–2 BR</option>
+          <option value="2">3+ BR</option>
+        </select>
+      </label>
+      <label>Bathrooms
+        <input id="rota-baths" type="number" min="1" max="99" step="1" value="2" required>
+      </label>
+      <label>Daily time budget
+        <select id="rota-budget">
+          <option value="10">10 minutes</option>
+          <option value="15" selected>15 minutes</option>
+          <option value="30">30 minutes</option>
+        </select>
+      </label>
+      <label>Household members (comma-separated)
+        <input id="rota-members" type="text" value="Alex, Sam" placeholder="Alex, Sam">
+      </label>
+      <label class="rota-toggle"><input id="rota-pets" type="checkbox" checked> Include pet chores</label>
+    </div>
+  </div>
+  <h3 id="rota-title">Weekly checklist</h3>
+  <p id="rota-summary"></p>
+  <div class="rota-actions">
+    <button class="btn rota-primary" type="button" id="rota-next">Start next week's rotation</button>
+    <button class="btn-ghost" type="button" id="rota-copy">Copy checklist</button>
+    <button class="btn-ghost" type="button" id="rota-print">Print checklist</button>
+  </div>
+  <p id="rota-status" role="status"></p>
+  <textarea id="rota-copy-text" rows="8" readonly hidden aria-label="Checklist text to copy"></textarea>
+  <div class="rota-week" id="rota-week" aria-labelledby="rota-title"></div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const get = key => root.querySelector('#rota-' + key);
+  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const week = get('week');
+  let rotation = 0;
+  let plan = [];
+  const finished = new Set();
+
+  function buildPlan() {
+    const size = Number(get('size').value);
+    const baths = get('baths').valueAsNumber;
+    const budget = Number(get('budget').value);
+    const pets = get('pets').checked;
+    const names = get('members').value.split(',').map(name => name.trim()).filter(Boolean);
+    if (!names.length) names.push('You');
+    const rooms = ['Sleeping area', 'Bedroom', 'Bedroom zone ' + (rotation % 3 + 1)];
+    const room = rooms[size];
+    const bath = index => baths === 1 ? 'Bathroom' : 'Bathroom ' + ((rotation * 2 + index) % baths + 1);
+    const floor = ['Sweep the main walkway', 'Vacuum a high-traffic room', 'Vacuum one floor zone'][size];
+    const base = [
+      [['Kitchen', 'Wipe counters and sink'], ['Entryway', 'Sweep the doorway']],
+      [[bath(0), 'Clean the basin and taps'], [bath(0), 'Clean the toilet']],
+      [[room, 'Change pillowcases and straighten bedding'], [room, 'Dust bedside surfaces']],
+      [['Living area', 'Dust tables and shelves'], ['Living area', floor]],
+      [[bath(1), 'Clean the toilet and basin'], [bath(1), 'Wipe the shower fittings']],
+      [['Kitchen', 'Wipe the stovetop'], ['Kitchen', 'Sweep around the prep area']],
+      [[room, floor], ['Laundry area', 'Fold and put away one basket']]
+    ];
+    if (pets) {
+      base[0][1] = ['Pet feeding area', 'Wash bowls and wipe the feeding mat'];
+      base[3][1] = ['Living area', 'Vacuum pet hair from a favorite spot'];
+      base[6][1] = ['Pet sleeping area', 'Shake out bedding and sweep nearby'];
+    }
+    const extras = [
+      ['Kitchen', 'Wipe cabinet handles'], [bath(0), 'Polish the mirror'],
+      [room, 'Clear clothes from one surface'], ['Living area', 'Vacuum under cushions'],
+      [bath(1), 'Mop the floor'], ['Kitchen', 'Wipe one refrigerator shelf'],
+      ['Entryway', 'Tidy shoes and wipe the threshold']
+    ];
+    const longer = [
+      ['Kitchen', 'Mop the kitchen floor'], [bath(0), 'Scrub one section of tile'],
+      [room, 'Change sheets on one bed'], ['Living area', 'Vacuum the rug and edges'],
+      [bath(1), 'Scrub the shower tray or tub'], ['Kitchen', 'Clean the microwave interior'],
+      ['Laundry area', 'Sort laundry and wipe machine surfaces']
+    ];
+    let index = rotation;
+    return base.map((items, day) => {
+      const blocks = items.map(([area, action]) => ({area, action, minutes: 5}));
+      if (budget >= 15) {
+        const [area, action] = extras[day];
+        blocks.push({area, action, minutes: 5});
+      }
+      if (budget === 30) {
+        const [area, action] = longer[day];
+        blocks.push({area, action, minutes: 15});
+      }
+      return blocks.map(task => ({
+        ...task, member: names[index++ % names.length],
+        key: JSON.stringify([day, task.area, task.action])
+      }));
+    });
+  }
+
+  function updateSummary() {
+    const tasks = plan.flat();
+    const minutes = tasks.reduce((sum, task) => sum + task.minutes, 0);
+    get('summary').textContent = minutes + ' estimated minutes this week · ' +
+      tasks.filter(task => finished.has(task.key)).length + ' of ' + tasks.length + ' chores complete';
+  }
+
+  function render() {
+    get('copy-text').hidden = true;
+    const valid = get('baths').validity.valid;
+    for (const key of ['next', 'copy', 'print']) get(key).disabled = !valid;
+    get('title').textContent = 'Week ' + (rotation + 1) + ' checklist';
+    week.replaceChildren();
+    get('status').textContent = valid ? '' : 'Enter a whole number from 1 to 99 for bathrooms.';
+    if (!valid) {
+      plan = [];
+      get('summary').textContent = '';
+      return;
+    }
+    plan = buildPlan();
+    plan.forEach((tasks, day) => {
+      const card = document.createElement('article');
+      card.className = 'rota-day';
+      const heading = document.createElement('h4');
+      const minutes = tasks.reduce((sum, task) => sum + task.minutes, 0);
+      heading.textContent = days[day] + ' · ' + minutes + ' min';
+      card.append(heading);
+      for (const task of tasks) {
+        const label = document.createElement('label');
+        label.className = 'rota-task';
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        check.checked = finished.has(task.key);
+        check.addEventListener('change', () => {
+          if (check.checked) finished.add(task.key);
+          else finished.delete(task.key);
+          get('copy-text').hidden = true;
+          get('status').textContent = '';
+          updateSummary();
+        });
+        const caption = document.createElement('span');
+        const action = document.createElement('strong');
+        action.textContent = task.action;
+        const detail = document.createElement('small');
+        detail.textContent = [task.area, task.member, task.minutes + ' min'].join(' · ');
+        caption.append(action, detail);
+        label.append(check, caption);
+        card.append(label);
+      }
+      week.append(card);
+    });
+    updateSummary();
+  }
+
+  root.querySelector('.rota-fields').addEventListener('input', render);
+  get('next').addEventListener('click', () => {
+    rotation++;
+    finished.clear();
+    render();
+    get('status').textContent = 'Week ' + (rotation + 1) + ' is ready.';
+  });
+  get('print').addEventListener('click', () => window.print());
+  get('copy').addEventListener('click', async () => {
+    const lines = [get('title').textContent, get('summary').textContent];
+    plan.forEach((tasks, day) => {
+      lines.push('', days[day] + ' · ' + tasks.reduce((sum, t) => sum + t.minutes, 0) + ' min');
+      tasks.forEach(t => lines.push((finished.has(t.key) ? '[x] ' : '[ ] ') +
+        t.area + ' — ' + t.action + ' · ' + t.member + ' · ' + t.minutes + ' min'));
+    });
+    const checklist = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(checklist);
+      get('status').textContent = 'Checklist copied.';
+    } catch {
+      const box = get('copy-text');
+      box.value = checklist;
+      box.hidden = false;
+      box.focus();
+      box.select();
+      get('status').textContent = 'Checklist selected. Use your device’s Copy command.';
+    }
+  });
+  render();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How much cleaning fits in a 10-minute daily rota?</summary><p>Each day has two estimated five-minute chores. The budget covers the whole household. For a larger room, spend the assigned time on one high-traffic area and pick up another area next time.</p></details>
+  <details><summary>How do household members rotate weekly cleaning duties?</summary><p>Enter names in the order you want them to take turns. The rota assigns each successive chore to the next person. Choose “Start next week's rotation” to move the starting person forward and begin with empty checkboxes.</p></details>
+  <details><summary>Can I keep my cleaning checklist or use it offline on iPhone?</summary><p>Copy or print your checklist before closing this page to keep the assignments and completion marks. For an offline cleaning routine on iPhone, try the companion app <a href="https://apps.apple.com/app/id6843861329">ChoreWheel: Home Clean Pace</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>ChoreWheel: Home Clean Pace</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843861329" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../visual-time-blocking-planner/"><strong>Visual Time-Blocking Daily Schedule Builder</strong><span>Productivity · Powered by RibbonDay</span></a>
+      <a class="tool-link" href="../caffeine-half-life-bedtime-calculator/"><strong>Caffeine Half-Life & Bedtime Cutoff Calculator</strong><span>Sleep & Energy · Powered by CaffDecay</span></a>
+      <a class="tool-link" href="../passport-photo-size-checker/"><strong>Passport & Visa Photo Biometric Size Checker</strong><span>Photo & ID · Powered by PassBooth</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843861329" target="_blank" rel="noopener">ChoreWheel on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

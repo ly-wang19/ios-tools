@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Animated Box Breathing (4-4-4-4), 4-7-8 & Physiological Sigh Pacer | BreathTide</title>
+  <meta name="description" content="Lower stress in 90 seconds with a smooth visual breathing guide for Box Breathing (4-4-4-4), 4-7-8 Sleep Breath, Coherent 5.5s, and Double-Inhale Physiological Sigh.">
+  <meta name="keywords" content="box breathing timer online,4 7 8 breathing pacer,physiological sigh guide,calm anxiety breathing tool">
+  <meta name="apple-itunes-app" content="app-id=6843860128">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/box-breathing-478-pacer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Animated Box Breathing (4-4-4-4), 4-7-8 & Physiological Sigh Pacer">
+  <meta property="og:description" content="Lower stress in 90 seconds with a smooth visual breathing guide for Box Breathing (4-4-4-4), 4-7-8 Sleep Breath, Coherent 5.5s, and Double-Inhale Physiological Sigh.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/box-breathing-478-pacer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Animated Box Breathing (4-4-4-4), 4-7-8 & Physiological Sigh Pacer">
+  <meta name="twitter:description" content="Lower stress in 90 seconds with a smooth visual breathing guide for Box Breathing (4-4-4-4), 4-7-8 Sleep Breath, Coherent 5.5s, and Double-Inhale Physiological Sigh.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #38bdf8; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Live Box Breathing & 4-7-8 Calm Pacer",
+      "url": "https://ly-wang19.github.io/ios-tools/box-breathing-478-pacer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Lower stress in 90 seconds with a smooth visual breathing guide for Box Breathing (4-4-4-4), 4-7-8 Sleep Breath, Coherent 5.5s, and Double-Inhale Physiological Sigh."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "BreathTide: Box & Sigh Breath",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843860128",
+      "url": "https://apps.apple.com/app/id6843860128",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843860128" target="_blank" rel="noopener">Get BreathTide for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Calm & Focus · 100% Free &amp; Private in Browser</span>
+      <h1>Live Box Breathing & 4-7-8 Calm Pacer</h1>
+      <p class="lead">Lower stress in 90 seconds with a smooth visual breathing guide for Box Breathing (4-4-4-4), 4-7-8 Sleep Breath, Coherent 5.5s, and Double-Inhale Physiological Sigh.</p>
+    </section>
+
+<section class="card" id="tool-app" aria-labelledby="bt-title" style="--bt-accent:#38bdf8">
+  <h1 id="bt-title">Live Box Breathing &amp; 4-7-8 Calm Pacer</h1>
+  <p>Follow the orb as it grows on each inhale, rests during holds, and shrinks on each exhale. Breathe gently at a pace that feels comfortable.</p>
+
+  <div class="grid-2">
+    <label>Breathing technique
+      <select id="bt-technique">
+        <option value="box" selected>Box 4-4-4-4 · Focus</option>
+        <option value="sleep">4-7-8 · Deep Sleep</option>
+        <option value="coherent">Coherent 5.5-5.5 · HRV</option>
+        <option value="sigh">Physiological Sigh · Double Inhale + Long Exhale</option>
+      </select>
+    </label>
+    <label>Session duration
+      <select id="bt-duration">
+        <option value="60" selected>1 minute</option>
+        <option value="180">3 minutes</option>
+        <option value="300">5 minutes</option>
+      </select>
+    </label>
+  </div>
+
+  <p id="bt-pattern">Inhale 4s · Hold 4s · Exhale 4s · Hold 4s</p>
+  <div style="position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;height:clamp(230px,42vw,320px);border-radius:18px;background:radial-gradient(ellipse at center,#10334a,#071522 75%);color:#f0f9ff">
+    <div id="bt-orb" aria-hidden="true" style="position:absolute;width:min(62%,235px);aspect-ratio:1;border-radius:50%;transform:scale(.60);background:radial-gradient(circle at 36% 26%,#b9edff 0%,#38bdf8 23%,#1678ae 57%,#10324f 90%);box-shadow:0 0 30px #38bdf85e,inset 0 0 20px #b3edff55;will-change:transform"></div>
+    <div style="position:relative;text-align:center;padding:.55em 1em;border-radius:1em;background:#071522de">
+      <strong id="bt-phase" style="display:block;font-size:1.55rem">Ready to inhale</strong>
+      <span id="bt-phase-time" style="font-variant-numeric:tabular-nums">4.0 s</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin:1rem 0">
+    <div class="metric-box"><div class="metric-label">Session remaining</div><div class="metric-val" id="bt-clock">1:00</div></div>
+    <div class="metric-box"><div class="metric-label">Completed cycles</div><div class="metric-val" id="bt-cycles">0</div></div>
+  </div>
+
+  <label style="display:flex;align-items:center;gap:.5rem">
+    <input id="bt-sound" type="checkbox" style="width:auto;accent-color:var(--bt-accent)"> Soft harmonic cue at phase changes
+  </label>
+  <small id="bt-audio-note" role="status"></small>
+  <div style="display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem">
+    <button class="btn" type="button" id="bt-toggle" style="background:var(--bt-accent);color:#062235">Start session</button>
+    <button class="btn-ghost" type="button" id="bt-reset">Reset</button>
+  </div>
+  <span id="bt-announcement" role="status" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const get = id => root.querySelector('#bt-' + id);
+  const technique = get('technique'), duration = get('duration'), sound = get('sound');
+  const toggle = get('toggle'), orb = get('orb'), phase = get('phase');
+  const phaseTime = get('phase-time'), clock = get('clock'), cycles = get('cycles');
+  const announcement = get('announcement'), audioNote = get('audio-note');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const low = 0.60, high = 1;
+  const plans = {
+    box: [['Inhale', 4, low, high], ['Hold', 4, high, high], ['Exhale', 4, high, low], ['Hold', 4, low, low]],
+    sleep: [['Inhale', 4, low, high], ['Hold', 7, high, high], ['Exhale', 8, high, low]],
+    coherent: [['Inhale', 5.5, low, high], ['Exhale', 5.5, high, low]],
+    sigh: [['Inhale', 2, low, 0.87], ['Inhale again', 1, 0.87, high], ['Long exhale', 6, high, low]]
+  };
+  let state = 'ready', elapsed = 0, started = 0, frame = 0, lastPhase = '';
+  let context = null, volume = null;
+
+  function enableAudio() {
+    if (!sound.checked) return;
+    function unavailable() {
+      sound.checked = false;
+      audioNote.textContent = 'Audio is unavailable. You can still follow the visual pacer.';
+    }
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!context) {
+        context = new Audio();
+        volume = context.createGain();
+        volume.connect(context.destination);
+      }
+      volume.gain.value = 1;
+      if (context.state !== 'running') context.resume().catch(unavailable);
+      audioNote.textContent = '';
+    } catch {
+      unavailable();
+    }
+  }
+
+  function chime(hz) {
+    if (!sound.checked || !volume || context.state === 'closed') return;
+    const now = context.currentTime;
+    [1, 2].forEach((multiple, index) => {
+      const tone = context.createOscillator(), envelope = context.createGain();
+      tone.frequency.value = hz * multiple;
+      envelope.gain.setValueAtTime(0.0001, now);
+      envelope.gain.exponentialRampToValueAtTime(index ? 0.012 : 0.055, now + 0.035);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+      tone.connect(envelope);
+      envelope.connect(volume);
+      tone.onended = () => { tone.disconnect(); envelope.disconnect(); };
+      tone.start(now);
+      tone.stop(now + 0.5);
+    });
+  }
+
+  function render(t) {
+    const plan = plans[technique.value];
+    const limit = Number(duration.value);
+    t = Math.min(t, limit);
+    const period = plan.reduce((sum, step) => sum + step[1], 0);
+    const count = Math.floor(t / period);
+    const remaining = Math.ceil(limit - t);
+    clock.textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
+    cycles.textContent = String(count);
+
+    if (t >= limit) {
+      state = 'done';
+      phase.textContent = 'Session complete';
+      phaseTime.textContent = 'Breathe naturally';
+      orb.style.transform = 'scale(' + low + ')';
+      toggle.textContent = 'Start again';
+      technique.disabled = duration.disabled = false;
+      announcement.textContent = 'Session complete. ' + count + ' full cycles.';
+      chime(523.25);
+      return;
+    }
+
+    let offset = t % period, i = 0;
+    while (i < plan.length - 1 && offset >= plan[i][1]) {
+      offset -= plan[i][1];
+      i++;
+    }
+    const [name, seconds, from, to] = plan[i];
+    const eased = (1 - Math.cos(Math.PI * offset / seconds)) / 2;
+    orb.style.transform = 'scale(' + (motion.matches ? 0.8 : from + (to - from) * eased) + ')';
+    phase.textContent = state === 'ready' ? 'Ready to inhale' : state === 'paused' ? 'Paused' : name;
+    const left = Math.ceil(Math.min(seconds - offset, limit - t) * 10) / 10;
+    phaseTime.textContent = (state === 'paused' ? name + ' · ' : '') + left.toFixed(1) + ' s';
+    const key = count + '-' + i;
+    if (state === 'running' && key !== lastPhase) {
+      lastPhase = key;
+      announcement.textContent = name + ', ' + left + ' seconds.';
+      chime(to > from ? 440 : to < from ? 293.66 : 349.23);
+    }
+  }
+
+  function tick() {
+    render(elapsed + (performance.now() - started) / 1000);
+    if (state === 'running') frame = requestAnimationFrame(tick);
+  }
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    if (volume) volume.gain.value = 0;
+    state = 'ready';
+    elapsed = 0;
+    lastPhase = '';
+    technique.disabled = duration.disabled = false;
+    toggle.textContent = 'Start session';
+    get('pattern').textContent = plans[technique.value].map(([name, seconds]) => name + ' ' + seconds + 's').join(' · ');
+    announcement.textContent = 'Ready to start.';
+    render(0);
+  }
+
+  toggle.addEventListener('click', () => {
+    if (state === 'running') {
+      cancelAnimationFrame(frame);
+      elapsed += (performance.now() - started) / 1000;
+      state = 'paused';
+      if (volume) volume.gain.value = 0;
+      toggle.textContent = 'Resume';
+      announcement.textContent = 'Session paused.';
+      render(elapsed);
+      return;
+    }
+    if (state === 'done') reset();
+    enableAudio();
+    state = 'running';
+    started = performance.now();
+    lastPhase = '';
+    technique.disabled = duration.disabled = true;
+    toggle.textContent = 'Pause';
+    tick();
+  });
+  sound.addEventListener('change', () => {
+    if (sound.checked) {
+      enableAudio();
+      chime(440);
+    } else if (volume) {
+      volume.gain.value = 0;
+    }
+  });
+  technique.addEventListener('change', reset);
+  duration.addEventListener('change', reset);
+  get('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How do box breathing and 4-7-8 breathing differ?</summary><p>Box breathing uses four equal beats. Inhale for four seconds, hold for four, exhale for four, then hold for four. In 4-7-8 breathing, inhale for four seconds, hold for seven, and exhale for eight. The next inhale follows immediately.</p></details>
+  <details><summary>How do I follow coherent breathing or a physiological sigh?</summary><p>For coherent breathing, follow a smooth 5.5-second inhale and a 5.5-second exhale. For the physiological sigh, inhale gently for two seconds, take a smaller one-second top-up breath, then exhale for six seconds. Pause and breathe normally whenever you need to.</p></details>
+  <details><summary>Can I use a breathing pacer offline on iPhone?</summary><p><a href="https://apps.apple.com/app/id6843860128">BreathTide: Box &amp; Sigh Breath</a> takes guided breathing offline on iPhone. Once the companion app is installed, you can start a breathing session without opening this page or connecting to the internet.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>BreathTide: Box & Sigh Breath</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843860128" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../billable-hours-tenth-increment-calculator/"><strong>0.1-Hour Legal & Consultant Billable Time Calculator</strong><span>Career & Business · Powered by BillableClock</span></a>
+      <a class="tool-link" href="../online-signature-generator/"><strong>Draw & Download Transparent Signature PNG</strong><span>PDF & Docs · Powered by InkSignPDF</span></a>
+      <a class="tool-link" href="../private-period-cycle-calculator/"><strong>100% Private Period & Cycle Phase Calculator</strong><span>Health & Wellness · Powered by CycleBloom</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843860128" target="_blank" rel="noopener">BreathTide on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

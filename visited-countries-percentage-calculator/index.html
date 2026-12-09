@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visited Countries Percentage & World Travel Stats Calculator | StampMap</title>
+  <meta name="description" content="Check off countries you have visited across all 6 continents to calculate your exact world travel percentage, continent completion bars, and shareable travel badge.">
+  <meta name="keywords" content="visited countries percentage calculator,how much of the world have i seen,country checklist tracker,travel stats">
+  <meta name="apple-itunes-app" content="app-id=6843861656">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/visited-countries-percentage-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Visited Countries Percentage & World Travel Stats Calculator">
+  <meta property="og:description" content="Check off countries you have visited across all 6 continents to calculate your exact world travel percentage, continent completion bars, and shareable travel badge.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/visited-countries-percentage-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Visited Countries Percentage & World Travel Stats Calculator">
+  <meta name="twitter:description" content="Check off countries you have visited across all 6 continents to calculate your exact world travel percentage, continent completion bars, and shareable travel badge.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #0ea5e9; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Visited Countries % & Continent Travel Tracker",
+      "url": "https://ly-wang19.github.io/ios-tools/visited-countries-percentage-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Check off countries you have visited across all 6 continents to calculate your exact world travel percentage, continent completion bars, and shareable travel badge."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "StampMap: Visited World Pass",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843861656",
+      "url": "https://apps.apple.com/app/id6843861656",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843861656" target="_blank" rel="noopener">Get StampMap for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Travel & Culture · 100% Free &amp; Private in Browser</span>
+      <h1>Visited Countries % & Continent Travel Tracker</h1>
+      <p class="lead">Check off countries you have visited across all 6 continents to calculate your exact world travel percentage, continent completion bars, and shareable travel badge.</p>
+    </section>
+
+<section class="card" id="tool-app" style="--accent:#0ea5e9;accent-color:var(--accent)">
+  <header>
+    <h2>Visited Countries % &amp; Continent Travel Tracker</h2>
+    <p>Tick the countries you’ve visited to see how much of the world you’ve explored. Eight sample visits are selected to get you started.</p>
+  </header>
+
+  <div class="grid-3" aria-live="polite" aria-atomic="true">
+    <div class="metric-box"><div class="metric-label">Total countries visited</div><strong class="metric-val" data-stat="total">8</strong></div>
+    <div class="metric-box"><div class="metric-label">World visited</div><strong class="metric-val" data-stat="percent">4.1%</strong></div>
+    <div class="metric-box"><div class="metric-label">Continents visited</div><strong class="metric-val" data-stat="continents">4/6</strong></div>
+  </div>
+  <p>Traveler rank <strong data-stat="rank" style="display:inline-block;padding:.2em .7em;border-radius:2em;background:#e0f2fe;color:#075985">Explorer</strong></p>
+
+  <h3>Your countries</h3>
+  <label for="travel-country-search">Search by country or continent</label>
+  <input id="travel-country-search" type="search" placeholder="Try Japan, Africa, or Côte d’Ivoire" autocomplete="off">
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0">
+    <button class="btn" type="button" data-action="popular">Select popular worldwide</button>
+    <button class="btn-ghost" type="button" data-action="clear">Clear all visits</button>
+  </div>
+  <p>Popular presets add countries to your selection. Open a continent to edit individual visits.</p>
+  <p data-match-count role="status"></p>
+  <div data-country-groups></div>
+
+  <h3>Continent progress</h3>
+  <div class="grid-2" data-progress></div>
+
+  <h3>Your travel passport card</h3>
+  <canvas width="960" height="780" style="display:block;width:100%;max-width:40rem;height:auto;border-radius:1rem" role="img" aria-label="Travel passport statistics"></canvas>
+  <p><button class="btn" type="button" data-action="download">Download passport card PNG</button></p>
+</section>
+<script>
+(() => {
+  'use strict';
+
+  const app = document.getElementById('tool-app');
+  const regions = {
+    Europe: 'Albania|Andorra|Austria|Belarus|Belgium|Bosnia and Herzegovina|Bulgaria|Croatia|Czechia|Denmark|Estonia|Finland|France|Germany|Greece|Hungary|Iceland|Ireland|Italy|Latvia|Liechtenstein|Lithuania|Luxembourg|Malta|Moldova|Monaco|Montenegro|Netherlands|North Macedonia|Norway|Poland|Portugal|Romania|Russia|San Marino|Serbia|Slovakia|Slovenia|Spain|Sweden|Switzerland|Ukraine|United Kingdom|Vatican City',
+    Asia: 'Afghanistan|Armenia|Azerbaijan|Bahrain|Bangladesh|Bhutan|Brunei|Cambodia|China|Cyprus|Georgia|India|Indonesia|Iran|Iraq|Israel|Japan|Jordan|Kazakhstan|Kuwait|Kyrgyzstan|Laos|Lebanon|Malaysia|Maldives|Mongolia|Myanmar|Nepal|North Korea|Oman|Pakistan|Palestine|Philippines|Qatar|Saudi Arabia|Singapore|South Korea|Sri Lanka|Syria|Tajikistan|Thailand|Timor-Leste|Türkiye|Turkmenistan|United Arab Emirates|Uzbekistan|Vietnam|Yemen',
+    'North America': 'Antigua and Barbuda|Bahamas|Barbados|Belize|Canada|Costa Rica|Cuba|Dominica|Dominican Republic|El Salvador|Grenada|Guatemala|Haiti|Honduras|Jamaica|Mexico|Nicaragua|Panama|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Trinidad and Tobago|United States',
+    'South America': 'Argentina|Bolivia|Brazil|Chile|Colombia|Ecuador|Guyana|Paraguay|Peru|Suriname|Uruguay|Venezuela',
+    Africa: 'Algeria|Angola|Benin|Botswana|Burkina Faso|Burundi|Cabo Verde|Cameroon|Central African Republic|Chad|Comoros|Democratic Republic of the Congo|Republic of the Congo|Côte d’Ivoire|Djibouti|Egypt|Equatorial Guinea|Eritrea|Eswatini|Ethiopia|Gabon|Gambia|Ghana|Guinea|Guinea-Bissau|Kenya|Lesotho|Liberia|Libya|Madagascar|Malawi|Mali|Mauritania|Mauritius|Morocco|Mozambique|Namibia|Niger|Nigeria|Rwanda|São Tomé and Príncipe|Senegal|Seychelles|Sierra Leone|Somalia|South Africa|South Sudan|Sudan|Tanzania|Togo|Tunisia|Uganda|Zambia|Zimbabwe',
+    Oceania: 'Australia|Fiji|Kiribati|Marshall Islands|Micronesia|Nauru|New Zealand|Palau|Papua New Guinea|Samoa|Solomon Islands|Tonga|Tuvalu|Vanuatu'
+  };
+  const popular = {
+    Europe: ['France', 'Italy', 'Spain'],
+    Asia: ['Japan', 'Thailand', 'Singapore'],
+    'North America': ['United States', 'Mexico', 'Canada'],
+    'South America': ['Brazil', 'Argentina', 'Peru'],
+    Africa: ['Morocco', 'Egypt', 'South Africa'],
+    Oceania: ['Australia', 'New Zealand', 'Fiji']
+  };
+  const aliases = {
+    'United States': 'USA US United States of America',
+    'United Kingdom': 'UK Britain Great Britain',
+    'United Arab Emirates': 'UAE',
+    'Côte d’Ivoire': 'Ivory Coast',
+    'Türkiye': 'Turkey',
+    'Czechia': 'Czech Republic',
+    'Vatican City': 'Holy See',
+    'Palestine': 'State of Palestine',
+    'Democratic Republic of the Congo': 'DRC DR Congo Congo Kinshasa',
+    'Republic of the Congo': 'Congo Brazzaville',
+    'Cabo Verde': 'Cape Verde',
+    'Eswatini': 'Swaziland',
+    'Myanmar': 'Burma',
+    'Timor-Leste': 'East Timor',
+    'Micronesia': 'Federated States of Micronesia'
+  };
+
+  const visited = new Set(['France', 'Italy', 'Spain', 'Japan', 'Thailand', 'Canada', 'Mexico', 'Australia']);
+  const search = app.querySelector('input[type="search"]');
+  const canvas = app.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const groups = [];
+  const get = selector => app.querySelector(selector);
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const percent = (count, total) => (100 * count / total).toLocaleString('en-US', {maximumFractionDigits: 1}) + '%';
+
+  function element(tag, text) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  for (const [region, list] of Object.entries(regions)) {
+    const countries = list.split('|').sort((a, b) => a.localeCompare(b, 'en'));
+    const details = element('details');
+    details.style.cssText = 'border-top:1px solid #cbd5e1;padding:.75rem 0';
+    const summary = element('summary');
+    summary.style.cursor = 'pointer';
+    details.append(summary);
+    const preset = element('button', 'Select popular in ' + region);
+    preset.type = 'button';
+    preset.className = 'btn-ghost';
+    preset.style.margin = '.75rem 0';
+    preset.addEventListener('click', () => addVisits(popular[region]));
+    details.append(preset);
+
+    const choices = element('div');
+    choices.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.25rem .75rem';
+    const rows = countries.map(country => {
+      const label = element('label');
+      const checkbox = element('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = visited.has(country);
+      checkbox.style.cssText = 'width:auto;margin-right:.45rem';
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) visited.add(country);
+        else visited.delete(country);
+        update();
+      });
+      label.append(checkbox, document.createTextNode(country));
+      choices.append(label);
+      return {country, checkbox, label, terms: [country, region, aliases[country] || ''].map(normalize)};
+    });
+    details.append(choices);
+    get('[data-country-groups]').append(details);
+
+    const box = element('div');
+    box.className = 'metric-box';
+    const caption = element('div');
+    const bar = element('progress');
+    bar.max = countries.length;
+    bar.setAttribute('aria-label', region + ' travel progress');
+    bar.style.cssText = 'width:100%;accent-color:#0ea5e9';
+    box.append(caption, bar);
+    get('[data-progress]').append(box);
+    groups.push({region, details, summary, rows, caption, bar, count: 0});
+  }
+
+  function addVisits(countries) {
+    countries.forEach(country => visited.add(country));
+    update();
+  }
+
+  let filtering = false;
+  let previouslyOpen = [];
+  function filter() {
+    const query = normalize(search.value.trim());
+    if (query && !filtering) previouslyOpen = groups.map(group => group.details.open);
+    let matches = 0;
+    groups.forEach((group, index) => {
+      let visible = 0;
+      group.rows.forEach(row => {
+        const show = row.terms.some(term => term.includes(query));
+        row.label.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      matches += visible;
+      group.details.hidden = visible === 0;
+      if (query) group.details.open = visible > 0;
+      else if (filtering) group.details.open = previouslyOpen[index];
+    });
+    filtering = Boolean(query);
+    get('[data-match-count]').textContent = !query ? '' : matches
+      ? matches + (matches === 1 ? ' country matches' : ' countries match') + ' your search.'
+      : 'No countries match. Try another country or continent.';
+  }
+
+  function drawCard(world, continents, rank) {
+    function write(value, x, y, size, color, weight = 400) {
+      ctx.fillStyle = color;
+      ctx.font = weight + ' ' + size + 'px system-ui, sans-serif';
+      ctx.fillText(value, x, y);
+    }
+    ctx.fillStyle = '#082f49';
+    ctx.fillRect(0, 0, 960, 780);
+    ctx.fillStyle = '#0ea5e9';
+    ctx.fillRect(0, 0, 960, 12);
+    write('TRAVEL PASSPORT', 54, 76, 25, '#7dd3fc', 700);
+    write('My world in stamps', 52, 155, 62, '#ffffff', 700);
+    const metrics = [[visited.size + ' / 195', 'Countries visited'], [world, 'World visited'], [continents + ' / 6', 'Continents visited']];
+    metrics.forEach(([value, label], i) => {
+      const x = 54 + i * 300;
+      write(value, x, 264, 45, '#ffffff', 700);
+      write(label, x, 302, 23, '#bae6fd');
+    });
+    groups.forEach((group, i) => {
+      const y = 385 + i * 49;
+      write(group.region, 54, y, 24, '#ffffff');
+      ctx.fillStyle = '#264e64';
+      ctx.fillRect(272, y - 16, 454, 13);
+      ctx.fillStyle = '#0ea5e9';
+      ctx.fillRect(272, y - 16, 454 * group.count / group.rows.length, 13);
+      write(group.count + ' / ' + group.rows.length, 760, y, 24, '#e0f2fe');
+    });
+    write('Traveler rank', 54, 705, 22, '#bae6fd');
+    write(rank, 54, 751, 37, '#ffffff', 700);
+    canvas.setAttribute('aria-label', `Travel passport showing ${visited.size} countries, ${world} of the world, ${continents} of six continents, and traveler rank ${rank}.`);
+  }
+
+  function update() {
+    let continents = 0;
+    groups.forEach(group => {
+      group.count = 0;
+      group.rows.forEach(row => {
+        row.checkbox.checked = visited.has(row.country);
+        if (row.checkbox.checked) group.count++;
+      });
+      if (group.count) continents++;
+      const fraction = group.count + '/' + group.rows.length;
+      group.summary.textContent = group.region + ' (' + fraction + ' visited)';
+      group.caption.textContent = group.region + ' · ' + fraction + ' · ' + percent(group.count, group.rows.length);
+      group.bar.value = group.count;
+    });
+    const n = visited.size;
+    const world = percent(n, 195);
+    const rank = n === 195 ? 'World Passport Master' : n >= 100 ? 'Globetrotter' : n >= 50 ? 'World Traveler' : n >= 20 ? 'Wayfarer' : n >= 5 ? 'Explorer' : n ? 'First Stamps' : 'Ready to Explore';
+    get('[data-stat="total"]').textContent = n;
+    get('[data-stat="percent"]').textContent = world;
+    get('[data-stat="continents"]').textContent = continents + '/6';
+    get('[data-stat="rank"]').textContent = rank;
+    drawCard(world, continents, rank);
+  }
+
+  search.addEventListener('input', filter);
+  get('[data-action="popular"]').addEventListener('click', () => addVisits(Object.values(popular).flat()));
+  get('[data-action="clear"]').addEventListener('click', () => {
+    visited.clear();
+    update();
+  });
+  get('[data-action="download"]').addEventListener('click', () => {
+    const link = element('a');
+    link.download = 'travel-passport-' + visited.size + '-countries.png';
+    link.href = canvas.toDataURL('image/png');
+    app.append(link);
+    link.click();
+    link.remove();
+  });
+  update();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How is my percentage of the world visited calculated?</summary><p>The tracker divides your visited country count by 195 and multiplies by 100. The list includes 193 UN member states and the two UN observer states, the Holy See (listed as Vatican City) and Palestine. Each country counts once, regardless of how many times you visit.</p></details>
+  <details><summary>How does the tracker count continents and cross-continent countries?</summary><p>Your first country in a continent marks that continent as visited. Central America and the Caribbean count toward North America. Each country has one regional assignment so the progress bars add up cleanly. For example, Russia counts toward Europe and Türkiye counts toward Asia. Antarctica has no countries in this list.</p></details>
+  <details><summary>How can I keep my travel stats or track visits offline on iPhone?</summary><p>Download the passport card PNG to keep a snapshot of your current selections. Reloading this web tool restores the sample visits. For an offline travel passport on iPhone, explore <a href="https://apps.apple.com/app/id6843861656">StampMap: Visited World Pass</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>StampMap: Visited World Pass</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843861656" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../document-photo-deshadow-cleaner/"><strong>Remove Shadows from Document Photos Online</strong><span>PDF & Docs · Powered by DocClear</span></a>
+      <a class="tool-link" href="../visual-time-blocking-planner/"><strong>Visual Time-Blocking Daily Schedule Builder</strong><span>Productivity · Powered by RibbonDay</span></a>
+      <a class="tool-link" href="../box-breathing-478-pacer/"><strong>Live Box Breathing & 4-7-8 Calm Pacer</strong><span>Calm & Focus · Powered by BreathTide</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843861656" target="_blank" rel="noopener">StampMap on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

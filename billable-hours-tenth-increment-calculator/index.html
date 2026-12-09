@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free 0.1-Hour (6-Minute Increment) Billable Time & Legal Fee Calculator | BillableClock</title>
+  <meta name="description" content="Convert minutes into exact 0.1-hour (6-minute) or 0.25-hour billing increments, total multi-entry client timesheets, and calculate invoice subtotals instantly.">
+  <meta name="keywords" content="6 minute billing increment chart,0.1 hour billable calculator,lawyer time billing converter,consultant timesheet">
+  <meta name="apple-itunes-app" content="app-id=6843859462">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/billable-hours-tenth-increment-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free 0.1-Hour (6-Minute Increment) Billable Time & Legal Fee Calculator">
+  <meta property="og:description" content="Convert minutes into exact 0.1-hour (6-minute) or 0.25-hour billing increments, total multi-entry client timesheets, and calculate invoice subtotals instantly.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/billable-hours-tenth-increment-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free 0.1-Hour (6-Minute Increment) Billable Time & Legal Fee Calculator">
+  <meta name="twitter:description" content="Convert minutes into exact 0.1-hour (6-minute) or 0.25-hour billing increments, total multi-entry client timesheets, and calculate invoice subtotals instantly.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #3b82f6; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "0.1-Hour Legal & Consultant Billable Time Calculator",
+      "url": "https://ly-wang19.github.io/ios-tools/billable-hours-tenth-increment-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Convert minutes into exact 0.1-hour (6-minute) or 0.25-hour billing increments, total multi-entry client timesheets, and calculate invoice subtotals instantly."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "BillableClock: 0.1h Time Log",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843859462",
+      "url": "https://apps.apple.com/app/id6843859462",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843859462" target="_blank" rel="noopener">Get BillableClock for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Career & Business · 100% Free &amp; Private in Browser</span>
+      <h1>0.1-Hour Legal & Consultant Billable Time Calculator</h1>
+      <p class="lead">Convert minutes into exact 0.1-hour (6-minute) or 0.25-hour billing increments, total multi-entry client timesheets, and calculate invoice subtotals instantly.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h2>0.1-Hour Legal &amp; Consultant Billable Time Calculator</h2>
+  <h3>Quick minute-to-tenth converter</h3>
+  <div class="grid-2">
+    <label>Minutes worked
+      <input id="bc-quick" type="number" min="0" max="1000000" step="1" value="17" required>
+    </label>
+    <div class="metric-box">
+      <div class="metric-label">Rounded up to the next tenth</div>
+      <output class="metric-val" id="bc-result" for="bc-quick"></output>
+    </div>
+  </div>
+  <h3>1–60 minute billing reference</h3>
+  <table style="width:100%;text-align:left">
+    <thead><tr><th scope="col">Minutes worked</th><th scope="col">Billable hours</th></tr></thead>
+    <tbody id="bc-reference"></tbody>
+  </table>
+
+  <h3>Client timesheet</h3>
+  <p>Enter whole minutes for each task. Each line rounds up independently to a 6-minute or 15-minute increment. Each fee rounds to the nearest cent before totaling.</p>
+  <div id="bc-lines"></div>
+  <button class="btn-ghost" type="button" id="bc-add">Add task</button>
+  <div class="grid-2" style="margin:1rem 0;border-top:3px solid #3b82f6">
+    <div class="metric-box"><div class="metric-label">Total billable hours</div><output class="metric-val" id="bc-hours"></output></div>
+    <div class="metric-box"><div class="metric-label">Total invoice fee (USD)</div><output class="metric-val" id="bc-fee"></output></div>
+  </div>
+  <button class="btn" type="button" id="bc-csv">Copy CSV</button>
+  <button class="btn-ghost" type="button" id="bc-invoice">Copy invoice summary</button>
+  <p id="bc-status" role="status"></p>
+  <label id="bc-manual" hidden>Export text for manual copying
+    <textarea readonly rows="8" style="width:100%"></textarea>
+  </label>
+  <template id="bc-template">
+    <fieldset style="margin:1rem 0">
+      <legend></legend>
+      <label>Matter / task <input data-task type="text" placeholder="Client or work description" required></label>
+      <div class="grid-3">
+        <label>Minutes <input data-min type="number" min="0" max="1000000" step="1" required></label>
+        <label>Billing increment
+          <select data-rule><option value="6">0.1 h (6 min)</option><option value="15">0.25 h (15 min)</option></select>
+        </label>
+        <label>Hourly rate ($/hr) <input data-rate type="number" min="0" max="1000000" step="0.01" required></label>
+      </div>
+      <p><output data-line></output></p>
+      <button class="btn-ghost" type="button" data-remove>Remove task</button>
+    </fieldset>
+  </template>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const get = id => root.querySelector('#bc-' + id);
+  const lines = get('lines');
+  const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+  const hours = n => (n / 100).toFixed(2);
+  let records = [];
+  let totalHours = 0;
+  let totalCents = 0;
+  function convert() {
+    const input = get('quick');
+    get('result').textContent = input.validity.valid
+      ? (Math.ceil(input.valueAsNumber / 6) / 10).toFixed(1) + ' h'
+      : 'Enter whole minutes from 0 to 1,000,000.';
+  }
+  for (let i = 1; i <= 10; i++) {
+    const row = get('reference').insertRow();
+    row.insertCell().textContent = `${6*i-5}–${6*i} min`;
+    row.insertCell().textContent = (i/10).toFixed(1) + ' h';
+  }
+  function update() {
+    records = [];
+    totalHours = totalCents = 0;
+    let valid = true;
+    get('manual').hidden = true;
+    get('status').textContent = '';
+    Array.from(lines.children).forEach((row, index) => {
+      const field = key => row.querySelector('[data-' + key + ']');
+      row.querySelector('legend').textContent = 'Task ' + (index + 1);
+      const task = field('task').value.trim();
+      if (!task || !field('min').validity.valid || !field('rate').validity.valid) {
+        valid = false;
+        field('line').textContent = 'Enter a task, whole minutes, and a nonnegative rate with up to two decimal places.';
+        return;
+      }
+      const minutes = field('min').valueAsNumber;
+      const step = Number(field('rule').value);
+      const rate = Math.round(field('rate').valueAsNumber * 100);
+      const bill = Math.ceil(minutes / step) * (step === 6 ? 10 : 25);
+      const fee = Math.round(bill * rate / 100);
+      records.push({task, minutes, step, rate, bill, fee});
+      totalHours += bill;
+      totalCents += fee;
+      field('line').textContent = `${hours(bill)} h × ${usd.format(rate/100)}/hr = ${usd.format(fee/100)}`;
+    });
+    get('hours').textContent = valid ? hours(totalHours) + ' h' : '—';
+    get('fee').textContent = valid ? usd.format(totalCents/100) : '—';
+    get('csv').disabled = get('invoice').disabled = !valid || !records.length;
+  }
+  function add(task, minutes, step, rate) {
+    const row = get('template').content.firstElementChild.cloneNode(true);
+    for (const [key, value] of Object.entries({task, min:minutes, rule:step, rate})) {
+      row.querySelector('[data-' + key + ']').value = value;
+    }
+    row.querySelector('[data-remove]').onclick = () => { row.remove(); update(); };
+    lines.append(row);
+    update();
+    return row;
+  }
+  async function copy(csv) {
+    const quote = value => '"' + value.replace(/"/g, '""') + '"';
+    const rows = records.map(r => {
+      const name = /^[\s]*[=+\-@]/.test(r.task) ? "'" + r.task : r.task;
+      return csv
+        ? [quote(name), r.minutes, r.step/60, (r.rate/100).toFixed(2), hours(r.bill), (r.fee/100).toFixed(2)].join(',')
+        : `${r.task} — ${r.minutes} min, ${r.step}-min increment, ${hours(r.bill)} h × ${usd.format(r.rate/100)}/hr = ${usd.format(r.fee/100)}`;
+    });
+    const value = csv
+      ? ['Matter/Task,Minutes,Increment (h),Hourly rate (USD),Billable hours,Fee (USD)', ...rows, `Total,,,,${hours(totalHours)},${(totalCents/100).toFixed(2)}`].join('\r\n')
+      : ['Invoice summary', ...rows, '', `Total billable hours: ${hours(totalHours)} h`, `Total invoice fee: ${usd.format(totalCents/100)}`].join('\n');
+    try {
+      await navigator.clipboard.writeText(value);
+      get('manual').hidden = true;
+      get('status').textContent = csv ? 'CSV copied.' : 'Invoice summary copied.';
+    } catch {
+      get('manual').hidden = false;
+      const text = get('manual').querySelector('textarea');
+      text.value = value;
+      text.focus();
+      text.select();
+      get('status').textContent = 'Clipboard access is unavailable. Copy the selected text below.';
+    }
+  }
+  lines.addEventListener('input', update);
+  lines.addEventListener('change', update);
+  get('quick').oninput = convert;
+  get('add').onclick = () => {
+    const last = lines.lastElementChild;
+    const row = add('', 0, last?.querySelector('[data-rule]').value || 6, last?.querySelector('[data-rate]').value || 250);
+    row.querySelector('[data-task]').focus();
+  };
+  get('csv').onclick = () => copy(true);
+  get('invoice').onclick = () => copy(false);
+  add('Alder | Contract review', 37, 6, 250);
+  add('Alder | Client conference', 19, 15, 200);
+  convert();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How many minutes is 0.1 billable hour?</summary><p>One tenth of an hour is 6 minutes. With round-up billing, 1 through 6 minutes count as 0.1 hour, and 7 through 12 minutes count as 0.2 hour. Zero minutes stays at zero.</p></details>
+  <details><summary>How does quarter-hour billing change an invoice?</summary><p>A 19-minute call rounds to 0.50 hour with a 0.25-hour increment, or 0.40 hour with a 0.1-hour increment. At $200 per hour, those fees are $100 and $80 respectively. Choose the increment agreed with your client.</p></details>
+  <details><summary>Can I log billable time offline on my iPhone?</summary><p>For offline time logging on iPhone, use the companion app <a href="https://apps.apple.com/app/id6843859462">BillableClock: 0.1h Time Log</a>. This browser calculator also computes locally. Copy your timesheet before closing or reloading the page.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>BillableClock: 0.1h Time Log</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843859462" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../guitar-capo-chord-transposer/"><strong>Guitar Capo Calculator & Chord Progression Transposer</strong><span>Music & Guitar · Powered by ChordGrid</span></a>
+      <a class="tool-link" href="../quit-vaping-savings-calculator/"><strong>Quit Vaping Savings & Recovery Timeline</strong><span>Health & Habits · Powered by QuitPulse</span></a>
+      <a class="tool-link" href="../brown-noise-rain-mixer/"><strong>Live Brown Noise, Pink Noise & Rain Mixer</strong><span>Sleep & Focus · Powered by DriftNoise</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843859462" target="_blank" rel="noopener">BillableClock on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

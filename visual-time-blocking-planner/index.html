@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Visual 24-Hour Time-Blocking Day Schedule Builder | RibbonDay</title>
+  <meta name="description" content="Map Deep Work, Admin, Meetings, and Rest blocks on a visual color-coded day ribbon to prevent overbooking and spot hidden focus windows.">
+  <meta name="keywords" content="time blocking template online,visual daily schedule builder,adhd day planner free,deep work schedule">
+  <meta name="apple-itunes-app" content="app-id=6843681804">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/visual-time-blocking-planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Visual 24-Hour Time-Blocking Day Schedule Builder">
+  <meta property="og:description" content="Map Deep Work, Admin, Meetings, and Rest blocks on a visual color-coded day ribbon to prevent overbooking and spot hidden focus windows.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/visual-time-blocking-planner/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Visual 24-Hour Time-Blocking Day Schedule Builder">
+  <meta name="twitter:description" content="Map Deep Work, Admin, Meetings, and Rest blocks on a visual color-coded day ribbon to prevent overbooking and spot hidden focus windows.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #8b5cf6; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Visual Time-Blocking Daily Schedule Builder",
+      "url": "https://ly-wang19.github.io/ios-tools/visual-time-blocking-planner/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Map Deep Work, Admin, Meetings, and Rest blocks on a visual color-coded day ribbon to prevent overbooking and spot hidden focus windows."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "RibbonDay: Visual Day Blocks",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843681804",
+      "url": "https://apps.apple.com/app/id6843681804",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843681804" target="_blank" rel="noopener">Get RibbonDay for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Productivity · 100% Free &amp; Private in Browser</span>
+      <h1>Visual Time-Blocking Daily Schedule Builder</h1>
+      <p class="lead">Map Deep Work, Admin, Meetings, and Rest blocks on a visual color-coded day ribbon to prevent overbooking and spot hidden focus windows.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <header>
+    <h2>Visual Time-Blocking Daily Schedule Builder</h2>
+    <p>Map your day from midnight to midnight. Choose a starting schedule, then adjust each block to fit.</p>
+  </header>
+
+  <div role="group" aria-label="Starting schedules">
+    <button type="button" class="btn-ghost" data-preset="Deep Work">Deep Work</button>
+    <button type="button" class="btn-ghost" data-preset="Creator">Creator</button>
+    <button type="button" class="btn-ghost" data-preset="Student">Student</button>
+  </div>
+
+  <h3>Your 24-hour ribbon</h3>
+  <div id="tb-horizontal" role="img" style="display:flex;height:32px;overflow:hidden;border-radius:8px;background:#e2e8f0"></div>
+  <div aria-hidden="true" style="display:flex;justify-content:space-between;font-size:.8em;margin-top:.3em">
+    <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+  </div>
+
+  <div class="grid-3" style="margin:1.25rem 0">
+    <div class="metric-box"><div class="metric-label">Deep work · % of day</div><strong class="metric-val" id="tb-deep"></strong></div>
+    <div class="metric-box"><div class="metric-label">Meeting load · % of day</div><strong class="metric-val" id="tb-meeting"></strong></div>
+    <div class="metric-box"><div class="metric-label">Buffer / free time</div><strong class="metric-val" id="tb-free"></strong></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:1rem">
+    <div>
+      <h3 style="font-size:1em">Day view</h3>
+      <div style="display:flex;gap:.4rem;height:360px">
+        <div id="tb-vertical" role="img" style="display:flex;flex-direction:column;width:18px;overflow:hidden;border-radius:8px;background:#e2e8f0"></div>
+        <div aria-hidden="true" style="display:flex;flex-direction:column;justify-content:space-between;font-size:.75em">
+          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Schedule blocks</h3>
+      <div id="tb-editor"></div>
+      <button class="btn" type="button" id="tb-add" style="background:#8b5cf6;color:#fff">+ Add block</button>
+    </div>
+  </div>
+
+  <p><small>Gray shows unplanned time. Stripes show overlaps. Blocks crossing midnight wrap to the start of the ribbon.</small></p>
+  <div id="tb-status" role="status" aria-live="polite"></div>
+  <details style="margin:1rem 0">
+    <summary>View text schedule</summary>
+    <pre id="tb-text" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+  </details>
+  <button class="btn-ghost" type="button" id="tb-copy">Copy text schedule</button>
+  <span role="status" id="tb-copy-status"></span>
+  <textarea id="tb-manual" aria-label="Select and copy your schedule" hidden readonly style="width:100%;min-height:9rem"></textarea>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('tool-app');
+  const el = id => root.querySelector('#tb-' + id);
+  const day = 1440;
+  const colors = {
+    'Deep work': '#8b5cf6', Meeting: '#e87945', Creative: '#0d9488',
+    Study: '#3977cb', Personal: '#bf6691', Buffer: '#87a984'
+  };
+  const presets = {
+    'Deep Work': [
+      ['Sleep', '00:00', 450, 'Personal'], ['Morning focus', '08:30', 120, 'Deep work'],
+      ['Team sync', '11:00', 30, 'Meeting'], ['Lunch', '12:00', 60, 'Personal'],
+      ['Project research', '13:00', 90, 'Deep work'], ['Catch-up buffer', '15:00', 30, 'Buffer']
+    ],
+    Creator: [
+      ['Sleep', '00:00', 480, 'Personal'], ['Draft the next issue', '09:00', 120, 'Deep work'],
+      ['Lunch and walk', '12:00', 60, 'Personal'], ['Record and edit', '13:00', 150, 'Creative'],
+      ['Editorial review', '16:00', 45, 'Meeting']
+    ],
+    Student: [
+      ['Sleep', '00:00', 480, 'Personal'], ['Morning lecture', '09:00', 90, 'Study'],
+      ['Problem set', '11:00', 60, 'Deep work'], ['Lunch', '12:00', 60, 'Personal'],
+      ['Study group', '14:00', 60, 'Meeting'], ['Exam revision', '16:00', 90, 'Study']
+    ]
+  };
+  let blocks = [];
+  let nextId = 0;
+  const make = (label, start, duration, category) =>
+    ({ id: ++nextId, label, start, duration, category, color: colors[category] });
+  const clock = m => [Math.floor(m / 60), m % 60].map(n => String(n).padStart(2, '0')).join(':');
+  const minutes = s => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
+  const lengthText = m => `${Math.floor(m / 60)}h ${m % 60}m`;
+  const title = b => b.label.trim() || 'Untitled block';
+
+  function edit() {
+    const editor = el('editor');
+    editor.replaceChildren();
+    blocks.forEach(b => {
+      const row = document.createElement('fieldset');
+      row.style.cssText = 'display:flex;align-items:end;flex-wrap:wrap;gap:.6rem;border:1px solid #cbd5e1;border-radius:8px;margin:0 0 .75rem;padding:.75rem;min-width:0';
+      row.dataset.id = b.id;
+      const legend = document.createElement('legend');
+      legend.textContent = 'Block ' + (editor.childElementCount + 1);
+      row.append(legend);
+      for (const [key, caption, type] of [
+        ['label','Label','text'], ['start','Start','time'], ['duration','Minutes','number'],
+        ['category','Category','select'], ['color','Color','color']
+      ]) {
+        const label = document.createElement('label');
+        label.textContent = caption;
+        label.style.cssText = 'display:grid;gap:.2rem;max-width:100%';
+        const input = document.createElement(type === 'select' ? 'select' : 'input');
+        if (type === 'select') {
+          Object.keys(colors).forEach(name => input.add(new Option(name, name)));
+        } else {
+          input.type = type;
+        }
+        if (key === 'duration') {
+          input.min = 1; input.max = day; input.step = 1; input.style.width = '6em';
+        }
+        if (key === 'start' || key === 'duration') input.required = true;
+        input.dataset.key = key;
+        input.value = b[key];
+        input.style.maxWidth = '100%';
+        label.append(input);
+        row.append(label);
+      }
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn-ghost'; del.textContent = 'Delete';
+      del.setAttribute('aria-label', 'Delete ' + legend.textContent.toLowerCase());
+      del.onclick = () => { blocks = blocks.filter(x => x.id !== b.id); edit(); render(); };
+      row.append(del);
+      editor.append(row);
+    });
+  }
+
+  function render() {
+    el('manual').hidden = true;
+    el('copy-status').textContent = '';
+    const valid = blocks.filter(b => /^\d\d:\d\d$/.test(b.start) &&
+      Number.isInteger(+b.duration) && +b.duration >= 1 && +b.duration <= day);
+    const slots = Array.from({length: day}, () => []);
+    valid.forEach(b => {
+      const start = minutes(b.start);
+      for (let i = 0; i < +b.duration; i++) slots[(start + i) % day].push(b);
+    });
+    const percent = category =>
+      (slots.filter(s => s.some(b => b.category === category)).length * 100 / day).toFixed(1) + '%';
+    el('deep').textContent = percent('Deep work');
+    el('meeting').textContent = percent('Meeting');
+    const free = slots.filter(s => s.every(b => b.category === 'Buffer')).length;
+    el('free').textContent = lengthText(free);
+    const overlap = slots.filter(s => s.length > 1).length;
+    const warnings = [];
+    const horizontal = el('horizontal'), vertical = el('vertical');
+    horizontal.replaceChildren(); vertical.replaceChildren();
+    for (let i = 0; i < day;) {
+      const group = slots[i];
+      let end = i + 1;
+      while (end < day && slots[end].length === group.length &&
+             group.every((b, j) => b === slots[end][j])) end++;
+      const names = group.length ? group.map(title).join(' + ') : 'Unplanned';
+      const description = `${clock(i)}–${clock(end)} ${names}`;
+      if (group.length > 1) warnings.push(description);
+      const bar = document.createElement('div');
+      bar.title = description;
+      bar.style.flex = `${end - i} 1 0px`;
+      bar.style.background = group.length > 1
+        ? 'repeating-linear-gradient(135deg,#512d68 0 4px,#f3c7ed 4px 8px)'
+        : group.length ? group[0].color : '#e2e8f0';
+      horizontal.append(bar);
+      vertical.append(bar.cloneNode());
+      i = end;
+    }
+    [horizontal, vertical].forEach(r => r.setAttribute('aria-label',
+      `24-hour schedule, ${lengthText(free)} buffer or free, ${overlap} minutes overlapping. Full schedule below.`));
+    const invalid = blocks.length - valid.length;
+    el('status').textContent = [
+      invalid ? `Complete the start time and enter 1–1440 whole minutes for ${invalid} incomplete block(s).` : '',
+      overlap ? `Overlap (${overlap} min) · ${warnings.join(' • ')}` : 'No overlaps.'
+    ].filter(Boolean).join(' ');
+    const lines = valid.slice().sort((a,b) => a.start.localeCompare(b.start)).map(b => {
+      const end = minutes(b.start) + Number(b.duration);
+      const finish = end === day ? '24:00' : clock(end % day) + (end > day ? ' (+1 day)' : '');
+      return `${b.start}–${finish}  ${title(b)} · ${b.category} · ${b.duration} min`;
+    });
+    el('text').textContent = ['Daily schedule', ...lines, '',
+      `Deep work ${percent('Deep work')} | Meeting load ${percent('Meeting')} | Buffer / free ${lengthText(free)}`,
+      ...warnings.map(w => 'Overlap: ' + w), ...(invalid ? ['Incomplete blocks omitted.'] : [])].join('\n');
+    return slots;
+  }
+
+  el('editor').addEventListener('input', event => {
+    const input = event.target, key = input.dataset.key;
+    if (!key) return;
+    const b = blocks.find(x => x.id === Number(input.closest('fieldset').dataset.id));
+    b[key] = input.value;
+    if (key === 'category') {
+      b.color = colors[b.category];
+      input.closest('fieldset').querySelector('[data-key="color"]').value = b.color;
+    }
+    render();
+  });
+  function loadPreset(name) {
+    blocks = presets[name].map(args => make(...args));
+    edit(); render();
+  }
+  root.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.onclick = () => loadPreset(btn.dataset.preset);
+  });
+  el('add').onclick = () => {
+    const slots = render();
+    let run = 0, start = 540;
+    for (let i = 0; i < day; i++) {
+      const minute = (540 + i) % day;
+      run = slots[minute].length ? 0 : run + 1;
+      if (run === 30) { start = (minute - 29 + day) % day; break; }
+    }
+    blocks.push(make('New block', clock(start), 30, 'Deep work'));
+    edit(); render();
+    const input = el('editor').lastElementChild.querySelector('input');
+    input.focus(); input.select();
+  };
+  el('copy').onclick = async () => {
+    const text = el('text').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      el('copy-status').textContent = 'Schedule copied.';
+    } catch {
+      const field = el('manual');
+      field.value = text; field.hidden = false; field.focus(); field.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      field.hidden = copied;
+      el('copy-status').textContent = copied ? 'Schedule copied.' : 'Schedule selected. Use your device’s Copy command.';
+    }
+  };
+  loadPreset('Deep Work');
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How are deep work percentage and meeting load calculated?</summary><p>Each percentage uses the full 1,440-minute day. A two-hour deep work block takes up 8.3% of the day. Overlapping minutes count once within each category. A minute shared by deep work and a meeting appears in both percentages and triggers an overlap warning.</p></details>
+  <details><summary>How much buffer or free time is left in my daily schedule?</summary><p>The total includes unplanned minutes and time reserved only for Buffer blocks. If a meeting uses 20 minutes of a 30-minute buffer, 10 minutes of that buffer remain available. Add sleep, meals, and other commitments to get a realistic picture of your free time.</p></details>
+  <details><summary>Can I keep my time-blocked schedule or plan offline on iPhone?</summary><p>Use Copy text schedule to save the current plan in your notes before reloading the page. For visual day planning offline on iPhone, use the companion iOS app <a href="https://apps.apple.com/app/id6843681804">RibbonDay: Visual Day Blocks</a>.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>RibbonDay: Visual Day Blocks</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843681804" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../video-bitrate-compression-calculator/"><strong>Video Target MB & Optimal Bitrate Calculator</strong><span>Video & Creator · Powered by ClipShrink</span></a>
+      <a class="tool-link" href="../coffee-brew-ratio-calculator/"><strong>Coffee-to-Water Ratio & Pour-Over Recipe Calculator</strong><span>Coffee & Food · Powered by BrewRatio</span></a>
+      <a class="tool-link" href="../online-signature-generator/"><strong>Draw & Download Transparent Signature PNG</strong><span>PDF & Docs · Powered by InkSignPDF</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843681804" target="_blank" rel="noopener">RibbonDay on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>

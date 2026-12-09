@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Discreet Guided Kegel Pelvic Floor Exercise Timer | KegelPulse</title>
+  <meta name="description" content="Follow calm, structured pelvic floor squeeze-and-release intervals with a discreet minimalist visual pacer for beginner, intermediate, or endurance sessions.">
+  <meta name="keywords" content="kegel exercise timer online,pelvic floor workout pacer,guided kegel intervals,kegel hold rest timer">
+  <meta name="apple-itunes-app" content="app-id=6843861593">
+  <link rel="canonical" href="https://ly-wang19.github.io/ios-tools/guided-kegel-exercise-timer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Discreet Guided Kegel Pelvic Floor Exercise Timer">
+  <meta property="og:description" content="Follow calm, structured pelvic floor squeeze-and-release intervals with a discreet minimalist visual pacer for beginner, intermediate, or endurance sessions.">
+  <meta property="og:url" content="https://ly-wang19.github.io/ios-tools/guided-kegel-exercise-timer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Discreet Guided Kegel Pelvic Floor Exercise Timer">
+  <meta name="twitter:description" content="Follow calm, structured pelvic floor squeeze-and-release intervals with a discreet minimalist visual pacer for beginner, intermediate, or endurance sessions.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>:root { --accent: #ec4899; }</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Discreet Visual Kegel Hold & Relax Timer",
+      "url": "https://ly-wang19.github.io/ios-tools/guided-kegel-exercise-timer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Follow calm, structured pelvic floor squeeze-and-release intervals with a discreet minimalist visual pacer for beginner, intermediate, or endurance sessions."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "KegelPulse: Pelvic Haptic",
+      "operatingSystem": "iOS 17.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://apps.apple.com/app/id6843861593",
+      "url": "https://apps.apple.com/app/id6843861593",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Offline iOS Tools</span></a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6843861593" target="_blank" rel="noopener">Get KegelPulse for iPhone →</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Health & Wellness · 100% Free &amp; Private in Browser</span>
+      <h1>Discreet Visual Kegel Hold & Relax Timer</h1>
+      <p class="lead">Follow calm, structured pelvic floor squeeze-and-release intervals with a discreet minimalist visual pacer for beginner, intermediate, or endurance sessions.</p>
+    </section>
+
+<section class="card" id="tool-app">
+  <h1>Discreet Visual Kegel Hold &amp; Relax Timer</h1>
+  <label for="kg-level">Session preset</label>
+  <select id="kg-level">
+    <option value="beginner" selected>Beginner · 3s / 3s × 10</option>
+    <option value="daily">Daily Strength · 5s / 5s × 12</option>
+    <option value="endurance">Endurance · 10s / 10s × 10</option>
+    <option value="quick">Quick Flicks · 1s / 1s × 15</option>
+    <option value="custom">Custom</option>
+  </select>
+  <div class="grid-3" style="margin-block:1rem">
+    <label>Hold · <output for="kg-hold">3</output>s
+      <input id="kg-hold" type="range" min="1" max="20" value="3" style="display:block;width:100%;accent-color:#ec4899">
+    </label>
+    <label>Rest · <output for="kg-rest">3</output>s
+      <input id="kg-rest" type="range" min="1" max="30" value="3" style="display:block;width:100%;accent-color:#ec4899">
+    </label>
+    <label>Reps · <output for="kg-reps">10</output>
+      <input id="kg-reps" type="range" min="1" max="30" value="10" style="display:block;width:100%;accent-color:#ec4899">
+    </label>
+  </div>
+  <div style="position:relative;width:min(100%,15rem);aspect-ratio:1;margin:1rem auto;display:grid;place-items:center">
+    <svg aria-hidden="true" viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%">
+      <circle cx="100" cy="100" r="84" fill="none" stroke="#ec4899" stroke-opacity=".16" stroke-width="6"/>
+      <circle id="kg-ring" cx="100" cy="100" r="84" fill="none" stroke="#ec4899" stroke-width="4"/>
+    </svg>
+    <div style="text-align:center">
+      <strong id="kg-phase" role="status">Ready</strong>
+      <div id="kg-time" style="font-size:2.4rem;font-variant-numeric:tabular-nums">3s</div>
+    </div>
+  </div>
+  <label for="kg-progress" id="kg-count">0 of 10 reps complete</label>
+  <progress id="kg-progress" value="0" max="10" style="display:block;width:100%;accent-color:#ec4899"></progress>
+  <p><label><input type="checkbox" id="kg-sound" style="width:auto;accent-color:#ec4899"> Gentle chime</label></p>
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+    <button class="btn" id="kg-start" type="button">Start</button>
+    <button class="btn-ghost" id="kg-pause" type="button" disabled>Pause</button>
+    <button class="btn-ghost" id="kg-reset" type="button">Reset</button>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('tool-app');
+  const get = name => root.querySelector('#kg-' + name);
+  const presets = { beginner:[3,3,10], daily:[5,5,12], endurance:[10,10,10], quick:[1,1,15] };
+  const sliders = ['hold','rest','reps'].map(get);
+  const outputs = root.querySelectorAll('output');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  let audio, frame, started, elapsed = 0, state = 'ready', lastCue = '';
+  function enableAudio() {
+    if (!get('sound').checked || !Audio) return;
+    try {
+      audio = audio || new Audio();
+      if (audio.state !== 'running') audio.resume().catch(() => {});
+    } catch { get('sound').checked = false; }
+  }
+  function chime() {
+    if (!get('sound').checked || !audio || audio.state !== 'running') return;
+    const t = audio.currentTime, tone = audio.createOscillator(), gain = audio.createGain();
+    tone.frequency.value = 520;
+    gain.gain.setValueAtTime(0.0001,t);
+    gain.gain.exponentialRampToValueAtTime(0.045,t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001,t + 0.20);
+    tone.connect(gain);
+    gain.connect(audio.destination);
+    tone.onended = () => { tone.disconnect(); gain.disconnect(); };
+    tone.start(t);
+    tone.stop(t + 0.21);
+  }
+  function render() {
+    const [hold, rest, reps] = sliders.map(s => Number(s.value));
+    const total = (hold + rest) * reps;
+    if (state === 'running') elapsed = Math.min(total,(performance.now() - started) / 1000);
+    const completed = Math.floor(elapsed / (hold + rest));
+    const offset = elapsed % (hold + rest);
+    const relaxing = offset >= hold;
+    if (elapsed >= total) state = 'done';
+    const cue = state === 'done' ? 'done' : completed + '/' + relaxing;
+    if ((state === 'running' || state === 'done') && cue !== lastCue) chime();
+    lastCue = cue;
+    let phase = relaxing ? 'Relax' : offset < 1 ? 'Squeeze' : 'Hold';
+    if (state === 'paused') phase = 'Paused · ' + phase;
+    if (state === 'ready') phase = 'Ready';
+    if (state === 'done') phase = 'Complete';
+    if (get('phase').textContent !== phase) get('phase').textContent = phase;
+    get('time').textContent = (state === 'done' ? 0 : Math.ceil((relaxing ? hold + rest : hold) - offset)) + 's';
+    const position = relaxing ? 1 - (offset - hold) / rest : offset / hold;
+    get('ring').setAttribute('r',motion.matches || state === 'ready' || state === 'done' ? 84 : 74 + 17 * (1 - Math.cos(Math.PI * position)) / 2);
+    get('progress').max = reps;
+    get('progress').value = completed;
+    get('count').textContent = completed + ' of ' + reps + ' reps complete';
+    get('start').textContent = state === 'paused' ? 'Resume' : state === 'done' ? 'Start again' : 'Start';
+    get('start').disabled = state === 'running';
+    get('pause').disabled = state !== 'running';
+    if (state === 'running') frame = requestAnimationFrame(render);
+  }
+  function reset() {
+    cancelAnimationFrame(frame);
+    state = 'ready';
+    elapsed = 0;
+    sliders.forEach((s,i) => { outputs[i].value = s.value; });
+    render();
+  }
+  get('level').onchange = event => {
+    const values = presets[event.target.value];
+    if (values) sliders.forEach((s,i) => { s.value = values[i]; });
+    reset();
+  };
+  sliders.forEach(s => { s.oninput = () => { get('level').value = 'custom'; reset(); }; });
+  get('sound').disabled = !Audio;
+  get('sound').onchange = enableAudio;
+  get('start').onclick = () => {
+    enableAudio();
+    if (state !== 'paused') { elapsed = 0; lastCue = ''; }
+    started = performance.now() - elapsed * 1000;
+    state = 'running';
+    render();
+  };
+  get('pause').onclick = () => {
+    cancelAnimationFrame(frame);
+    elapsed = (performance.now() - started) / 1000;
+    state = 'paused';
+    render();
+  };
+  get('reset').onclick = reset;
+  reset();
+})();
+</script>
+<section class="card faq"><h2>Frequently Asked Questions</h2>
+  <details><summary>How do I follow the visual Kegel timer?</summary><p>Press Start. Begin squeezing when the ring expands, hold through the countdown, then relax as the ring contracts. Each repetition includes both the hold and the rest. Sound is optional and starts switched off.</p></details>
+  <details><summary>How do I set a custom hold and rest interval?</summary><p>Move the Hold, Rest, or Reps slider to create a custom session. Changing a setting resets the timer to the beginning. To take a break and keep your place, select Pause, then Resume.</p></details>
+  <details><summary>Can I follow a Kegel timer offline on iPhone?</summary><p>For offline sessions on iPhone, <a href="https://apps.apple.com/app/id6843861593">KegelPulse: Pelvic Haptic</a> adds haptic cues so you can follow the rhythm by touch without watching the countdown.</p></details>
+</section>
+
+    <section class="app-cta">
+      <div>
+        <h2>Want the full offline iPhone experience?</h2>
+        <p>Download <strong>KegelPulse: Pelvic Haptic</strong> on the App Store — engineered for instant on-device performance, zero account sign-up, and full Pro features with a 3-day free trial.</p>
+        <div class="badge-row">
+          <span class="mini-badge">100% On-Device</span>
+          <span class="mini-badge">Works Offline</span>
+          <span class="mini-badge">Zero Data Collected</span>
+          <span class="mini-badge">3-Day Free Trial</span>
+        </div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6843861593" target="_blank" rel="noopener">Download on App Store →</a>
+    </section>
+
+    <section class="related">
+      <h2>More Free Browser Micro-Tools</h2>
+      <div class="grid-3">
+      <a class="tool-link" href="../caffeine-half-life-bedtime-calculator/"><strong>Caffeine Half-Life & Bedtime Cutoff Calculator</strong><span>Sleep & Energy · Powered by CaffDecay</span></a>
+      <a class="tool-link" href="../guitar-capo-chord-transposer/"><strong>Guitar Capo Calculator & Chord Progression Transposer</strong><span>Music & Guitar · Powered by ChordGrid</span></a>
+      <a class="tool-link" href="../product-photo-studio-framer/"><strong>Product Photo Aspect Ratio & White-Studio Framer</strong><span>E-Commerce & Photo · Powered by CutoutLab</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Offline iOS Tools · All calculations run 100% locally in your browser.</span>
+      <span><a href="../">All 35 Tools</a> · <a href="https://apps.apple.com/app/id6843861593" target="_blank" rel="noopener">KegelPulse on App Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>
